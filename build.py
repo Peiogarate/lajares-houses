@@ -211,7 +211,7 @@ def head(lang, page, title, desc, image, ld):
 <meta property="og:image" content="{SITE_URL}/{image}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1F1D1B">
-{jsonld(ld)}'''
+{jsonld(ld)}{tracking.head(lang, '/assets/track.js?v=' + TRACK_VER)}'''
 
 def partial(name):
     return (TPL / f"_{name}.html").read_text(encoding="utf-8")
@@ -465,7 +465,11 @@ def write_photos_js():
     data = {k: [dict(p, alt_es=ALT_ES[k][i]) if k in ALT_ES else p for i, p in enumerate(v)] for k, v in PHOTOS.items()}
     (ROOT / "assets" / "photos.js").write_text("window.PHOTOS = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 
+import tracking  # estadísticas: Cloudflare + Google Analytics con aviso de cookies
+TRACK_VER = "1"
+
 if __name__ == "__main__":
+    (ROOT / "assets" / "track.js").write_text(tracking.js_file(), encoding="utf-8")
     print("Generando web...")
     write_photos_js()
     for lang in ("en", "es"):
