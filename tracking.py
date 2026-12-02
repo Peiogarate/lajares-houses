@@ -18,11 +18,29 @@ TXT = {
         "ok": "Aceptar", "no": "Rechazar", "set": "Configurar cookies"},
 }
 
+# Interruptor para que los dispositivos del equipo no cuenten en las estadísticas (se guarda en ese navegador):
+#   https://lajareshouses.com/?lh-equipo-2026      -> este dispositivo deja de contar
+#   https://lajareshouses.com/?lh-equipo-2026-off  -> vuelve a contar
+OPTOUT = "lh-equipo-2026"
+NOTE = {"en": ("This device no longer counts in the stats.", "This device counts in the stats again."),
+        "es": ("Este dispositivo ya no cuenta en las estadísticas.", "Este dispositivo vuelve a contar en las estadísticas.")}
+
 def head(lang, js_url):
     out = ""
-    if CF_TOKEN:
-        out += (f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
-                f"data-cf-beacon='{{\"token\": \"{CF_TOKEN}\"}}'></script>")
+    off_msg, on_msg = NOTE[lang]
+    # runs first: reads/sets the team switch, then loads Cloudflare only for real visitors
+    out += ("<script>(function(){var K='lh_notrack',q=location.search,m=null;"
+            f"try{{if(/[?&]{OPTOUT}-off(&|$)/.test(q)){{localStorage.removeItem(K);m='{on_msg}'}}"
+            f"else if(/[?&]{OPTOUT}(&|$)/.test(q)){{localStorage.setItem(K,'1');m='{off_msg}'}}"
+            "window.LH_NOTRACK=localStorage.getItem(K)==='1'}catch(e){window.LH_NOTRACK=false}"
+            "if(m){history.replaceState(null,'',location.pathname+location.hash);addEventListener('DOMContentLoaded',function(){"
+            "var d=document.createElement('div');d.textContent=m;d.setAttribute('role','status');"
+            "d.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:9999;background:#1E1C1A;color:#F4C542;"
+            "font:500 14px/1.4 system-ui,sans-serif;padding:12px 18px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.35)';"
+            "document.body.appendChild(d);setTimeout(function(){d.remove()},5000)})}"
+            + (f"if(!window.LH_NOTRACK){{var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';"
+               f"s.setAttribute('data-cf-beacon','{{\"token\": \"{CF_TOKEN}\"}}');document.head.appendChild(s)}}" if CF_TOKEN else "")
+            + "})();</script>")
     if GTM_ID:
         t = TXT[lang]
         out += (f'<script>window.LH_GTM="{GTM_ID}";window.LH_TXT={{t:"{t["t"]}",p:"{t["p"]}",ok:"{t["ok"]}",no:"{t["no"]}",set:"{t["set"]}"}};</script>'
@@ -40,6 +58,7 @@ CSS = """.lh-ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:9998;max
 """
 
 JS = r"""(() => {
+  if (window.LH_NOTRACK) return;            // team device: no banner, no Google, no events
   const KEY = 'lh_consent', ID = window.LH_GTM, T = window.LH_TXT || {};
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };

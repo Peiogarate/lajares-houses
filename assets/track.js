@@ -1,4 +1,5 @@
 (() => {
+  if (window.LH_NOTRACK) return;            // team device: no banner, no Google, no events
   const KEY = 'lh_consent', ID = window.LH_GTM, T = window.LH_TXT || {};
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
