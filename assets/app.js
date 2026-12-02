@@ -444,7 +444,8 @@
     $$('[data-step]', pop).forEach((b) => b.addEventListener('click', () => picker.step(+b.dataset.step)));
     $('#popClear').addEventListener('click', () => { picker.set(null, null); labels(); });
     $('#popDone').addEventListener('click', close);
-    document.addEventListener('click', (e) => { if (!pop.hidden && !search.contains(e.target)) close(); });
+    // (a day button is re-drawn when picked, so its old node is no longer in the page: that is not a click outside)
+    document.addEventListener('click', (e) => { if (!pop.hidden && e.target.isConnected && !search.contains(e.target)) close(); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) close(); });
     labels();
     search.addEventListener('submit', (e) => {
