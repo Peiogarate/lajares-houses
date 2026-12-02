@@ -483,4 +483,5 @@ if __name__ == "__main__":
     (ROOT / "404.html").write_text((TPL / "404.html").read_text(encoding="utf-8").replace("{{logo}}", LOGO).replace("{{base}}", base), encoding="utf-8")
     print("   404.html")
     build_seo_files()
+    import enhance; enhance.run()          # mejoras publicadas (antes prueba 3): textos, mapa, reservas, accesibilidad, SEO
     print("Listo.")

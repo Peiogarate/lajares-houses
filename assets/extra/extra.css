@@ -1,0 +1,177 @@
+/* PRUEBA · ideas para conseguir más reservas. Each idea only applies while html has its class (c1…c11). */
+html:not(.c2) .x-c2,html:not(.c3) .x-c3,html:not(.c4) .x-c4,html:not(.c5) .x-c5,html:not(.c6) .x-c6,
+html:not(.c7) .x-c7,html:not(.c9) .x-c9,html:not(.c10) .x-c10,html:not(.c4) .guide-map{display:none!important}
+:root{--hand:"Caveat",cursive;--sun:#F4C542;--sun-d:#E5B32A;--picon:#1E1C1A}
+
+/* ---------- 8 · own colours: sand + picón black + pool blue; yellow only for booking ---------- */
+html.c8{--paper:#F4ECDF;--sand:#EBE0CD;--sand-2:#E0D3BD;--ink:#1E1C1A;--line:rgba(30,28,26,.13);--teal:#16A7B8;--teal-d:#0B7F8C;--lava:#1E1C1A}
+html.c8 body{background:var(--paper)}
+html.c8 :is(.btn--teal,.nav .btn--small,.house__cta .btn--dark,.bookcard .btn--teal){background:var(--sun);color:var(--picon);font-weight:600}
+html.c8 :is(.btn--teal,.nav .btn--small,.house__cta .btn--dark):hover{background:var(--sun-d);color:var(--picon);box-shadow:0 14px 30px -14px rgba(160,115,0,.6)}
+html.c8 .why{background:var(--picon);color:var(--paper);border-top:0}
+html.c8 .why .kicker{color:var(--sun)}
+html.c8 .why .h2 em{color:#7fd8de}
+html.c8 .why__item{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+html.c8 .why__item p{color:rgba(244,236,223,.7)}
+html.c8 :is(.gitem,.other,.bookcard){background:#FFFCF6}
+
+/* ---------- 3 · live weather: small card in the hero corner (desktop), strip under the hero (phones) ---------- */
+html.c1 .hero__title{font-size:min(clamp(50px,7.4vw,118px),10.5vh)}
+.wx{color:#fff}
+.wx__h{display:flex;align-items:center;gap:9px;font:500 10px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;opacity:.8;margin-bottom:14px}
+.wx__h i{width:6px;height:6px;border-radius:50%;background:#5BE37D;animation:wxp 2.4s infinite}
+.wx dl{display:grid;grid-template-columns:repeat(4,auto);gap:0;margin:0}
+.wx dl div{padding:0 18px;border-left:1px solid rgba(255,255,255,.18)}
+.wx dl div:first-child{padding-left:0;border-left:0}
+.wx dt{font:400 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+.wx dd{margin:0;font:400 24px/1 var(--serif);white-space:nowrap}
+.wx dd:empty::before{content:"–";opacity:.4}
+@keyframes wxp{0%{box-shadow:0 0 0 0 rgba(91,227,125,.6)}70%,100%{box-shadow:0 0 0 6px rgba(91,227,125,0)}}
+.wx--card{position:absolute;z-index:3;right:var(--gut);bottom:calc(clamp(36px,6vh,70px) + 34px);padding:18px 22px 20px;border-radius:14px;
+  background:rgba(18,16,14,.32);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  opacity:0;transition:opacity 1s 2.4s}
+.is-ready .wx--card{opacity:1}
+.wx--card[hidden],.wx--strip{display:none}
+@media(max-width:1099px){
+  .wx--card{display:none!important}
+  .wx--strip:not([hidden]){display:block;color:var(--ink);background:#FFFCF6;border:1px solid var(--line);border-radius:12px;padding:16px 18px 18px;margin-bottom:44px}
+  .wx--strip dl{grid-template-columns:repeat(4,1fr)}
+  .wx--strip dl div{padding:0 10px;border-left-color:var(--line)}
+  .wx--strip dd{font-size:20px}
+  .wx--strip .wx__h{opacity:.7}
+}
+@media(max-width:420px){.wx--strip dl div{padding:0 7px}.wx--strip dd{font-size:17px}.wx--strip dt{font-size:9px;letter-spacing:.08em}}
+
+/* ---------- 6 · booking calls: trust line, CTA bands, phone booking bar ---------- */
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;color:rgba(255,255,255,.88);font:400 12px/1.3 var(--mono);letter-spacing:.04em;
+  opacity:0;transition:opacity 1s 2.3s}
+.is-ready .trust{opacity:1}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--sun)}
+@media(max-width:700px){.trust{gap:6px 14px;font-size:10.5px;margin-top:12px}.trust li:nth-child(n+3){display:none}}
+
+.cta-row{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;margin-top:clamp(36px,5vw,56px);
+  padding:26px clamp(22px,3vw,36px);border-radius:10px;background:#FFFCF6;border:1px solid var(--line)}
+.cta-row__t{font:400 clamp(24px,2.4vw,32px)/1.15 var(--serif)}
+.cta-row__s{font:400 12px/1.4 var(--mono);letter-spacing:.06em;color:var(--stone);margin-top:6px}
+.cta-row--dark{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#F4ECDF}
+.cta-row--dark .cta-row__s{color:rgba(244,236,223,.6)}
+@media(max-width:600px){.cta-row .btn{width:100%}}
+
+.mbar{display:none}
+@media(max-width:760px){
+  .mbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 10px 10px 18px;border-radius:16px;background:rgba(30,28,26,.95);color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.35);
+    transform:translateY(130%);transition:transform .45s var(--ease)}
+  .mbar.is-on{transform:none}
+  .mbar[hidden]{display:flex}
+  .mbar b{display:block;font:400 19px/1.1 var(--serif)}
+  .mbar span{font:400 11px/1.3 var(--mono);opacity:.7}
+  .mbar .btn{padding:14px 18px}
+  html.c6 #p2{bottom:84px}
+}
+
+/* ---------- 2 · real photos: clean grid ---------- */
+.life{padding:clamp(80px,10vw,130px) 0}
+.life__grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:clamp(12px,1.6vw,20px)}
+.ph{position:relative;margin:0;overflow:hidden;border-radius:8px;background:var(--sand)}
+.ph img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ph:hover img{transform:scale(1.04)}
+.ph--big{grid-row:span 2}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 12px;color:#fff;font:400 12px/1.35 var(--mono);letter-spacing:.03em;
+  background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.ph--big figcaption{font:600 26px/1.15 var(--hand);padding:60px 22px 18px}
+@media(max-width:760px){
+  .life__grid{grid-template-columns:1fr 1fr}
+  .ph--big{grid-column:span 2;grid-row:auto}
+}
+
+/* ---------- 4 · hand-drawn map ---------- */
+.hmap{margin-top:clamp(60px,8vw,110px)}
+.hmap .sec-head{margin-bottom:24px}
+.hmap__hint{font:400 15px/1.5 var(--sans);color:var(--stone);margin-top:12px}
+.hm{display:block;width:100%;height:auto;background:#EADFC9;border-radius:10px;border:1px solid var(--line)}
+.hm-land{fill:#FBF6EC;stroke:#1E1C1A;stroke-width:2.2;stroke-linejoin:round}
+.hm-land2{fill:none;stroke:#16A7B8;stroke-width:1.5;opacity:.55}
+.hm-sea{fill:none;stroke:#16A7B8;stroke-width:2;stroke-linecap:round;opacity:.6}
+.hm-road{fill:none;stroke:#1E1C1A;stroke-width:1.5;stroke-dasharray:6 6;opacity:.45}
+.hm-dots{fill:#1E1C1A;opacity:.35}
+.hm-ink{fill:none;stroke:#1E1C1A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hm-house{stroke:#1E1C1A;stroke-linejoin:round;stroke-linecap:round}
+.hm-spot{cursor:pointer}
+.hm-spot circle{fill:var(--sun);stroke:#1E1C1A;stroke-width:2;transition:r .3s}
+.hm-spot:hover circle{r:17px}
+.hm-n{font:500 14px var(--mono);text-anchor:middle;fill:#1E1C1A}
+.hm-lab{font:700 22px var(--hand);fill:#1E1C1A}
+.hm-spot:hover .hm-lab{fill:var(--teal-d)}
+.hm-town{font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;fill:#6E665D}
+.hm-big{font:700 26px var(--hand);fill:var(--teal-d)}
+.hm-sealab{font:700 40px var(--hand);fill:#16A7B8;opacity:.7}
+.hm-note{font:400 13px var(--mono);fill:#6E665D}
+.guide-map{padding:0 0 clamp(70px,8vw,110px)}
+.guide-map .hmap{margin-top:0}
+@media(max-width:600px){.hm-lab{font-size:30px}.hm-n{font-size:18px}.hm-spot circle{r:17px}}
+
+/* ---------- 5 · guide "Borja's 10 spots" ---------- */
+html.c5 .guide__list{gap:clamp(20px,2.6vw,32px)}
+html.c5 .gitem{border:1.5px solid var(--ink);border-radius:8px;padding:30px 28px 26px;box-shadow:5px 5px 0 var(--ink);scroll-margin-top:110px;
+  transition:transform .3s var(--ease),box-shadow .3s}
+html.c5 .gitem:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+html.c5 .gitem:target{box-shadow:7px 7px 0 var(--sun);border-color:var(--sun-d)}
+html.c5 .gitem__n{position:static;display:block;font:400 64px/1 var(--serif);letter-spacing:-.03em;color:var(--sun);-webkit-text-stroke:1.5px var(--ink);margin-bottom:14px}
+html.c5 .gitem .ico{position:absolute;top:30px;right:26px;width:30px;height:30px;margin:0;color:var(--teal-d)}
+html.c5 .gitem h2{font-size:30px}
+html.c5 .gitem__tip{font:600 23px/1.15 var(--hand)!important;border-top:1px dashed var(--line)}
+
+/* ---------- 7 · reviews: numbers first, short quotes, signatures ---------- */
+html.c7 #reviews .revs{display:none}
+.gb{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
+.gb__e{margin:0;background:#F4ECDF;color:#24211E;border-radius:8px;padding:28px 26px 22px;display:flex;flex-direction:column;gap:18px}
+.gb__e blockquote{font:400 19px/1.45 var(--serif);flex:1}
+.gb__e b{display:block;font:700 28px/1 var(--hand);color:var(--teal-d)}
+.gb__e span{display:block;font:400 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#6E665D;margin-top:6px}
+@media(max-width:900px){.gb{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.gb{grid-template-columns:1fr}.gb__e:nth-child(n+4){display:none}}
+
+/* ---------- 9 · price per person ---------- */
+.ppp{display:flex;flex-direction:column;gap:4px;margin:4px 0 28px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ppp__main{font:400 15px/1.2 var(--sans)}
+.ppp__main b{font:400 30px/1 var(--serif);color:var(--ink);margin:0 2px}
+.ppp__per{font:400 12px/1.3 var(--mono);letter-spacing:.05em;color:var(--teal-d)}
+.ppp--card{display:block;margin:4px 0 0;padding:0;border:0;font:400 13px/1.4 var(--mono);color:var(--teal-d)}
+.ppp--card b{font-weight:500}
+
+/* ---------- 10 · signature: island outline + the two houses ---------- */
+html.c10 .kicker::before{width:20px;height:20px;background:currentColor;-webkit-mask:var(--island) center/contain no-repeat;mask:var(--island) center/contain no-repeat}
+html.c10 .loader__line{display:none}
+.sig-loader{display:block;width:110px;height:110px;margin:14px auto}
+.sig-loader path{fill:none;stroke:var(--teal);stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.6s var(--ease) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sig-houses{display:block;width:min(220px,55vw);height:auto;color:var(--teal-d);margin-bottom:22px;opacity:.85}
+.sig-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding-bottom:36px;margin-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.6)}
+.sig-foot__h{width:min(360px,70vw);height:auto}
+.sig-foot__i{width:80px;height:80px}
+.sig-foot__i path{fill:none;stroke:var(--sun);stroke-width:1.8;stroke-linejoin:round}
+@media(max-width:600px){.sig-foot__i{display:none}}
+
+/* ---------- 11 · order: reviews right after the houses, then photos, then why direct ---------- */
+html.c11 main{display:flex;flex-direction:column}
+html.c11 main>*{order:50}
+html.c11 main>.hero{order:1}html.c11 main>.intro{order:2}html.c11 main>.marquee{order:3}html.c11 main>.houses{order:4}
+html.c11 main>.reviews{order:5}html.c11 main>.life{order:6}html.c11 main>.why{order:7}html.c11 main>.avail{order:8}
+html.c11 main>.place{order:9}html.c11 main>.faq{order:10}html.c11 main>.contact{order:11}
+
+/* ---------- test panel ---------- */
+#p2{position:fixed;z-index:9999;right:14px;bottom:14px;font:400 13px/1.3 system-ui,sans-serif;color:#fff}
+#p2>button{border:0;cursor:pointer;background:#1E1C1A;color:#fff;padding:11px 16px;border-radius:99px;font:600 12px system-ui;letter-spacing:.08em;
+  box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#p2>button b{background:var(--sun);color:#1E1C1A;border-radius:99px;padding:2px 8px;margin-left:6px}
+#p2 .p2__box{position:absolute;bottom:52px;right:0;width:min(330px,calc(100vw - 28px));background:rgba(30,28,26,.97);border-radius:14px;padding:14px 14px 10px;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);max-height:70vh;overflow:auto}
+#p2 .p2__box[hidden]{display:none}
+#p2 p{font-size:12px;opacity:.7;margin:0 0 10px}
+#p2 label{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-radius:8px;cursor:pointer}
+#p2 label:hover{background:rgba(255,255,255,.06)}
+#p2 input{accent-color:var(--sun);width:16px;height:16px;margin-top:1px;flex:none}
+#p2 .p2__all{display:flex;gap:8px;margin-top:8px}
+#p2 .p2__all button{flex:1;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;border-radius:8px;padding:7px;cursor:pointer;font:inherit}
