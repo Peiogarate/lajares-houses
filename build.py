@@ -151,8 +151,8 @@ ES.update(ES_EXTRA)
 ES.update({
     'nav.shop': 'Tienda', 'foot.shop': 'Tee Club',
     'shop.kicker': 'Lajares Houses · Drop 01', 'shop.t1': 'El Lajares',
-    'shop.lead': 'Estamos imprimiendo nuestra primera colección. Doce diseños del norte de Fuerteventura: surf, volcanes y la cabra majorera. Todavía no hay precios. Dinos cuál te gusta y te guardamos una en tu talla.',
-    'shop.soon': 'Muy pronto', 'shop.coll_k': 'La colección', 'shop.coll_t': 'Doce camisetas, <em>una isla.</em>',
+    'shop.lead': 'Estamos imprimiendo nuestra primera colección. Ocho diseños del norte de Fuerteventura: surf, volcanes y atardeceres. Todavía no hay precios. Dinos cuál te gusta y te guardamos una en tu talla.',
+    'shop.soon': 'Muy pronto', 'shop.coll_k': 'La colección', 'shop.coll_t': 'Ocho camisetas, <em>una isla.</em>',
     'shop.how_k': 'Cómo funciona', 'shop.how_t': 'Sin carrito. <em>Solo pregunta.</em>',
     'shop.s1t': 'Elige tu favorita', 'shop.s1': 'Pasa el ratón por una camiseta para ver la parte de delante, y tócala para ver más.',
     'shop.s2t': 'Escríbenos', 'shop.s2': 'Dinos el diseño y tu talla por email o por mensaje en Instagram.',
@@ -164,9 +164,9 @@ ES.update({
 })
 SHOP = {
   "en": {"title": "Lajares Tee Club · Surf T-shirts from Lajares, Fuerteventura · Lajares Houses",
-         "desc": "The first Lajares Houses T-shirt collection: twelve surf designs from Lajares and the north shore of Fuerteventura. Coming soon, ask us about yours."},
+         "desc": "The first Lajares Houses T-shirt collection: eight surf designs from Lajares and the north shore of Fuerteventura. Coming soon, ask us about yours."},
   "es": {"title": "Lajares Tee Club · Camisetas de surf de Lajares, Fuerteventura · Lajares Houses",
-         "desc": "La primera colección de camisetas de Lajares Houses: doce diseños surferos de Lajares y el norte de Fuerteventura. Muy pronto, pregúntanos por la tuya."},
+         "desc": "La primera colección de camisetas de Lajares Houses: ocho diseños surferos de Lajares y el norte de Fuerteventura. Muy pronto, pregúntanos por la tuya."},
 }
 
 def url(lang, page):
@@ -294,9 +294,16 @@ def common(lang, page, license=""):
         "act_en": "is-active" if lang == "en" else "", "act_es": "is-active" if lang == "es" else "",
     }
 
+def asset_ver(name):
+    """short content hash so browsers pick up a changed css/js file straight away"""
+    import hashlib
+    return hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
+
 def write(lang, page, html):
     if lang == "es":
         html = apply_es(html)
+    for a in ("style.css", "app.js", "shop.css", "shop.js"):
+        html = html.replace(f'assets/{a}"', f'assets/{a}?v={asset_ver(a)}"')
     out = ROOT / ("es" if lang == "es" else "") / page
     out.parent.mkdir(exist_ok=True)
     out.write_text(html, encoding="utf-8")
@@ -433,18 +440,46 @@ def build_guide(lang):
                 g_get_k=g["get_k"], g_get_t=g["get_t"], g_get=get, g_stay_k=g["stay_k"], g_stay_t=g["stay_t"], g_houses=houses)
     write(lang, page, fill((TPL / "guide.html").read_text(encoding="utf-8"), vals, lang))
 
+FULL = {
+ "en": {"title": "No villa free on those dates · Lajares Houses", "desc": "Both villas are booked on the dates you chose. See when Mali House and Dudi House are free.",
+        "kicker": "Full house", "title_h": "Even the goats <em>booked before you.</em>",
+        "lead": "Mali House and Dudi House are both taken on those dates. The good news: the pool stays heated all year, so another week works just as well. Pick new dates below.",
+        "want_k": "You asked for", "art": "Two villas with FULL signs and a goat in sunglasses on a sunbed", "sign": "FULL",
+        "cals_k": "Live availability", "cals_t": "When each house <em>is free</em>",
+        "mali": "Up to 4 guests · heated saltwater pool", "dudi": "Up to 6 guests · heated pool",
+        "booked": "Booked", "free": "Free", "prev": "Previous month", "next": "Next month"},
+ "es": {"title": "No hay villas libres en esas fechas · Lajares Houses", "desc": "Las dos villas están ocupadas en las fechas que elegiste. Mira cuándo están libres Mali House y Dudi House.",
+        "kicker": "Completo", "title_h": "Hasta las cabras <em>reservaron antes que tú.</em>",
+        "lead": "Mali House y Dudi House están ocupadas esas fechas. Lo bueno: la piscina está climatizada todo el año, así que otra semana vale igual. Elige nuevas fechas aquí abajo.",
+        "want_k": "Pediste", "art": "Dos villas con carteles de COMPLETO y una cabra con gafas de sol en una tumbona", "sign": "COMPLETO",
+        "cals_k": "Disponibilidad real", "cals_t": "Cuándo está libre <em>cada casa</em>",
+        "mali": "Hasta 4 personas · piscina climatizada de agua salada", "dudi": "Hasta 6 personas · piscina climatizada",
+        "booked": "Ocupada", "free": "Libre", "prev": "Mes anterior", "next": "Mes siguiente"},
+}
+
+def build_full(lang):
+    """page shown when someone searches dates on which no villa is free (not indexed)"""
+    page = "fully-booked.html"; t = FULL[lang]
+    vals = common(lang, page)
+    h = head(lang, page, t["title"], t["desc"], "img/hero/hero-02.jpg", {"@context": "https://schema.org", "@graph": [business()]})
+    h = h.replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"')
+    vals.update(head=h, avail_attr="", f_kicker=t["kicker"], f_title=t["title_h"], f_lead=t["lead"], f_want_k=t["want_k"],
+                f_art=t["art"], f_sign=t["sign"], f_cals_k=t["cals_k"], f_cals_t=t["cals_t"], f_mali=t["mali"], f_dudi=t["dudi"],
+                f_booked=t["booked"], f_free=t["free"], f_prev=t["prev"], f_next=t["next"])
+    write(lang, page, fill((TPL / "full.html").read_text(encoding="utf-8"), vals, lang))
+
 def build_shop(lang):
     page = "shop.html"; t = SHOP[lang]
     ld = {"@context": "https://schema.org", "@graph": [
         business(),
         {"@type": "CollectionPage", "name": "Lajares Tee Club", "description": t["desc"], "inLanguage": lang, "url": url(lang, page),
-         "image": SITE_URL + "/img/shop/tee-10-back.jpg", "isPartOf": {"@id": SITE_URL + "/#site"}},
+         "image": SITE_URL + "/img/shop/tee-11-back.jpg", "isPartOf": {"@id": SITE_URL + "/#site"}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Lajares Houses", "item": url(lang, "index.html")},
             {"@type": "ListItem", "position": 2, "name": "Lajares Tee Club", "item": url(lang, page)}]},
     ]}
     vals = common(lang, page)
-    vals.update(head=head(lang, page, t["title"], t["desc"], "img/shop/tee-10-back.jpg", ld), avail_attr="")
+    vals.update(head=head(lang, page, t["title"], t["desc"], "img/shop/tee-11-back.jpg", ld), avail_attr="")
     write(lang, page, fill((TPL / "shop.html").read_text(encoding="utf-8"), vals, lang))
 
 def build_seo_files():
@@ -478,6 +513,7 @@ if __name__ == "__main__":
             build_house(key, lang)
         build_guide(lang)
         build_shop(lang)
+        build_full(lang)
     base = "/" + SITE_URL.split("://", 1)[1].partition("/")[2].strip("/")
     base = base.rstrip("/") + "/"
     (ROOT / "404.html").write_text((TPL / "404.html").read_text(encoding="utf-8").replace("{{logo}}", LOGO).replace("{{base}}", base), encoding="utf-8")

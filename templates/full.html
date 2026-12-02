@@ -1,0 +1,99 @@
+{{head}}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300A8B5'/%3E%3Cpath d='M14 44 L28 22 L36 34 L42 26 L52 44 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{root}}assets/style.css">
+</head>
+<body class="is-loading page-house page-full">
+
+{{header}}
+<main id="top">
+  <section class="full">
+    <div class="wrap full__grid">
+      <div>
+        <p class="kicker">{{f_kicker}}</p>
+        <h1 class="full__title">{{f_title}}</h1>
+        <p class="full__lead">{{f_lead}}</p>
+        <p class="full__want">{{f_want_k}} <b id="fullWant"></b></p>
+      </div>
+      <svg class="full__art" viewBox="0 0 520 400" role="img" aria-label="{{f_art}}">
+        <circle class="sun" cx="430" cy="70" r="38" fill="#F4C542"/>
+        <path d="M20 300 Q130 270 260 292 T500 286" fill="none" stroke="#1E1C1A" stroke-width="3" stroke-linecap="round"/>
+        <!-- two villas -->
+        <g fill="#fff" stroke="#1E1C1A" stroke-width="4" stroke-linejoin="round">
+          <path d="M40 292 V200 H140 V292"/><path d="M140 292 V170 H250 V292"/>
+          <path d="M270 292 V205 H360 V292"/><path d="M360 292 V178 H470 V292"/>
+        </g>
+        <g fill="#0B8F9C" opacity=".55"><rect x="62" y="232" width="34" height="40"/><rect x="168" y="208" width="58" height="50"/>
+          <rect x="290" y="236" width="32" height="38"/><rect x="386" y="214" width="58" height="48"/></g>
+        <!-- the "full" signs -->
+        <g transform="rotate(-6 195 140)"><path d="M168 170 L195 128 L222 170" fill="none" stroke="#1E1C1A" stroke-width="2.5"/>
+          <rect x="150" y="128" width="90" height="30" rx="4" fill="#D9653F" stroke="#1E1C1A" stroke-width="3"/>
+          <text x="195" y="149" text-anchor="middle" font-family="DM Mono, monospace" font-size="15" font-weight="500" fill="#fff" letter-spacing="2">{{f_sign}}</text></g>
+        <g transform="rotate(5 415 140)"><path d="M388 178 L415 134 L442 178" fill="none" stroke="#1E1C1A" stroke-width="2.5"/>
+          <rect x="370" y="134" width="90" height="30" rx="4" fill="#D9653F" stroke="#1E1C1A" stroke-width="3"/>
+          <text x="415" y="155" text-anchor="middle" font-family="DM Mono, monospace" font-size="15" font-weight="500" fill="#fff" letter-spacing="2">{{f_sign}}</text></g>
+        <!-- the goat that booked first: on a sunbed, sunglasses on -->
+        <g class="goat" transform="translate(170 238)" stroke="#1E1C1A" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 100 H190 M14 100 L0 128 M176 100 L190 128" fill="none" stroke-width="4.5"/>
+          <path d="M22 100 L56 64" fill="none" stroke-width="4.5"/>
+          <ellipse cx="116" cy="80" rx="62" ry="22" fill="#F4ECDF" stroke-width="3.5"/>
+          <path d="M166 76 q24 -8 30 6 M162 88 q26 0 30 12" fill="none" stroke-width="3.5"/>
+          <path d="M84 62 q-10 -14 2 -22" fill="none" stroke-width="3"/>
+          <path d="M40 28 q-10 -26 -28 -30 M66 28 q8 -26 26 -28" fill="none" stroke-width="4.5"/>
+          <path d="M30 40 q-18 -4 -24 6 q12 8 24 1" fill="#F4ECDF" stroke-width="3"/>
+          <path d="M76 40 q18 -6 24 4 q-12 8 -24 2" fill="#F4ECDF" stroke-width="3"/>
+          <path d="M53 84 q-24 0 -26 -26 q-2 -30 26 -32 q28 2 26 32 q-2 26 -26 26 z" fill="#F4ECDF" stroke-width="3.5"/>
+          <rect x="31" y="44" width="19" height="12" rx="4" fill="#1E1C1A" stroke="none"/>
+          <rect x="56" y="44" width="19" height="12" rx="4" fill="#1E1C1A" stroke="none"/>
+          <path d="M50 48 h6" fill="none" stroke-width="3"/>
+          <path d="M44 68 q9 7 18 0" fill="none" stroke-width="3"/>
+          <path d="M48 84 q-2 14 -8 20 q10 -2 14 -12" fill="#F4ECDF" stroke-width="3"/>
+        </g>
+        <!-- a drink, of course -->
+        <g stroke="#1E1C1A" stroke-linejoin="round" stroke-linecap="round"><path d="M392 338 l6 -28 h20 l6 28 z" fill="#F4C542" stroke-width="3"/>
+          <path d="M412 310 l10 -24" stroke-width="3"/><circle cx="400" cy="306" r="7" fill="#D9653F" stroke-width="2.5"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="fcals">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker">{{f_cals_k}}</p>
+        <h2 class="h2">{{f_cals_t}}</h2>
+      </header>
+      <div class="fcals__grid" id="fullCals">
+        <div class="fcal" data-house="mali">
+          <div class="fcal__top">
+            <div><p class="fcal__name"><i></i>Mali House</p><p class="fcal__meta">{{f_mali}}</p></div>
+            <div class="fcal__nav"><button class="cal__nav" type="button" data-step="-1" aria-label="{{f_prev}}">‹</button><button class="cal__nav" type="button" data-step="1" aria-label="{{f_next}}">›</button></div>
+          </div>
+          <div class="cal__months fcal__months"></div>
+          <div class="fcal__legend"><span><i class="lg lg--busy"></i>{{f_booked}}</span><span><i class="lg lg--free"></i>{{f_free}}</span></div>
+          <p class="fcal__note" aria-live="polite"></p>
+          <a class="btn btn--teal fcal__cta" href="mali-house.html#availability" hidden></a>
+        </div>
+        <div class="fcal" data-house="dudi">
+          <div class="fcal__top">
+            <div><p class="fcal__name"><i></i>Dudi House</p><p class="fcal__meta">{{f_dudi}}</p></div>
+            <div class="fcal__nav"><button class="cal__nav" type="button" data-step="-1" aria-label="{{f_prev}}">‹</button><button class="cal__nav" type="button" data-step="1" aria-label="{{f_next}}">›</button></div>
+          </div>
+          <div class="cal__months fcal__months"></div>
+          <div class="fcal__legend"><span><i class="lg lg--busy"></i>{{f_booked}}</span><span><i class="lg lg--free"></i>{{f_free}}</span></div>
+          <p class="fcal__note" aria-live="polite"></p>
+          <a class="btn btn--teal fcal__cta" href="dudi-house.html#availability" hidden></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{contact}}
+</main>
+
+{{footer}}
+<script src="{{root}}data/availability.js"></script>
+<script src="{{root}}assets/app.js"></script>
+</body>
+</html>

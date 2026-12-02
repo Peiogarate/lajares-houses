@@ -665,3 +665,71 @@ body{font-weight:400}
 :is(.hero__title,.h2,.h3,.statement,.contact__title,.stat__n,.loader__word,.menu a,.nav__logo-main,.req__house,.month__name,.specs b,.dist b,summary,.foot__logo,.marquee__track) em,.marquee__track{font-style:normal!important;color:var(--teal-d)}
 .hero__title em{color:#F4C542!important}
 :is(.kicker,.btn,.link,.nav__links a,.house__tag,.house__num,.crumbs,.side__h,.contact__grid span,.lang,.loader__sub,.nav__logo-sub,.quick__field span,.month__dow,.req label span,.req__dates span){font-family:var(--mono)!important;letter-spacing:.08em}
+
+/* ---------------- calendars: one colour per house, booked nights easy to see ---------------- */
+:root{--mali:#0B8F9C;--dudi:#D9653F}
+.cal[data-house="mali"],.fcal[data-house="mali"]{--hc:var(--mali)}
+.cal[data-house="dudi"],.fcal[data-house="dudi"]{--hc:var(--dudi)}
+.cal[data-house] .day.is-busy,.fcal .day.is-busy{color:var(--hc);opacity:1;text-decoration:line-through;text-decoration-color:var(--hc);text-decoration-thickness:2px;font-weight:500}
+.cal[data-house] .day.is-busy::after,.fcal .day.is-busy::after{inset:2px;border-radius:8px;
+  background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--hc) 20%,transparent) 0 4px,color-mix(in srgb,var(--hc) 8%,transparent) 4px 8px)}
+.cal[data-house] .lg--busy{background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--hc) 35%,#fff) 0 3px,#fff 3px 5px);border-color:var(--hc)}
+.cal[data-house] .lg--sel{background:var(--hc);border-color:var(--hc)}
+.cal[data-house] .day.is-start::before,.cal[data-house] .day.is-end::before,.fcal .day.is-start::before,.fcal .day.is-end::before{background:var(--hc)}
+.cal[data-house] .day.is-range,.fcal .day.is-range{background:color-mix(in srgb,var(--hc) 14%,transparent)}
+.cal[data-house] .day.is-start,.fcal .day.is-start{background:linear-gradient(90deg,transparent 50%,color-mix(in srgb,var(--hc) 14%,transparent) 50%)}
+.cal[data-house] .day.is-end,.fcal .day.is-end{background:linear-gradient(90deg,color-mix(in srgb,var(--hc) 14%,transparent) 50%,transparent 50%)}
+.cal[data-house] .day.is-start.is-end,.fcal .day.is-start.is-end{background:none}
+#calTabs button::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+#calTabs button[data-h="mali"]::before{background:var(--mali)}
+#calTabs button[data-h="dudi"]::before{background:var(--dudi)}
+.cal__both{color:var(--hc,var(--teal-d));font-weight:500;white-space:nowrap}
+/* search calendar (both houses): a coloured bar per booked house under the day number */
+.day .hd{position:absolute;left:22%;right:22%;bottom:12%;display:flex;gap:2px;pointer-events:none}
+.day .hd i{flex:1;height:3px;border-radius:2px}
+.hd--mali{background:var(--mali)}.hd--dudi{background:var(--dudi)}
+.day.is-full{color:#a9a197;text-decoration:line-through}
+.hd-legend{display:flex;gap:18px;flex-wrap:wrap;margin:10px 4px 0;font-size:12.5px;color:var(--stone)}
+.hd-legend span{display:flex;align-items:center;gap:7px}.hd-legend i{display:inline-block;width:16px;height:4px;border-radius:2px}
+
+/* ---------------- "full house" page ---------------- */
+.full{padding:clamp(130px,16vh,180px) 0 clamp(70px,9vw,120px);background:var(--sand,#EBE0CD)}
+.full__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,70px);align-items:center}
+.full__title{font:400 clamp(44px,6.4vw,92px)/1.02 var(--serif);letter-spacing:-.01em;margin:0 0 22px;text-wrap:balance}
+.full__title em{font-style:normal;color:var(--teal-d)}
+.full__lead{font-size:clamp(17px,1.5vw,20px);line-height:1.55;max-width:34em;margin:0 0 14px}
+.full__want{font:500 13px/1.4 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--stone)}
+.full__want b{color:var(--ink);font-weight:500}
+.full__art{width:100%;height:auto;max-width:520px;justify-self:center}
+.full__art .sun{animation:fullsun 6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.full__art .goat{animation:fullgoat 3.2s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes fullsun{50%{transform:scale(1.08)}}
+@keyframes fullgoat{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.full__art .sun,.full__art .goat{animation:none}}
+.fcals{padding:clamp(60px,8vw,100px) 0}
+.fcals__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,36px);margin-top:30px}
+.fcal{background:#fff;border:1px solid var(--line);border-top:5px solid var(--hc);border-radius:10px;padding:clamp(18px,2.4vw,30px)}
+.fcal__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.fcal__name{font:400 26px/1.1 var(--serif);margin:0;display:flex;align-items:center;gap:10px}
+.fcal__name i{width:12px;height:12px;border-radius:50%;background:var(--hc)}
+.fcal__meta{font-size:13px;color:var(--stone);margin:0}
+.fcal__nav{display:flex;gap:8px}
+.fcal__note{min-height:3em;font-size:14.5px;line-height:1.45;margin:12px 0 0;color:var(--ink)}
+.fcal__cta{margin-top:14px;background:var(--hc)!important;color:#fff!important}
+.fcal__legend{display:flex;gap:18px;font-size:12.5px;color:var(--stone);margin-top:12px}
+.fcal__legend span{display:flex;align-items:center;gap:7px}
+.fcal__legend .lg--busy{background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--hc) 35%,#fff) 0 3px,#fff 3px 5px);border-color:var(--hc)}
+@media (max-width:860px){.full__grid,.fcals__grid{grid-template-columns:1fr}.full__art{max-width:360px;order:-1}}
+.fcal__months{grid-template-columns:1fr!important}
+.fcal .month__name{font-size:24px;white-space:nowrap}
+.fcal .day{font-size:15px}
+.fcal__cta[hidden]{display:none!important}
+/* cleaner look (v2): booked nights = soft grey number + a small dot in the house colour, no stripes */
+.cal[data-house] .day.is-busy,.fcal .day.is-busy{color:#b9b1a7;text-decoration:none;font-weight:400}
+.cal[data-house] .day.is-busy::after,.fcal .day.is-busy::after{inset:auto;left:50%;bottom:13%;width:5px;height:5px;border-radius:50%;
+  background:var(--hc);transform:translateX(-50%);z-index:1}
+.cal[data-house] .lg--busy,.fcal__legend .lg--busy{background:radial-gradient(circle,var(--hc) 0 3px,#F1ECE4 3.5px);border-color:#E3DCD2}
+.day .hd{left:0;right:0;bottom:13%;justify-content:center;gap:3px}
+.day .hd i{flex:none;width:5px;height:5px;border-radius:50%}
+.day.is-full{color:#b9b1a7;text-decoration:none}
+.hd-legend i{width:7px;height:7px;border-radius:50%}

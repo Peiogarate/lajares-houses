@@ -27,15 +27,11 @@
   };
   const TEES = [
     ['01', 'Lajares ×5 · Volcano', 'black', 'Five rows of LAJARES filled with a session at the volcano.', 'Cinco filas de LAJARES rellenas con una sesión en el volcán.'],
-    ['02', 'Lajares ×5 · Outline', 'navy', 'Photo rows and outline letters, one after the other.', 'Filas de foto y letras con borde, una tras otra.'],
     ['03', 'Lajares ×5 · Sunset', 'white', 'The north shore sunset on all five rows.', 'El atardecer del norte en las cinco filas.'],
     ['04', 'Lajares Magazine', 'white', 'A surf magazine cover made in Lajares, barcode included.', 'Una portada de revista de surf hecha en Lajares, con código de barras y todo.'],
     ['05', 'The Lighthouse Peak', 'black', 'A panoramic strip of the wave by El Tostón lighthouse.', 'Una banda panorámica de la ola junto al faro de El Tostón.'],
     ['06', 'Fuerte / Ventura', 'cream', 'Big letters and a band of photo running through VENTURA.', 'Letras grandes y una banda de foto que atraviesa VENTURA.'],
     ['07', 'North Shore Polaroid', 'white', 'One instant photo of the north shore.', 'Una foto instantánea del norte de la isla.'],
-    ['08', 'Lajares ×5', 'black', 'Type only. The classic.', 'Solo letras. La clásica.'],
-    ['09', 'Lajares ×5 · Photo Row', 'black', 'The middle row is a window onto the waves.', 'La fila del centro es una ventana a las olas.'],
-    ['10', 'Majorero', 'black', 'The island goat and two crossed boards.', 'La cabra de la isla y dos tablas cruzadas.'],
     ['11', 'El Cotillo', 'cream', 'The cliffs of El Cotillo at sunset, in a classic surf-shop frame.', 'Los acantilados de El Cotillo al atardecer, en un marco clásico de surf-shop.',
      'Small El Cotillo + Lajares print', 'El Cotillo y Lajares, en pequeño'],
     ['12', 'North Shore', 'cream', 'A north shore wave with Lanzarote on the horizon, framed.', 'Una ola del North Shore con Lanzarote al fondo, enmarcada.',
@@ -75,7 +71,7 @@
 
   /* ---------- shuffling deck ---------- */
   const deck = $('deck'), stage = $('stage');
-  const DECK = ['10', '01', '06', '05', '04'];
+  const DECK = ['11', '01', '06', '05', '04'];
   deck.innerHTML = DECK.map((n) => `<div class="sx-card"><img src="${img(n, 'back')}" alt=""></div>`).join('');
   let order = [...deck.children];
   const ROT = [-4, 3, -2, 5, -6];

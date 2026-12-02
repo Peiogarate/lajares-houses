@@ -23,6 +23,9 @@
       guests: (n) => `${n} guest${n === 1 ? '' : 's'}`,
       add: 'Add date', free: 'Available for your dates', busy: 'Booked on these dates', ask: 'Ask us for these dates', tooMany: (n) => `Sleeps up to ${n}`,
       searchNeed: 'Choose your check-in and check-out first.',
+      bookedBy: (h) => `${h} booked`, bothBooked: 'Both booked', seeBoth: 'See when each house is free',
+      nextFree: (h, d) => `${h} is free from ${d} for the same nights.`, noneSoon: (h) => `${h}: no gap of that length in the next months. Try fewer nights.`,
+      bookThese: (h) => `Book ${h} for these dates`, pickHere: 'Tap your arrival day, then your departure day.',
       subject: (h, a, b) => `Booking request · ${h} · ${a} → ${b}`,
       body: (d) => `Hi! I'd like to book ${d.house}.\n\nCheck-in: ${d.inn}\nCheck-out: ${d.out}\nNights: ${d.nights}\nGuests: ${d.guests}\nName: ${d.name}\nEmail: ${d.email}\n\n${d.msg}`,
     },
@@ -34,6 +37,9 @@
       guests: (n) => `${n} huésped${n === 1 ? '' : 'es'}`,
       add: 'Añadir fecha', free: 'Libre en tus fechas', busy: 'Ocupada en esas fechas', ask: 'Consúltanos esas fechas', tooMany: (n) => `Máximo ${n} personas`,
       searchNeed: 'Elige primero la entrada y la salida.',
+      bookedBy: (h) => `${h} ocupada`, bothBooked: 'Las dos ocupadas', seeBoth: 'Mira cuándo está libre cada casa',
+      nextFree: (h, d) => `${h} está libre desde el ${d} para las mismas noches.`, noneSoon: (h) => `${h}: no hay un hueco tan largo en los próximos meses. Prueba con menos noches.`,
+      bookThese: (h) => `Reservar ${h} en estas fechas`, pickHere: 'Toca tu día de llegada y luego el de salida.',
       subject: (h, a, b) => `Solicitud de reserva · ${h} · ${a} → ${b}`,
       body: (d) => `¡Hola! Me gustaría reservar ${d.house}.\n\nEntrada: ${d.inn}\nSalida: ${d.out}\nNoches: ${d.nights}\nHuéspedes: ${d.guests}\nNombre: ${d.name}\nEmail: ${d.email}\n\n${d.msg}`,
     },
@@ -351,6 +357,15 @@
         const canBeOut = this.inD && !this.outD && k > this.inD && (!limit || k <= limit);
         if (k < todayIso) { b.classList.add('is-past'); b.disabled = true; }
         else if (busy) { b.classList.add('is-busy'); if (!canBeOut) b.disabled = true; }
+        else if (!this.house && k >= todayIso) {
+          // the search calendar covers both houses: a coloured mark for each house that is booked that night
+          const bm = busyNight('mali', k), bd = busyNight('dudi', k);
+          if (bm || bd) {
+            b.classList.add(bm && bd ? 'is-full' : 'is-half');
+            b.insertAdjacentHTML('beforeend', `<i class="hd">${bm ? '<i class="hd--mali"></i>' : ''}${bd ? '<i class="hd--dudi"></i>' : ''}</i>`);
+            b.title = bm && bd ? t('bothBooked') : t('bookedBy', HOUSES[bm ? 'mali' : 'dudi'].name);
+          }
+        }
         if (k === todayIso) b.classList.add('is-today');
         b.setAttribute('aria-label', fmt(k, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
         g.appendChild(b);
@@ -423,6 +438,8 @@
       onChange: () => { labels(); if (picker.inD && picker.outD) setTimeout(close, 350); },
     });
     if (stay.guests) sGuests.value = stay.guests;
+    $('#popMonths').insertAdjacentHTML('afterend', `<p class="hd-legend"><span><i class="hd--mali"></i>${t('bookedBy', 'Mali House')}</span>`
+      + `<span><i class="hd--dudi"></i>${t('bookedBy', 'Dudi House')}</span></p>`);
     $$('[data-open]', search).forEach((b) => b.addEventListener('click', () => (pop.hidden ? open() : close())));
     $$('[data-step]', pop).forEach((b) => b.addEventListener('click', () => picker.step(+b.dataset.step)));
     $('#popClear').addEventListener('click', () => { picker.set(null, null); labels(); });
@@ -434,6 +451,9 @@
       e.preventDefault();
       if (!picker.inD || !picker.outD) { open(); toast(t('searchNeed')); return; }
       stay.in = picker.inD; stay.out = picker.outD; stay.guests = +sGuests.value; saveStay();
+      // no house can take them on those dates -> the "full house" page with both calendars
+      const fits = Object.keys(HOUSES).some((k) => stay.guests <= HOUSES[k].max && (!hasData(k) || rangeFree(k, stay.in, stay.out)));
+      if (!fits) { location.href = search.dataset.full || 'fully-booked.html'; return; }
       badges();
       if (window.__cal) window.__cal.useStay();
       $('#houses').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
@@ -453,6 +473,7 @@
           onChange: (why) => { if (why === 'blocked') this.shake(); this.update(); },
         });
         if (fixed) { const tabs = $('#calTabs'); if (tabs) tabs.style.display = 'none'; }
+        $('.cal').dataset.house = this.house;
         this.useStay();
       },
       useStay() {
@@ -463,13 +484,13 @@
       },
       setHouse(h) {
         if (!HOUSES[h]) return;
-        this.house = h; this.picker.house = h;
+        this.house = h; this.picker.house = h; $('.cal').dataset.house = h;
         $$('#calTabs button').forEach((b) => b.classList.toggle('is-active', b.dataset.h === h));
         this.useStay();
       },
       shake() {
         const c = $('.cal'); c.classList.remove('is-shake'); void c.offsetWidth; c.classList.add('is-shake');
-        setTimeout(() => { $('#calNote').textContent = t('blocked'); }, 0);
+        setTimeout(() => { $('#calNote').innerHTML = `${t('blocked')} <a href="fully-booked.html" class="cal__both">${t('seeBoth')} →</a>`; }, 0);
       },
       update() {
         const p = this.picker;
@@ -605,6 +626,44 @@
         card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
       });
       card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  }
+
+  /* ---------------- "full house" page: both calendars side by side ---------------- */
+  const full = $('#fullCals');
+  if (full) {
+    const want = $('#fullWant');
+    if (stay.in && stay.out) {
+      want.textContent = `${fmt(stay.in, { day: 'numeric', month: 'long' })} → ${fmt(stay.out, { day: 'numeric', month: 'long' })}`;
+    } else want.closest('p').hidden = true;
+    const n = stay.in && stay.out ? nightsBetween(stay.in, stay.out) : 0;
+    // first gap of the same length on or after the wanted arrival, up to ~5 months ahead
+    const nextGap = (h) => {
+      let d = stay.in && stay.in > todayIso ? parse(stay.in) : today;
+      for (let i = 0; i < 160; i++, d = addDays(d, 1)) { const a = iso(d), b = iso(addDays(d, n)); if (rangeFree(h, a, b)) return a; }
+      return null;
+    };
+    $$('.fcal', full).forEach((box) => {
+      const h = box.dataset.house, note = $('.fcal__note', box), cta = $('.fcal__cta', box);
+      if (n) {
+        const g = nextGap(h);
+        note.textContent = g ? t('nextFree', HOUSES[h].name, fmt(g, { weekday: 'short', day: 'numeric', month: 'long' })) : t('noneSoon', HOUSES[h].name);
+      } else note.textContent = t('pickHere');
+      const p = new Picker($('.fcal__months', box), {
+        house: h, months: 1, inD: null, outD: null,
+        onChange: (why) => {
+          if (why === 'blocked') { note.textContent = t('blocked'); cta.hidden = true; return; }
+          if (p.inD && p.outD) {
+            stay.in = p.inD; stay.out = p.outD; saveStay();
+            note.textContent = `${fmt(p.inD, { weekday: 'short', day: 'numeric', month: 'short' })} → ${fmt(p.outD, { weekday: 'short', day: 'numeric', month: 'short' })} · ${nightsBetween(p.inD, p.outD)}`;
+            cta.hidden = false;
+          } else { note.textContent = t('pickOut'); cta.hidden = true; }
+        },
+      });
+      cta.textContent = t('bookThese', HOUSES[h].name);
+      const start = stay.in && stay.in >= todayIso ? parse(stay.in) : today;
+      p.view = new Date(start.getFullYear(), start.getMonth(), 1); p.render(false);
+      $$('[data-step]', box).forEach((b) => b.addEventListener('click', () => p.step(+b.dataset.step)));
     });
   }
 

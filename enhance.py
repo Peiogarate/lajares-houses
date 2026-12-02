@@ -208,6 +208,12 @@ def post(name, lang):
                     x["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": r["score"], "ratingCount": r["count"], "bestRating": 5}
             return '<script type="application/ld+json">' + json.dumps(j, ensure_ascii=False) + "</script>"
         s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', add_rating, s, flags=re.S)
+    # guide: the map goes right after Borja's intro, as an overview before the 10 cards
+    if name == "lajares-guide.html":
+        s, gmap = cut_section(s, '<section class="guide-map">')
+        inner = gmap[gmap.index('<div class="hmap'):gmap.rindex("</div></div></section>")] + "</div>" if gmap else ""
+        s = re.sub(r'<div class="wrap">(\s*)<div class="guide__list">',
+                   lambda m: f'<div class="wrap guide__map">{inner}</div>\n    <div class="wrap">{m.group(1)}<div class="guide__list">', s, count=1)
     # design: on the home, the houses come straight after the hero, then the reviews; the intro moves below
     if name == "index.html":
         s, intro = cut_section(s, '<section class="intro" id="intro">')
@@ -218,6 +224,9 @@ def post(name, lang):
 CSS = """/* prueba 3 · cambios de las skills (accesibilidad, crítica de diseño) */
 :root{--teal-d:#006B74}                                   /* teal text 4.0:1 -> 5.5:1 on cream (WCAG AA) */
 h1,h2,.h2,.contact__title,.statement,.cta-row__t{text-wrap:balance}
+html.c8 .page-house .nav:not(.is-solid) .btn--small{background:var(--sun);color:var(--picon)}   /* house pages: yellow 'Book direct' readable */
+.page-guide main > *,.page-house main > *{order:0!important}   /* the new home order is only for the home */
+.guide__map .hmap{margin:clamp(30px,5vw,60px) 0 clamp(50px,7vw,90px)}
 .skip{position:absolute;left:-9999px;top:8px;z-index:9999;background:#fff;color:#1F1D1B;padding:12px 18px;border-radius:8px;font:500 14px var(--sans)}
 .skip:focus{left:12px}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--sun,#F4C542);outline-offset:3px}
