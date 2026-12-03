@@ -172,3 +172,6 @@ ARTICLES = [
   },
  },
 ]
+
+from articles_more import MORE
+ARTICLES += MORE

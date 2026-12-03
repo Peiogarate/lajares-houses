@@ -36,9 +36,9 @@ META = {
  ("es", "dudi-house.html"): ("Dudi House · Villa con piscina climatizada para 6, Lajares",
                              "Villa de 3 dormitorios para 6 con piscina privada climatizada en Lajares, Fuerteventura. ★4,95 de 75 huéspedes. Calendario real y reserva directa."),
 }
-ALT = {"en": {"island-06": "Lajares village and the volcanoes at dusk", "island-03-sm": "Surfer walking to the waves on the north shore",
+ALT = {"en": {"island-06": "Cactus garden and lava-stone wall in Lajares", "island-03-sm": "Surfer walking to the waves on the north shore",
               "island-02-sm": "Books on the shelf for lazy afternoons"},
-       "es": {"island-06": "Lajares y los volcanes al atardecer", "island-03-sm": "Surfista caminando hacia las olas en la costa norte",
+       "es": {"island-06": "Jardín de cactus y muro de piedra volcánica en Lajares", "island-03-sm": "Surfista caminando hacia las olas en la costa norte",
               "island-02-sm": "Libros en la estantería para las tardes tranquilas"}}
 SKIP = {"en": "Skip to content", "es": "Saltar al contenido"}
 
@@ -350,6 +350,9 @@ LLMS = """# Lajares Houses
 - [Surfing in Lajares in winter](https://lajareshouses.com/surf-lajares-winter.html): swell season, water temperature, spots
 - [Things to do in El Cotillo](https://lajareshouses.com/things-to-do-el-cotillo.html): lagoons, beaches, tower, lighthouse
 - [Fuerteventura in January](https://lajareshouses.com/fuerteventura-in-january.html): weather, packing, a week's plan
+- [Calderón Hondo hike](https://lajareshouses.com/calderon-hondo-hike.html): the volcano walk from Lajares
+- [Best beaches in the north](https://lajareshouses.com/best-beaches-north-fuerteventura.html): lagoons, wild beaches, dunes, Majanicho, Lobos
+- [Lajares village](https://lajareshouses.com/lajares-village.html): the surf village, Saturday market, starry nights
 - [Versión en español](https://lajareshouses.com/es/)
 """
 
