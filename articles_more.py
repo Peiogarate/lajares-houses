@@ -10,13 +10,13 @@ MORE = [
    "sections": [
     ("A volcano on the doorstep", [
       "Calderón Hondo is one of the cones of the volcanic chain that runs between Lajares and Corralejo. Its crater is deep and almost perfectly round, and from the rim you look straight down into it.",
-      "The landscape on the way up is pure Fuerteventura: dark lava fields, red and ochre slopes, and the Atlantic on the horizon."], None, ""),
+      "The landscape on the way up is pure Fuerteventura: dark lava fields, red and ochre slopes, and the Atlantic on the horizon."], "img/articles/calderon-cone.jpg", ""),
     ("The walk", [
       "The path starts on the edge of Lajares and climbs gently across the lava field to the rim, where there is a small viewing platform over the crater. It is well trodden and easy to follow.",
       "At an easy pace, allow about two hours there and back, with time to stop at the top. It is a walk, not a climb: good shoes and a bit of patience on the loose stones are enough."], None, "Stay on the path: the lava field is fragile and the stones are sharp."),
     ("What you see from the top", [
       "On a clear day the view takes in the whole north: the chain of volcanoes, the dunes of Corralejo, the islet of Lobos and Lanzarote across the water. Down in the crater, the colours change with the light all day.",
-      "Keep an eye out for the Barbary ground squirrels that live among the rocks. They are used to walkers, but please don't feed them."], None, ""),
+      "Keep an eye out for the Barbary ground squirrels that live among the rocks. They are used to walkers, but please don't feed them."], "img/articles/calderon-view.jpg", ""),
     ("When to go and what to take", [
       "Early morning and the last hours before sunset are the best times: softer light, cooler air and fewer people. In the middle of the day there is no shade at all.",
       "Take water, sun cream, a hat and a windbreaker: the rim is exposed and the wind can be strong. Then come back for a swim in the heated pool."], None, "Go early or at sunset, and take water and a windbreaker."),
@@ -37,13 +37,13 @@ MORE = [
    "sections": [
     ("Un volcán en la puerta de casa", [
       "El Calderón Hondo es uno de los conos de la cadena volcánica que va de Lajares a Corralejo. Su cráter es profundo y casi perfectamente redondo, y desde el borde se ve hasta el fondo.",
-      "El paisaje de la subida es Fuerteventura en estado puro: campos de lava oscura, laderas rojas y ocres, y el Atlántico al fondo."], None, ""),
+      "El paisaje de la subida es Fuerteventura en estado puro: campos de lava oscura, laderas rojas y ocres, y el Atlántico al fondo."], "img/articles/calderon-cone.jpg", ""),
     ("La ruta", [
       "El sendero sale de las afueras de Lajares y sube suavemente por el campo de lava hasta el borde, donde hay un pequeño mirador sobre el cráter. Está muy pisado y se sigue sin problema.",
       "A ritmo tranquilo, calcula unas dos horas ida y vuelta, con parada arriba. Es un paseo, no una escalada: basta con buen calzado y algo de paciencia con las piedras sueltas."], None, "No te salgas del camino: el campo de lava es frágil y las piedras cortan."),
     ("Qué se ve desde arriba", [
       "Con el día claro se ve todo el norte: la cadena de volcanes, las dunas de Corralejo, el islote de Lobos y Lanzarote al otro lado del mar. Dentro del cráter, los colores cambian con la luz durante todo el día.",
-      "Fíjate en las ardillas morunas que viven entre las rocas. Están acostumbradas a la gente, pero no les des de comer."], None, ""),
+      "Fíjate en las ardillas morunas que viven entre las rocas. Están acostumbradas a la gente, pero no les des de comer."], "img/articles/calderon-view.jpg", ""),
     ("Cuándo ir y qué llevar", [
       "Primera hora de la mañana y las últimas horas antes del atardecer son los mejores momentos: luz más suave, menos calor y menos gente. A mediodía no hay ni una sombra.",
       "Lleva agua, crema solar, gorra y un cortavientos: el borde está expuesto y el viento puede ser fuerte. Y luego, a la piscina climatizada."], None, "Ve temprano o al atardecer, y lleva agua y un cortavientos."),
@@ -58,7 +58,7 @@ MORE = [
   },
  },
  {
-  "slug": "best-beaches-north-fuerteventura.html", "hero": "img/articles/beaches-sand.jpg",
+  "slug": "best-beaches-north-fuerteventura.html", "hero": "img/articles/beaches-coast.jpg",
   "en": {
    "title": "The best beaches in the north of Fuerteventura",
    "desc": "A local's guide to the beaches around Lajares: the calm lagoons of El Cotillo, the wild beaches under the cliffs, the dunes of Corralejo, Majanicho's rock pools and Lobos island.",
@@ -67,16 +67,16 @@ MORE = [
    "sections": [
     ("For calm water: El Cotillo's lagoons", [
       "North of El Cotillo, a reef shelters shallow turquoise lagoons with white sand. On a calm day the water is still and clear, the best place on the north coast for small children and for snorkelling.",
-      "They are at their best at low tide. More on El Cotillo in our <a href=\"things-to-do-el-cotillo.html\">guide to the village</a>."], None, "Check the tide table: the lagoons are best at low tide."),
+      "They are at their best at low tide. More on El Cotillo in our <a href=\"things-to-do-el-cotillo.html\">guide to the village</a>."], "img/articles/beaches-pool.jpg", "Check the tide table: the lagoons are best at low tide."),
     ("For the wild Atlantic: the beaches under the cliffs", [
       "South of El Cotillo the beaches are long, golden and backed by tall cliffs. This is where the Atlantic arrives in full force: great for walks, surfing on the right days and sunsets.",
       "The sea can be strong here, with currents: swim only on calm days, and stay where you can stand."], "img/articles/january-sunset2.jpg", ""),
     ("For the postcard: the dunes of Corralejo", [
       "Fifteen minutes east of Lajares, the Corralejo natural park is a sea of white sand dunes meeting turquoise water, with long beaches along the coast. It is a beautiful place to walk and swim, and on windy days the kites come out.",
-      "There is little shade and it can be windy: go early or late, and take water."], None, ""),
+      "There is little shade and it can be windy: go early or late, and take water."], "img/articles/beaches-sandprints.jpg", ""),
     ("For something different: Majanicho", [
       "Majanicho is not a sandy beach but a handful of white fishermen's huts at the end of a dirt track, with rock pools and the sea all around. It feels like the island fifty years ago.",
-      "Good for a walk and a look at the pools; the waves on the reef nearby are for experienced surfers."], None, "The track is bumpy: go slowly and leave nothing in the car."),
+      "Good for a walk and a look at the pools; the waves on the reef nearby are for experienced surfers."], "img/articles/beaches-majanicho.jpg", "The track is bumpy: go slowly and leave nothing in the car."),
     ("For a day trip: Lobos island", [
       "A short ferry ride from Corralejo takes you to Lobos, a small protected island with a lagoon-like beach, a walking trail around the island and a small volcano to climb.",
       "Visits need a free permit booked online in advance, so plan it a few days ahead."], None, ""),
@@ -97,16 +97,16 @@ MORE = [
    "sections": [
     ("Para agua tranquila: los lagos de El Cotillo", [
       "Al norte de El Cotillo, un arrecife protege lagunas poco profundas de agua turquesa y arena blanca. Los días de calma el agua está quieta y transparente: el mejor sitio de la costa norte para niños pequeños y para hacer snorkel.",
-      "Están mejor con marea baja. Más sobre El Cotillo en nuestra <a href=\"things-to-do-el-cotillo.html\">guía del pueblo</a>."], None, "Mira la tabla de mareas: los lagos están mejor con marea baja."),
+      "Están mejor con marea baja. Más sobre El Cotillo en nuestra <a href=\"things-to-do-el-cotillo.html\">guía del pueblo</a>."], "img/articles/beaches-pool.jpg", "Mira la tabla de mareas: los lagos están mejor con marea baja."),
     ("Para el Atlántico salvaje: las playas bajo los acantilados", [
       "Al sur de El Cotillo las playas son largas, doradas y con acantilados altos detrás. Aquí el Atlántico llega con toda su fuerza: ideal para pasear, surfear los días buenos y ver el atardecer.",
       "El mar puede ser fuerte y hay corrientes: báñate solo los días de calma y quédate donde hagas pie."], "img/articles/january-sunset2.jpg", ""),
     ("Para la postal: las dunas de Corralejo", [
       "A quince minutos al este de Lajares, el parque natural de Corralejo es un mar de dunas de arena blanca que llega al agua turquesa, con playas largas a lo largo de la costa. Precioso para pasear y bañarse, y los días de viento salen las cometas.",
-      "Hay poca sombra y puede soplar: ve temprano o a última hora, y lleva agua."], None, ""),
+      "Hay poca sombra y puede soplar: ve temprano o a última hora, y lleva agua."], "img/articles/beaches-sandprints.jpg", ""),
     ("Para algo distinto: Majanicho", [
       "Majanicho no es una playa de arena, sino un puñado de casitas blancas de pescadores al final de una pista de tierra, con charcos entre las rocas y el mar alrededor. Es la isla de hace cincuenta años.",
-      "Bien para pasear y mirar los charcos; las olas del arrecife de al lado son para surfistas con experiencia."], None, "La pista tiene baches: ve despacio y no dejes nada en el coche."),
+      "Bien para pasear y mirar los charcos; las olas del arrecife de al lado son para surfistas con experiencia."], "img/articles/beaches-majanicho.jpg", "La pista tiene baches: ve despacio y no dejes nada en el coche."),
     ("Para una excursión: la isla de Lobos", [
       "Un trayecto corto en ferry desde Corralejo te lleva a Lobos, una isla pequeña y protegida con una playa como una laguna, un sendero que la rodea y un pequeño volcán para subir.",
       "Las visitas necesitan un permiso gratuito que se reserva por internet con antelación: organízalo con unos días."], None, ""),
@@ -133,7 +133,7 @@ MORE = [
       "Life here is slow and outdoors: coffee in the sun, a surf in the morning, dinner as the light goes."], "img/island/island-06.jpg", ""),
     ("Surf, shops and the Saturday market", [
       "The north shore waves are minutes away, so the village has surf shops and schools where you can rent a board or book a lesson.",
-      "Every Saturday the village fills with craft stalls, local cheese, music and street food. It is a relaxed way to start the weekend and take a piece of the island home."], None, "At the market, try queso majorero, the island's famous goat cheese."),
+      "Every Saturday the village fills with craft stalls, local cheese, music and street food. It is a relaxed way to start the weekend and take a piece of the island home."], "img/articles/lajares-surfboard.jpg", "At the market, try queso majorero, the island's famous goat cheese."),
     ("In the middle of the north", [
       "Lajares sits between the two best-known places in the north: El Cotillo, about 10 minutes away, and Corralejo with its dunes, about 15. Calderón Hondo, the volcano, starts on the edge of the village.",
       "That makes it a good base: quiet at night, close to everything by day."], "img/island/island-08.jpg", ""),
@@ -159,7 +159,7 @@ MORE = [
       "Aquí la vida es lenta y al aire libre: café al sol, surf por la mañana y cena cuando se va la luz."], "img/island/island-06.jpg", ""),
     ("Surf, tiendas y el mercadillo del sábado", [
       "Las olas del norte están a unos minutos, así que en el pueblo hay tiendas y escuelas de surf donde alquilar tabla o reservar clases.",
-      "Cada sábado el pueblo se llena de puestos de artesanía, queso local, música y comida callejera. Una forma tranquila de empezar el fin de semana y llevarte un trozo de la isla a casa."], None, "En el mercadillo, prueba el queso majorero, el famoso queso de cabra de la isla."),
+      "Cada sábado el pueblo se llena de puestos de artesanía, queso local, música y comida callejera. Una forma tranquila de empezar el fin de semana y llevarte un trozo de la isla a casa."], "img/articles/lajares-surfboard.jpg", "En el mercadillo, prueba el queso majorero, el famoso queso de cabra de la isla."),
     ("En el centro del norte", [
       "Lajares está entre los dos sitios más conocidos del norte: El Cotillo, a unos 10 minutos, y Corralejo con sus dunas, a unos 15. El Calderón Hondo, el volcán, empieza a las afueras del pueblo.",
       "Eso lo convierte en una buena base: tranquilo por la noche y cerca de todo por el día."], "img/island/island-08.jpg", ""),

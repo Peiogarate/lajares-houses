@@ -18,10 +18,10 @@ ARTICLES = [
       "On the reefs, booties are worth it: the volcanic rock is sharp."], None, "Rinse the salt off in the outdoor shower and leave the wetsuit to dry in the sun: by the next morning it is ready."),
     ("Where to surf: El Cotillo's beaches", [
       "The long beaches south of El Cotillo, under the cliffs, are the friendliest option when the swell is small or medium. Surf schools from Lajares and El Cotillo take their students there.",
-      "With big swell these beaches get powerful, with strong currents. If you are learning, go with a school or stay in the white water."], None, ""),
+      "With big swell these beaches get powerful, with strong currents. If you are learning, go with a school or stay in the white water."], "img/articles/surf-beach.jpg", ""),
     ("Where to surf: the north shore reefs", [
       "Between Majanicho and Corralejo there is a string of reef breaks reached by a dirt track. They are fast, shallow at low tide and for experienced surfers only.",
-      "Watch from the rocks first, paddle out where the locals do and respect the line-up. If in doubt, don't go out."], None, "The track to Majanicho is bumpy: go slowly and leave nothing in the car."),
+      "Watch from the rocks first, paddle out where the locals do and respect the line-up. If in doubt, don't go out."], "img/articles/surf-reef.jpg", "The track to Majanicho is bumpy: go slowly and leave nothing in the car."),
     ("Learning, renting and shops", [
       "Lajares has surf shops and schools in the village, so you can rent a board or book lessons a few minutes from the house. In winter, a lesson in the morning and a swim in the heated pool in the afternoon is a very good day."], "img/articles/surf-room.jpg", ""),
    ],
@@ -47,10 +47,10 @@ ARTICLES = [
       "En los arrecifes merece la pena llevar escarpines: la roca volcánica corta."], None, "Quítate la sal en la ducha exterior y deja el neopreno al sol: a la mañana siguiente está seco."),
     ("Dónde surfear: las playas de El Cotillo", [
       "Las playas largas al sur de El Cotillo, bajo los acantilados, son la opción más amable cuando el mar está pequeño o mediano. Las escuelas de Lajares y El Cotillo llevan allí a sus alumnos.",
-      "Con mar grande estas playas se ponen fuertes y hay corrientes. Si estás aprendiendo, ve con escuela o quédate en la espuma."], None, ""),
+      "Con mar grande estas playas se ponen fuertes y hay corrientes. Si estás aprendiendo, ve con escuela o quédate en la espuma."], "img/articles/surf-beach.jpg", ""),
     ("Dónde surfear: los arrecifes del norte", [
       "Entre Majanicho y Corralejo hay una serie de olas de arrecife a las que se llega por una pista de tierra. Son rápidas, con poca agua en marea baja y solo para surfistas con experiencia.",
-      "Míralas primero desde las rocas, entra por donde entran los locales y respeta el pico. Si dudas, no entres."], None, "La pista a Majanicho tiene baches: ve despacio y no dejes nada en el coche."),
+      "Míralas primero desde las rocas, entra por donde entran los locales y respeta el pico. Si dudas, no entres."], "img/articles/surf-reef.jpg", "La pista a Majanicho tiene baches: ve despacio y no dejes nada en el coche."),
     ("Aprender, alquilar y tiendas", [
       "En Lajares hay tiendas y escuelas de surf en el pueblo, así que puedes alquilar tabla o reservar clases a pocos minutos de casa. En invierno, clase por la mañana y baño en la piscina climatizada por la tarde es un día redondo."], "img/articles/surf-room.jpg", ""),
    ],
@@ -73,16 +73,16 @@ ARTICLES = [
    "sections": [
     ("The lagoons, to the north", [
       "North of the village, a reef shelters a row of shallow, turquoise lagoons with white sand. On a calm day the water is still and clear, perfect for children, a long swim or a look underwater with a mask.",
-      "The lagoons change a lot with the tide: when the tide is low they are calmer and more protected."], None, "The lagoons are best at low tide: check the tide table before you go."),
+      "The lagoons change a lot with the tide: when the tide is low they are calmer and more protected."], "img/articles/cotillo-lagoon.jpg", "The lagoons are best at low tide: check the tide table before you go."),
     ("The long beaches, to the south", [
       "South of the village the coast turns wild: long beaches of golden sand under tall cliffs, with the Atlantic arriving in full force. It is the place for long walks, surfing on the right days and the best sunsets of the north.",
-      "The sea here can be strong: swim only on calm days and stay where you can stand."], None, ""),
+      "The sea here can be strong: swim only on calm days and stay where you can stand."], "img/articles/cotillo-southbeach.jpg", ""),
     ("The old tower and the harbour", [
       "Above the small harbour stands an 18th-century stone defence tower. It looks straight at the sunset: get there a little early, sit on the wall and watch the surfers on the beach below.",
       "Down by the harbour, the restaurants serve fish from the local boats. Ask for the fish of the day."], "img/articles/january-sunset.jpg", ""),
     ("The lighthouse at the end of the road", [
       "Follow the road north past the lagoons and you reach the Tostón lighthouse. The coast there is rocky, with small coves of white sand on the way and Lanzarote on the horizon on clear days.",
-      "It gets windy: bring a jumper if you go at sunset."], None, ""),
+      "It gets windy: bring a jumper if you go at sunset."], "img/articles/cotillo-coves.jpg", ""),
    ],
    "faq": [
     ("How far is El Cotillo from Lajares?", "About 10 minutes by car."),
@@ -99,16 +99,16 @@ ARTICLES = [
    "sections": [
     ("Los lagos, al norte", [
       "Al norte del pueblo, un arrecife protege una fila de lagunas poco profundas, de agua turquesa y arena blanca. Los días de calma el agua está quieta y transparente: perfecta para niños, para nadar un buen rato o para mirar el fondo con gafas.",
-      "Los lagos cambian mucho con la marea: con la marea baja están más tranquilos y protegidos."], None, "Los lagos están mejor con marea baja: mira la tabla de mareas antes de ir."),
+      "Los lagos cambian mucho con la marea: con la marea baja están más tranquilos y protegidos."], "img/articles/cotillo-lagoon.jpg", "Los lagos están mejor con marea baja: mira la tabla de mareas antes de ir."),
     ("Las playas largas, al sur", [
       "Al sur del pueblo la costa se vuelve salvaje: playas largas de arena dorada bajo acantilados altos, con el Atlántico llegando con toda su fuerza. Es el sitio para pasear, surfear los días buenos y ver los mejores atardeceres del norte.",
-      "Aquí el mar puede ser fuerte: báñate solo los días de calma y quédate donde hagas pie."], None, ""),
+      "Aquí el mar puede ser fuerte: báñate solo los días de calma y quédate donde hagas pie."], "img/articles/cotillo-southbeach.jpg", ""),
     ("La torre y el puerto", [
       "Sobre el pequeño puerto se levanta una torre de defensa de piedra del siglo XVIII. Mira de frente al atardecer: llega un poco antes, siéntate en el muro y mira a los surfistas en la playa de abajo.",
       "Junto al puerto, los restaurantes sirven pescado de las barcas del pueblo. Pregunta por el pescado del día."], "img/articles/january-sunset.jpg", ""),
     ("El faro al final de la carretera", [
       "Sigue la carretera hacia el norte, más allá de los lagos, y llegas al faro del Tostón. La costa allí es de roca, con calitas de arena blanca por el camino y Lanzarote al fondo en los días claros.",
-      "Sopla: lleva algo de abrigo si vas al atardecer."], None, ""),
+      "Sopla: lleva algo de abrigo si vas al atardecer."], "img/articles/cotillo-coves.jpg", ""),
    ],
    "faq": [
     ("¿A qué distancia está El Cotillo de Lajares?", "A unos 10 minutos en coche."),
@@ -136,7 +136,7 @@ ARTICLES = [
       "Summer clothes for the day, a jumper or light jacket for the evenings, a windbreaker for the beach and the lighthouse, good walking shoes for the volcano, sun cream (the winter sun is strong) and a wetsuit if you surf."], None, "If you only pack one warm thing, make it a windproof jacket."),
     ("How to spend a week", [
       "Walk up Calderón Hondo, the volcano right next to Lajares, in the morning. Swim in El Cotillo's lagoons at low tide. Surf the north shore if there is swell, or take a lesson. Take the ferry from Corralejo to Lobos island for a day, and walk the Corralejo dunes.",
-      "And keep at least one evening for nothing: dinner outside, the pool lights on and the stars. Lajares has hardly any street lights."], None, "Lobos island needs a free permit booked online in advance."),
+      "And keep at least one evening for nothing: dinner outside, the pool lights on and the stars. Lajares has hardly any street lights."], "img/articles/january-green.jpg", "Lobos island needs a free permit booked online in advance."),
    ],
    "faq": [
     ("Is it warm enough to swim in January?", "In the sea, for a short swim or in a wetsuit. In a heated pool, yes, all day."),
@@ -161,7 +161,7 @@ ARTICLES = [
       "Ropa de verano para el día, un jersey o chaqueta ligera para la noche, un cortavientos para la playa y el faro, buen calzado para subir al volcán, crema solar (el sol de invierno pega) y neopreno si surfeas."], None, "Si solo llevas una prenda de abrigo, que sea un cortavientos."),
     ("Cómo pasar una semana", [
       "Sube por la mañana al Calderón Hondo, el volcán que está junto a Lajares. Báñate en los lagos de El Cotillo con marea baja. Surfea en el norte si hay olas, o da una clase. Coge el ferry de Corralejo a la isla de Lobos un día, y pasea por las dunas de Corralejo.",
-      "Y guarda al menos una noche para no hacer nada: cena fuera, las luces de la piscina encendidas y las estrellas. En Lajares casi no hay farolas."], None, "La isla de Lobos necesita un permiso gratuito que se reserva por internet con antelación."),
+      "Y guarda al menos una noche para no hacer nada: cena fuera, las luces de la piscina encendidas y las estrellas. En Lajares casi no hay farolas."], "img/articles/january-green.jpg", "La isla de Lobos necesita un permiso gratuito que se reserva por internet con antelación."),
    ],
    "faq": [
     ("¿Hace calor para bañarse en enero?", "En el mar, para un baño corto o con neopreno. En una piscina climatizada, sí, todo el día."),
