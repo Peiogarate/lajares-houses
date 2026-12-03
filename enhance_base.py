@@ -295,7 +295,7 @@ def build(name, lang):
     elif name in ("mali-house.html", "dudi-house.html"):
         key = name.split("-")[0]
         s = re.sub(r'(<p class="bookcard__price">.*?</p>)', lambda m: m.group(1) + price_line(lang, key, True), s, count=1, flags=re.S)
-    if name != "lajares-guide.html":
+    if name not in ("lajares-guide.html",) and 'class="is-loading page-guide' not in s:   # content pages: bar points to the houses
         s = s.replace("</main>", mbar(lang, avail) + "</main>", 1)
     else:
         s = s.replace("</main>", mbar(lang, f"{home}#houses").replace(tx(lang, "check"), tx(lang, "see")) + "</main>", 1)

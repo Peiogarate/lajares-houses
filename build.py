@@ -438,7 +438,11 @@ def build_guide(lang):
     vals.update(head=head(lang, page, g["title"], g["desc"], "img/island/island-01.jpg", ld), avail_attr="",
                 g_crumb=g["crumb"], g_big=g["big"], g_h1=g["h1"], g_intro=g["intro"], g_items=items,
                 g_get_k=g["get_k"], g_get_t=g["get_t"], g_get=get, g_stay_k=g["stay_k"], g_stay_t=g["stay_t"], g_houses=houses)
-    write(lang, page, fill((TPL / "guide.html").read_text(encoding="utf-8"), vals, lang))
+    html = fill((TPL / "guide.html").read_text(encoding="utf-8"), vals, lang)
+    more = (f'<section class="art-more art-more--guide"><div class="wrap"><p class="kicker rv">{"Más del norte" if lang == "es" else "More from the north"}</p>'
+            f'<div class="art-more__grid">{fill(article_cards(lang), vals, lang)}</div></div></section>\n  ')
+    html = html.replace('<section class="getting">', more + '<section class="getting">', 1)
+    write(lang, page, html)
 
 FULL = {
  "en": {"title": "No villa free on those dates · Lajares Houses", "desc": "Both villas are booked on the dates you chose. See when Mali House and Dudi House are free.",
@@ -482,9 +486,52 @@ def build_shop(lang):
     vals.update(head=head(lang, page, t["title"], t["desc"], "img/shop/tee-11-back.jpg", ld), avail_attr="")
     write(lang, page, fill((TPL / "shop.html").read_text(encoding="utf-8"), vals, lang))
 
+from articles import ARTICLES
+
+def article_cards(lang, current=None):
+    """small cards linking to the other content pages (and the guide)"""
+    out = []
+    for a in ARTICLES:
+        if a["slug"] == current: continue
+        t = a[lang]; img = a["hero"].replace(".jpg", "-sm.jpg")
+        out.append(f'        <a class="art-card rv" href="{a["slug"]}"><span class="art-card__img"><img src="{{{{root}}}}{img}" alt="{t["crumb"]}" loading="lazy"></span>'
+                   f'<span class="art-card__t">{t["title"].split(":")[0]}</span><span class="art-card__s">{t["desc"][:96].rsplit(" ", 1)[0]}…</span></a>')
+    return "\n".join(out)
+
+def build_article(a, lang):
+    page = a["slug"]; t = a[lang]; es = lang == "es"
+    secs = []
+    for i, (h2, paras, img, tip) in enumerate(t["sections"]):
+        body = "".join(f"<p>{p}</p>" for p in paras) + (f'<p class="art__tip"><b>{"Consejo" if es else "Tip"}:</b> {tip}</p>' if tip else "")
+        fig = (f'<figure class="art__fig rv"><img src="{{{{root}}}}{img}" srcset="{{{{root}}}}{img.replace(".jpg", "-sm.jpg")} 900w, {{{{root}}}}{img} 1800w" '
+               f'sizes="(max-width: 900px) 100vw, 50vw" alt="{h2}" loading="lazy"></figure>') if img else ""
+        secs.append(f'    <section class="art__sec{" art__sec--rev" if i % 2 else ""}{"" if img else " art__sec--text"}"><div class="wrap">'
+                    f'<div class="art__txt rv"><span class="art__n">{i + 1:02d}</span><h2 class="art__h">{h2}</h2>{body}</div>{fig}</div></section>')
+    faq = "\n".join(f'        <details class="art-faq__q rv"><summary>{q}</summary><p>{ans}</p></details>' for q, ans in t["faq"])
+    houses = "\n".join(house_card(o, lang) for o in HOUSES.values())
+    url_ = url(lang, page)
+    ld = {"@context": "https://schema.org", "@graph": [
+        business(),
+        {"@type": "Article", "headline": t["title"], "description": t["desc"], "inLanguage": lang, "url": url_,
+         "image": SITE_URL + "/" + a["hero"], "author": {"@id": SITE_URL + "/#business"}, "publisher": {"@id": SITE_URL + "/#business"},
+         "datePublished": "2026-12-03", "dateModified": date.today().isoformat(), "about": {"@type": "Place", "name": "Lajares, Fuerteventura"}},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in t["faq"]]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Lajares Houses", "item": url(lang, "index.html")},
+            {"@type": "ListItem", "position": 2, "name": GUIDE[lang]["crumb"], "item": url(lang, "lajares-guide.html")},
+            {"@type": "ListItem", "position": 3, "name": t["crumb"], "item": url_}]},
+    ]}
+    vals = common(lang, page)
+    vals.update(head=head(lang, page, t["title"] + " · Lajares Houses", t["desc"], a["hero"], ld), avail_attr="",
+                a_hero=a["hero"], a_guide=GUIDE[lang]["crumb"], a_crumb=t["crumb"], a_big=t["big"], a_h1=t["h1"], a_intro=t["intro"],
+                a_sections="\n".join(secs), a_faq=faq, a_faq_k="Preguntas" if es else "Questions", a_faq_t="Lo que más nos preguntan" if es else "What guests ask us",
+                a_cta_k="Dónde alojarte" if es else "Where to stay", a_cta_t=t["cta"][0], a_cta_s=t["cta"][1], a_houses=houses,
+                a_more_k="Sigue leyendo" if es else "Keep reading", a_more=article_cards(lang, page))
+    write(lang, page, fill((TPL / "article.html").read_text(encoding="utf-8"), vals, lang))
+
 def build_seo_files():
     today = date.today().isoformat()
-    pages = ["index.html"] + [h["page"] for h in HOUSES.values()] + ["lajares-guide.html", "shop.html"]
+    pages = ["index.html"] + [h["page"] for h in HOUSES.values()] + ["lajares-guide.html", "shop.html"] + [a["slug"] for a in ARTICLES]
     rows = []
     for p in pages:
         for lang in ("en", "es"):
@@ -514,6 +561,7 @@ if __name__ == "__main__":
         build_guide(lang)
         build_shop(lang)
         build_full(lang)
+        for a in ARTICLES: build_article(a, lang)
     base = "/" + SITE_URL.split("://", 1)[1].partition("/")[2].strip("/")
     base = base.rstrip("/") + "/"
     (ROOT / "404.html").write_text((TPL / "404.html").read_text(encoding="utf-8").replace("{{logo}}", LOGO).replace("{{base}}", base), encoding="utf-8")
