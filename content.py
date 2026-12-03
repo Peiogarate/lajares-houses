@@ -3,7 +3,7 @@ precios, numeros de licencia, horarios, resenas, servicios y la guia de Lajares.
 
 # ------------------------------------------------------------ datos que faltan
 # Precio "desde" por noche (en euros). Deja None para no mostrar precio.
-PRICES = {"mali": 220, "dudi": 220}
+PRICES = {"mali": 240, "dudi": 240}
 # Numero de registro de vivienda vacacional (Canarias), p. ej. "VV-35-2-0001234".
 # Es obligatorio mostrarlo en la publicidad de la vivienda. Deja "" mientras no lo tengas.
 LICENSES = {"mali": "", "dudi": ""}
@@ -208,7 +208,7 @@ GUIDE = {
    ("boat", "Lobos island", "A short ferry ride from Corralejo takes you to Lobos, a tiny protected island with a lagoon-like beach and a walking trail around its volcano.", "Visits need a free permit booked online in advance."),
   ],
   "get_k": "Getting here", "get_t": "Easy to <em>reach</em>",
-  "get": [("plane", "By plane", "Fuerteventura airport (FUE) is about 40 minutes away by car."),
+  "get": [("plane", "By plane", "Fuerteventura airport (FUE) is about 25 minutes away by car."),
           ("boat", "From Lanzarote", "Ferries connect Playa Blanca with Corralejo, 15 minutes from Lajares."),
           ("car", "Car hire", "Recommended to explore the island.")],
   "stay_k": "Where to stay", "stay_t": "Our houses in <em>Lajares</em>",
@@ -227,7 +227,7 @@ GUIDE = {
    ("boat", "Isla de Lobos", "Un trayecto corto en barco desde Corralejo te lleva a Lobos, una pequeña isla protegida con una playa tipo laguna y un sendero alrededor de su volcán.", "Para visitarla hace falta un permiso gratuito que se pide por internet con antelación."),
   ],
   "get_k": "Cómo llegar", "get_t": "Fácil de <em>llegar</em>",
-  "get": [("plane", "En avión", "El aeropuerto de Fuerteventura (FUE) está a unos 40 minutos en coche."),
+  "get": [("plane", "En avión", "El aeropuerto de Fuerteventura (FUE) está a unos 25 minutos en coche."),
           ("boat", "Desde Lanzarote", "Los ferris unen Playa Blanca con Corralejo, a 15 minutos de Lajares."),
           ("car", "Alquiler de coche", "Recomendado para recorrer la isla.")],
   "stay_k": "Dónde alojarse", "stay_t": "Nuestras casas en <em>Lajares</em>",

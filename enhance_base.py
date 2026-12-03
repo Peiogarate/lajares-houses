@@ -166,14 +166,14 @@ T = {  # small UI texts
         "cta_sub": "No platform fees · reply within 24 h", "see": "See the houses",
         "rev_t": "{reviews} reviews, <em>{score} out of 5</em>",
         "life": ("Real photos, no filter", "The houses, <em>as they are</em>"),
-        "guide_cta": ("Base yourself in Lajares", "Mali House and Dudi House, two villas with a heated pool, from 220 € a night.")},
+        "guide_cta": ("Base yourself in Lajares", "Mali House and Dudi House, two villas with a heated pool, from 240 € a night.")},
  "es": {"from": "Desde", "night": "noche", "pp": "unos {pp} € por persona", "check": "Ver fechas", "rev": "opiniones",
         "trust": ["★ {score} en Airbnb · {reviews} opiniones", "Superanfitrión desde hace {years} años", "Sin comisiones", "Respuesta en 24 h"],
         "cta_rev": "Sé el próximo en contarlo", "cta_map": "Quédate en el centro de todo esto",
         "cta_sub": "Sin comisiones de plataforma · respuesta en 24 h", "see": "Ver las casas",
         "rev_t": "{reviews} opiniones, <em>{score} de 5</em>",
         "life": ("Fotos reales, sin filtros", "Las casas, <em>tal cual son</em>"),
-        "guide_cta": ("Tu base en Lajares", "Mali House y Dudi House, dos villas con piscina climatizada, desde 220 € la noche.")},
+        "guide_cta": ("Tu base en Lajares", "Mali House y Dudi House, dos villas con piscina climatizada, desde 240 € la noche.")},
 }
 def tx(lang, k): return T[lang][k]
 def fmt(s, lang): return s.format(score=FACTS["score"] if lang == "en" else FACTS["score"].replace(".", ","), reviews=FACTS["reviews"], years=FACTS["years"])
@@ -239,7 +239,7 @@ def trust(lang):
     return '<ul class="trust x-c6">' + "".join(f"<li>{fmt(t, lang)}</li>" for t in tx(lang, "trust")) + "</ul>"
 
 def mbar(lang, href):
-    return (f'<div class="mbar x-c6" hidden><div><b>{tx(lang, "from")} 220 €</b><span>/ {tx(lang, "night")} · ★ {fmt("{score}", lang)}</span></div>'
+    return (f'<div class="mbar x-c6" hidden><div><b>{tx(lang, "from")} 240 €</b><span>/ {tx(lang, "night")} · ★ {fmt("{score}", lang)}</span></div>'
             f'<a class="btn btn--teal" href="{href}">{tx(lang, "check")}</a></div>')
 
 def weather(lang, cls=""):

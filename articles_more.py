@@ -27,7 +27,7 @@ MORE = [
     ("Can children do it?", "Yes, most children who are used to walking can. Keep them close at the crater rim."),
     ("Is there shade?", "No. Go early or late in the day and take water and a hat."),
    ],
-   "cta": ("Stay at the foot of the volcanoes", "Mali House and Dudi House: two villas with a heated pool in Lajares, from €220 a night."),
+   "cta": ("Stay at the foot of the volcanoes", "Mali House and Dudi House: two villas with a heated pool in Lajares, from €240 a night."),
   },
   "es": {
    "title": "Calderón Hondo: la ruta al volcán desde Lajares",
@@ -54,7 +54,7 @@ MORE = [
     ("¿Pueden hacerla niños?", "Sí, la mayoría de los niños acostumbrados a andar. Tenlos cerca en el borde del cráter."),
     ("¿Hay sombra?", "No. Ve a primera o a última hora y lleva agua y gorra."),
    ],
-   "cta": ("Alójate a los pies de los volcanes", "Mali House y Dudi House: dos villas con piscina climatizada en Lajares, desde 220 € la noche."),
+   "cta": ("Alójate a los pies de los volcanes", "Mali House y Dudi House: dos villas con piscina climatizada en Lajares, desde 240 € la noche."),
   },
  },
  {
@@ -87,7 +87,7 @@ MORE = [
     ("How far are the beaches from Lajares?", "El Cotillo is about 10 minutes by car and the Corralejo dunes about 15."),
     ("Do I need a permit for Lobos?", "Yes, a free permit booked online in advance, plus the ferry from Corralejo."),
    ],
-   "cta": ("Between all of them", "Mali House and Dudi House: two villas with a heated pool in Lajares, from €220 a night."),
+   "cta": ("Between all of them", "Mali House and Dudi House: two villas with a heated pool in Lajares, from €240 a night."),
   },
   "es": {
    "title": "Las mejores playas del norte de Fuerteventura",
@@ -117,7 +117,7 @@ MORE = [
     ("¿A qué distancia están las playas de Lajares?", "El Cotillo está a unos 10 minutos en coche y las dunas de Corralejo a unos 15."),
     ("¿Hace falta permiso para ir a Lobos?", "Sí, un permiso gratuito que se reserva por internet con antelación, además del ferry desde Corralejo."),
    ],
-   "cta": ("En medio de todas", "Mali House y Dudi House: dos villas con piscina climatizada en Lajares, desde 220 € la noche."),
+   "cta": ("En medio de todas", "Mali House y Dudi House: dos villas con piscina climatizada en Lajares, desde 240 € la noche."),
   },
  },
  {
@@ -146,7 +146,7 @@ MORE = [
     ("Do I need a car in Lajares?", "We recommend it, to reach the beaches and explore the north."),
     ("When is the market?", "On Saturdays."),
    ],
-   "cta": ("Your home in Lajares", "Mali House and Dudi House: two villas with a heated pool in the village, from €220 a night."),
+   "cta": ("Your home in Lajares", "Mali House and Dudi House: two villas with a heated pool in the village, from €240 a night."),
   },
   "es": {
    "title": "Lajares, el pueblo surfero del norte de Fuerteventura",
@@ -172,7 +172,7 @@ MORE = [
     ("¿Necesito coche en Lajares?", "Lo recomendamos, para ir a las playas y recorrer el norte."),
     ("¿Cuándo es el mercadillo?", "Los sábados."),
    ],
-   "cta": ("Tu casa en Lajares", "Mali House y Dudi House: dos villas con piscina climatizada en el pueblo, desde 220 € la noche."),
+   "cta": ("Tu casa en Lajares", "Mali House y Dudi House: dos villas con piscina climatizada en el pueblo, desde 240 € la noche."),
   },
  },
 ]

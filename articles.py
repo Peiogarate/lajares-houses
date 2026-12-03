@@ -14,7 +14,7 @@ ARTICLES = [
       "From roughly October to March, Atlantic storms send long-period swell from the north and north-west. The north coast of Fuerteventura faces straight into it, so this is when the reefs and beaches around Lajares work most often.",
       "The trade winds that blow hard in summer are usually lighter in winter, which helps too. Some days are flat and some are too big: check a forecast every evening and plan around it."], "img/articles/surf-barrel.jpg", ""),
     ("Water temperature and wetsuit", [
-      "In winter the sea around the island is cool rather than cold, usually around 18 to 19 °C. Most people surf in a 4/3 wetsuit; on calm, sunny days a 3/2 is enough for some.",
+      "In winter the sea around the island is cool rather than cold, usually around 18 to 19 °C. A 3/2 wetsuit works for most winter days; on cooler, windy days or for long sessions, a 4/3 can come in handy.",
       "On the reefs, booties are worth it: the volcanic rock is sharp."], None, "Rinse the salt off in the outdoor shower and leave the wetsuit to dry in the sun: by the next morning it is ready."),
     ("Where to surf: El Cotillo's beaches", [
       "The long beaches south of El Cotillo, under the cliffs, are the friendliest option when the swell is small or medium. Surf schools from Lajares and El Cotillo take their students there.",
@@ -27,11 +27,11 @@ ARTICLES = [
    ],
    "faq": [
     ("Is winter good for beginners?", "Yes, on the right days. The beaches south of El Cotillo are the usual place to learn when the swell is small. On big days, book a lesson with a school: they know where it is safe."),
-    ("What is the water temperature in winter?", "Usually around 18 to 19 °C. A 4/3 wetsuit is the common choice."),
+    ("What is the water temperature in winter?", "Usually around 18 to 19 °C. A 3/2 wetsuit works; a 4/3 can come in handy on cooler days."),
     ("Do I need a car?", "Yes, we recommend it. The beaches and reefs are spread along the coast, and the track to the north shore is easier by car."),
     ("How far are the waves from the villas?", "El Cotillo's beaches are about 10 minutes by car from Lajares. The north shore track starts just outside the village."),
    ],
-   "cta": ("A base for the surf season", "Mali House and Dudi House: two villas with a heated pool and outdoor shower in Lajares, from €220 a night."),
+   "cta": ("A base for the surf season", "Mali House and Dudi House: two villas with a heated pool and outdoor shower in Lajares, from €240 a night."),
   },
   "es": {
    "title": "Surf en Lajares en invierno: spots, agua y consejos",
@@ -43,7 +43,7 @@ ARTICLES = [
       "Más o menos de octubre a marzo, las borrascas del Atlántico mandan mar de fondo del norte y del noroeste. La costa norte de Fuerteventura lo recibe de frente, así que es cuando los arrecifes y las playas de alrededor de Lajares funcionan más días.",
       "Los alisios, que en verano soplan fuerte, suelen ser más suaves en invierno, y eso también ayuda. Hay días sin olas y días demasiado grandes: mira la previsión cada tarde y organízate según ella."], "img/articles/surf-barrel.jpg", ""),
     ("Temperatura del agua y neopreno", [
-      "En invierno el mar en la isla está fresco, no frío: suele rondar los 18-19 °C. La mayoría usa un neopreno 4/3; en días tranquilos y de sol, a algunos les basta un 3/2.",
+      "En invierno el mar en la isla está fresco, no frío: suele rondar los 18-19 °C. Un neopreno 3/2 sirve para la mayoría de los días de invierno; en días más frescos o de viento, o para sesiones largas, un 4/3 puede venir bien.",
       "En los arrecifes merece la pena llevar escarpines: la roca volcánica corta."], None, "Quítate la sal en la ducha exterior y deja el neopreno al sol: a la mañana siguiente está seco."),
     ("Dónde surfear: las playas de El Cotillo", [
       "Las playas largas al sur de El Cotillo, bajo los acantilados, son la opción más amable cuando el mar está pequeño o mediano. Las escuelas de Lajares y El Cotillo llevan allí a sus alumnos.",
@@ -56,11 +56,11 @@ ARTICLES = [
    ],
    "faq": [
     ("¿El invierno es bueno para principiantes?", "Sí, los días adecuados. Las playas al sur de El Cotillo son el sitio habitual para aprender cuando el mar está pequeño. Los días grandes, reserva una clase: las escuelas saben dónde es seguro."),
-    ("¿Qué temperatura tiene el agua en invierno?", "Suele rondar los 18-19 °C. Lo habitual es un neopreno 4/3."),
+    ("¿Qué temperatura tiene el agua en invierno?", "Suele rondar los 18-19 °C. Sirve un neopreno 3/2; un 4/3 puede venir bien los días más frescos."),
     ("¿Necesito coche?", "Sí, lo recomendamos. Las playas y los arrecifes están repartidos por la costa, y la pista del norte es más cómoda en coche."),
     ("¿A qué distancia están las olas de las villas?", "Las playas de El Cotillo están a unos 10 minutos en coche de Lajares. La pista de la costa norte sale justo a las afueras del pueblo."),
    ],
-   "cta": ("Tu base para la temporada de surf", "Mali House y Dudi House: dos villas con piscina climatizada y ducha exterior en Lajares, desde 220 € la noche."),
+   "cta": ("Tu base para la temporada de surf", "Mali House y Dudi House: dos villas con piscina climatizada y ducha exterior en Lajares, desde 240 € la noche."),
   },
  },
  {
@@ -89,7 +89,7 @@ ARTICLES = [
     ("Is El Cotillo good for children?", "Yes: the lagoons north of the village are calm and shallow, especially at low tide."),
     ("Where is the best sunset?", "From the old tower above the harbour, or from the long beaches south of the village."),
    ],
-   "cta": ("Stay ten minutes away", "Mali House and Dudi House: two villas with a heated pool in Lajares, from €220 a night."),
+   "cta": ("Stay ten minutes away", "Mali House and Dudi House: two villas with a heated pool in Lajares, from €240 a night."),
   },
   "es": {
    "title": "Qué hacer en El Cotillo: lagos, playas y atardeceres",
@@ -115,7 +115,7 @@ ARTICLES = [
     ("¿El Cotillo es bueno para ir con niños?", "Sí: los lagos al norte del pueblo son tranquilos y poco profundos, sobre todo con marea baja."),
     ("¿Dónde se ve el mejor atardecer?", "Desde la torre sobre el puerto, o desde las playas largas al sur del pueblo."),
    ],
-   "cta": ("Quédate a diez minutos", "Mali House y Dudi House: dos villas con piscina climatizada en Lajares, desde 220 € la noche."),
+   "cta": ("Quédate a diez minutos", "Mali House y Dudi House: dos villas con piscina climatizada en Lajares, desde 240 € la noche."),
   },
  },
  {
@@ -133,7 +133,7 @@ ARTICLES = [
       "The Atlantic is around 18 to 19 °C in January: fine for a quick swim or a surf in a wetsuit, a bit cool for long, lazy swims.",
       "That is why both our villas have a heated pool. Morning laps and a last swim under the stars work the same in January as in August."], "img/articles/january-pool.jpg", ""),
     ("What to pack", [
-      "Summer clothes for the day, a jumper or light jacket for the evenings, a windbreaker for the beach and the lighthouse, good walking shoes for the volcano, sun cream (the winter sun is strong) and a wetsuit if you surf."], None, "If you only pack one warm thing, make it a windproof jacket."),
+      "Summer clothes for the day, a jumper or light jacket for the evenings, a windbreaker for the beach and the lighthouse, good walking shoes for the volcano, sun cream (the winter sun is strong) and a wetsuit if you surf (a 3/2 works; a 4/3 can come in handy)."], None, "If you only pack one warm thing, make it a windproof jacket."),
     ("How to spend a week", [
       "Walk up Calderón Hondo, the volcano right next to Lajares, in the morning. Swim in El Cotillo's lagoons at low tide. Surf the north shore if there is swell, or take a lesson. Take the ferry from Corralejo to Lobos island for a day, and walk the Corralejo dunes.",
       "And keep at least one evening for nothing: dinner outside, the pool lights on and the stars. Lajares has hardly any street lights."], "img/articles/january-green.jpg", "Lobos island needs a free permit booked online in advance."),
@@ -143,7 +143,7 @@ ARTICLES = [
     ("Does it rain in January?", "Not much. Most days are dry and sunny, with some cloudy or windy days."),
     ("Do I need a car?", "We recommend it: the beaches, the volcano and the ferry to Lobos are spread around the north."),
    ],
-   "cta": ("Swap the grey for this", "Mali House and Dudi House: two villas with a heated pool in Lajares, from €220 a night."),
+   "cta": ("Swap the grey for this", "Mali House and Dudi House: two villas with a heated pool in Lajares, from €240 a night."),
   },
   "es": {
    "title": "Fuerteventura en enero: tiempo, qué llevar y qué hacer",
@@ -158,7 +158,7 @@ ARTICLES = [
       "El Atlántico está a unos 18-19 °C en enero: bien para un baño rápido o para surfear con neopreno, algo fresco para quedarse mucho rato.",
       "Por eso nuestras dos villas tienen piscina climatizada. Los largos de por la mañana y el último baño bajo las estrellas funcionan igual en enero que en agosto."], "img/articles/january-pool.jpg", ""),
     ("Qué meter en la maleta", [
-      "Ropa de verano para el día, un jersey o chaqueta ligera para la noche, un cortavientos para la playa y el faro, buen calzado para subir al volcán, crema solar (el sol de invierno pega) y neopreno si surfeas."], None, "Si solo llevas una prenda de abrigo, que sea un cortavientos."),
+      "Ropa de verano para el día, un jersey o chaqueta ligera para la noche, un cortavientos para la playa y el faro, buen calzado para subir al volcán, crema solar (el sol de invierno pega) y neopreno si surfeas (sirve un 3/2; un 4/3 puede venir bien)."], None, "Si solo llevas una prenda de abrigo, que sea un cortavientos."),
     ("Cómo pasar una semana", [
       "Sube por la mañana al Calderón Hondo, el volcán que está junto a Lajares. Báñate en los lagos de El Cotillo con marea baja. Surfea en el norte si hay olas, o da una clase. Coge el ferry de Corralejo a la isla de Lobos un día, y pasea por las dunas de Corralejo.",
       "Y guarda al menos una noche para no hacer nada: cena fuera, las luces de la piscina encendidas y las estrellas. En Lajares casi no hay farolas."], "img/articles/january-green.jpg", "La isla de Lobos necesita un permiso gratuito que se reserva por internet con antelación."),
@@ -168,7 +168,7 @@ ARTICLES = [
     ("¿Llueve en enero?", "Poco. La mayoría de los días son secos y soleados, con algún día nublado o de viento."),
     ("¿Necesito coche?", "Lo recomendamos: las playas, el volcán y el ferry a Lobos están repartidos por el norte."),
    ],
-   "cta": ("Cambia el gris por esto", "Mali House y Dudi House: dos villas con piscina climatizada en Lajares, desde 220 € la noche."),
+   "cta": ("Cambia el gris por esto", "Mali House y Dudi House: dos villas con piscina climatizada en Lajares, desde 240 € la noche."),
   },
  },
 ]

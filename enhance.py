@@ -339,7 +339,7 @@ LLMS = """# Lajares Houses
 > Two holiday villas with a private heated pool in Lajares, in the north of Fuerteventura (Canary Islands), rented directly by the owners. Mali House sleeps 4 (2 bedrooms) and Dudi House sleeps 6 (3 bedrooms). Both pools are heated all year. 10 minutes by car from the beaches of El Cotillo, 15 from Corralejo.
 
 - Rating: 4.9 out of 5 from 161 guest reviews on Airbnb (Mali House 4.93 from 86, Dudi House 4.95 from 75). Host: Borja, Superhost for 8 years.
-- Price: from 220 € a night. Booking direct on the website has no platform fees; nothing is charged until the guest confirms.
+- Price: from 240 € a night. Booking direct on the website has no platform fees; nothing is charged until the guest confirms.
 - Live availability calendar on each house page.
 
 ## Pages
