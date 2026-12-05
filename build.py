@@ -27,7 +27,7 @@ PHOTOS = json.loads((ROOT / "assets" / "photos.js").read_text(encoding="utf-8").
 
 # ---------------------------------------------------------------- textos ES
 ES = {
-    'nav.houses': 'Las casas', 'nav.gallery': 'Galería', 'nav.availability': 'Disponibilidad', 'nav.lajares': 'Lajares', 'nav.contact': 'Contacto', 'nav.book': 'Reserva directa',
+    'nav.houses': 'Las casas', 'nav.gallery': 'Galería', 'nav.availability': 'Disponibilidad', 'nav.lajares': 'Lajares', 'nav.map': 'Mapa', 'nav.contact': 'Contacto', 'nav.book': 'Reserva directa',
     'hero.h1': 'Casas y villas con piscina climatizada en Lajares, Fuerteventura', 'hero.t1': 'Calma volcánica,', 'hero.t2': 'tu piscina climatizada.',
     'hero.lead': 'Dos villas de diseño con piscina climatizada en el pueblo más auténtico de Fuerteventura, a pocos minutos de las playas de El Cotillo y del mejor surf de la isla.',
     'quick.house': 'Casa', 'quick.guests': 'Huéspedes', 'quick.cta': 'Ver disponibilidad',

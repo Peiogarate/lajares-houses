@@ -183,6 +183,33 @@ def cut_section(s, opener):
         if depth == 0: j = i + m.end() + s[i + m.end():].index(">") + 1; break
     return s[:i] + s[j:], s[i:j]
 
+ICONS = {
+    "map": '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    "pin": '<path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    "wave": '<path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M6 9a6 6 0 0112 0"/>',
+    "board": '<path d="M12 2c3 3 4 8 4 11s-1.5 9-4 9-4-6-4-9 1-8 4-11z"/><path d="M12 6v14"/>',
+}
+MAPLINK = {"en": "See it on Borja's map", "es": "Míralo en el mapa de Borja"}
+def explore(lang):
+    en = lang == "en"
+    tiles = [
+        ("map", "index.html#map", "Borja's map of the north" if en else "El mapa de Borja",
+         "10 places on our hand-drawn map" if en else "10 sitios en nuestro mapa dibujado"),
+        ("pin", "lajares-guide.html", "Lajares guide" if en else "Guía de Lajares",
+         "Cafés, the market, walks and tips" if en else "Cafés, el mercadillo, paseos y consejos"),
+        ("wave", "best-beaches-north-fuerteventura.html", "The best beaches" if en else "Las mejores playas",
+         "Which beach for which wind" if en else "Qué playa según el viento"),
+        ("board", "surf-lajares-winter.html", "Surf in winter" if en else "Surf en invierno",
+         "Spots, wetsuit and schools" if en else "Spots, neopreno y escuelas"),
+    ]
+    cards = "".join(
+        f'<a class="ex__card rv" href="{h}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[i]}</svg>'
+        f'<b>{t}</b><span>{d}</span><i class="ex__go" aria-hidden="true">→</i></a>' for i, h, t, d in tiles)
+    return (f'<section class="explore" id="explore"><div class="wrap"><header class="ex__head">'
+            f'<p class="kicker rv">{"While you are here" if en else "Cuando estés aquí"}</p>'
+            f'<h2 class="h2 rv">{"Plan your days <em>in the north</em>" if en else "Planea tus días <em>en el norte</em>"}</h2></header>'
+            f'<div class="ex__grid">{cards}</div></div></section>')
+
 def post(name, lang):
     d = "" if lang == "en" else "es/"
     f = OUT / d / name; s = f.read_text(encoding="utf-8")
@@ -214,6 +241,13 @@ def post(name, lang):
         inner = gmap[gmap.index('<div class="hmap'):gmap.rindex("</div></div></section>")] + "</div>" if gmap else ""
         s = re.sub(r'<div class="wrap">(\s*)<div class="guide__list">',
                    lambda m: f'<div class="wrap guide__map">{inner}</div>\n    <div class="wrap">{m.group(1)}<div class="guide__list">', s, count=1)
+    # the map and the guide, easy to find: an anchor on the home map, a "plan your days" strip after the houses, a link from each house
+    if name == "index.html":
+        s = s.replace('<div class="hmap', '<div id="map" class="hmap', 1)
+        s = s.replace('<section class="reviews" id="reviews">', explore(lang) + '<section class="reviews" id="reviews">', 1)
+    if name in ("mali-house.html", "dudi-house.html"):
+        s = re.sub(r'(<a href="lajares-guide.html" class="link rv"[^>]*>.*?</a>)',
+                   lambda m: m.group(1) + f'<a href="index.html#map" class="link link--map rv">{MAPLINK[lang]}</a>', s, count=1)
     # design: on the home, the houses come straight after the hero, then the reviews; the intro moves below
     if name == "index.html":
         s, intro = cut_section(s, '<section class="intro" id="intro">')

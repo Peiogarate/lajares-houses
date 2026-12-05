@@ -765,3 +765,47 @@ body{font-weight:400}
 .art-card__t{font:400 22px/1.2 var(--serif)}
 .art-card__s{font-size:14.5px;line-height:1.5;color:var(--stone)}
 @media (max-width:860px){.art__sec .wrap{grid-template-columns:1fr}.art__sec--rev .art__txt{order:0}}
+
+/* ---------------- availability v3: what is NOT bookable has to be obvious ---------------- */
+/* nights with nothing free (both houses booked, or the chosen house booked): a solid hatched band, struck-through number */
+.day.is-full,.cal[data-house] .day.is-busy,.fcal .day.is-busy{color:#9c9389;text-decoration:line-through;text-decoration-color:rgba(31,29,27,.35);text-decoration-thickness:1.5px;font-weight:400}
+.day.is-full::after,.cal[data-house] .day.is-busy::after,.fcal .day.is-busy::after{content:"";position:absolute;inset:3px 0;left:0;bottom:3px;width:auto;height:auto;border-radius:0;transform:none;z-index:-2;
+  background:repeating-linear-gradient(-45deg,#E4DDD2 0 4px,#EFEAE2 4px 8px)}
+.day.is-full:disabled,.day.is-busy:disabled{cursor:not-allowed}
+/* round the ends of each blocked run so it reads as one block */
+.month__grid > .day:nth-child(7n+1)::after{border-top-left-radius:8px;border-bottom-left-radius:8px}
+.month__grid > .day:nth-child(7n)::after{border-top-right-radius:8px;border-bottom-right-radius:8px}
+/* one house still free: looks like any free day, just a small dot in the colour of the free house */
+.day.is-half{color:var(--ink)}
+.day .hd{left:0;right:0;bottom:11%;justify-content:center}
+.day .hd i{width:5px;height:5px;border-radius:50%}
+.lg-full{display:inline-block;width:16px;height:12px;border-radius:3px;background:repeating-linear-gradient(-45deg,#DCD4C8 0 3px,#EFEAE2 3px 6px)}
+.hd-legend .lg-full{width:16px;height:12px;border-radius:3px}
+.cal__legend .lg-any{display:flex;align-items:center;gap:8px}
+.cal__legend .lg-any i.hd--mali,.cal__legend .lg-any i.hd--dudi{display:inline-block;width:7px;height:7px;border-radius:50%}
+.cal:not([data-house="any"]) .lg-any{display:none}
+.cal[data-house="any"] .cal__legend > span:nth-child(2){display:none}
+.cal[data-house] .lg--busy,.fcal__legend .lg--busy{background:repeating-linear-gradient(-45deg,#DCD4C8 0 3px,#EFEAE2 3px 6px);border-color:#DCD4C8}
+.day.run-s::after{border-top-left-radius:8px;border-bottom-left-radius:8px;left:2px}
+.day.run-e::after{border-top-right-radius:8px;border-bottom-right-radius:8px;right:2px}
+
+/* ---------------- "plan your days": the map and the guide, one tap from the houses ---------------- */
+.explore{padding:clamp(50px,7vw,90px) 0 clamp(20px,3vw,40px)}
+.ex__head{margin-bottom:clamp(22px,3vw,34px)}
+.ex__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ex__card{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;
+  transition:transform .3s,box-shadow .3s,border-color .3s}
+.ex__card:first-child{background:#E6F1F0;border-color:#cfe3e1}
+.ex__card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(30,28,26,.45);border-color:var(--teal)}
+.ex__card svg{width:30px;height:30px;fill:none;stroke:var(--teal-d,#006B74);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.ex__card b{font:400 21px/1.15 var(--serif)}
+.ex__card span{font-size:14px;color:var(--stone);line-height:1.4;padding-right:18px}
+.ex__go{position:absolute;right:18px;bottom:18px;font-style:normal;color:var(--teal-d,#006B74);transition:transform .3s}
+.ex__card:hover .ex__go{transform:translateX(4px)}
+#map{scroll-margin-top:90px}
+.link--map{margin-left:22px}
+@media (max-width:900px){.ex__grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.ex__card{padding:18px 16px}.ex__card b{font-size:18px}.link--map{margin-left:0;display:block}}
+html.c11 main > .explore{order:2}
+#calTabs button[data-h="any"]::before{display:none}
+@media (max-width:600px){#calTabs{flex-wrap:nowrap;max-width:100%}#calTabs button{padding:11px 12px;letter-spacing:.03em;white-space:nowrap;font-size:12.5px}#calTabs button::before{margin-right:6px}}

@@ -23,7 +23,8 @@
       guests: (n) => `${n} guest${n === 1 ? '' : 's'}`,
       add: 'Add date', free: 'Available for your dates', busy: 'Booked on these dates', ask: 'Ask us for these dates', tooMany: (n) => `Sleeps up to ${n}`,
       searchNeed: 'Choose your check-in and check-out first.',
-      bookedBy: (h) => `${h} booked`, bothBooked: 'Both booked', seeBoth: 'See when each house is free',
+      bookedBy: (h) => `${h} booked`, bothBooked: 'Both houses booked', onlyFree: (h) => `Only ${h} free`, anyTab: 'Both houses',
+      eitherHouse: 'Mali or Dudi House', fitsOne: (h) => `On these dates only ${h} is free.`, fitsBoth: 'Both houses are free on these dates.', seeBoth: 'See when each house is free',
       nextFree: (h, d) => `${h} is free from ${d} for the same nights.`, noneSoon: (h) => `${h}: no gap of that length in the next months. Try fewer nights.`,
       bookThese: (h) => `Book ${h} for these dates`, pickHere: 'Tap your arrival day, then your departure day.',
       subject: (h, a, b) => `Booking request · ${h} · ${a} → ${b}`,
@@ -37,7 +38,8 @@
       guests: (n) => `${n} huésped${n === 1 ? '' : 'es'}`,
       add: 'Añadir fecha', free: 'Libre en tus fechas', busy: 'Ocupada en esas fechas', ask: 'Consúltanos esas fechas', tooMany: (n) => `Máximo ${n} personas`,
       searchNeed: 'Elige primero la entrada y la salida.',
-      bookedBy: (h) => `${h} ocupada`, bothBooked: 'Las dos ocupadas', seeBoth: 'Mira cuándo está libre cada casa',
+      bookedBy: (h) => `${h} ocupada`, bothBooked: 'Las dos casas ocupadas', onlyFree: (h) => `Solo ${h} libre`, anyTab: 'Las dos casas',
+      eitherHouse: 'Mali o Dudi House', fitsOne: (h) => `En esas fechas solo está libre ${h}.`, fitsBoth: 'Las dos casas están libres en esas fechas.', seeBoth: 'Mira cuándo está libre cada casa',
       nextFree: (h, d) => `${h} está libre desde el ${d} para las mismas noches.`, noneSoon: (h) => `${h}: no hay un hueco tan largo en los próximos meses. Prueba con menos noches.`,
       bookThese: (h) => `Reservar ${h} en estas fechas`, pickHere: 'Toca tu día de llegada y luego el de salida.',
       subject: (h, a, b) => `Solicitud de reserva · ${h} · ${a} → ${b}`,
@@ -321,8 +323,15 @@
       });
       box.addEventListener('mouseleave', () => { if (this.inD && !this.outD) { this.hover = null; this.paint(); } });
     }
-    busy(d) { return this.house ? busyNight(this.house, d) : false; }
-    limit() { return this.inD && !this.outD && this.house ? firstBusyAfter(this.house, this.inD) : null; }
+    combo() { return !this.house || this.house === 'any'; }
+    busy(d) { return this.combo() ? busyNight('mali', d) && busyNight('dudi', d) : busyNight(this.house, d); }
+    limit() {
+      if (!this.inD || this.outD) return null;
+      if (!this.combo()) return firstBusyAfter(this.house, this.inD);
+      // both houses: you can stay as long as at least one house stays free from the arrival day
+      const ends = Object.keys(HOUSES).filter((h) => !busyNight(h, this.inD)).map((h) => firstBusyAfter(h, this.inD));
+      return ends.includes(null) ? null : ends.sort().pop() || null;
+    }
     canPrev() { return this.view > new Date(today.getFullYear(), today.getMonth(), 1); }
     step(n) {
       const v = new Date(this.view.getFullYear(), this.view.getMonth() + n, 1);
@@ -356,20 +365,25 @@
         const busy = this.busy(k);
         const canBeOut = this.inD && !this.outD && k > this.inD && (!limit || k <= limit);
         if (k < todayIso) { b.classList.add('is-past'); b.disabled = true; }
-        else if (busy) { b.classList.add('is-busy'); if (!canBeOut) b.disabled = true; }
-        else if (!this.house && k >= todayIso) {
-          // the search calendar covers both houses: a coloured mark for each house that is booked that night
+        else if (this.combo()) {
+          // both houses at once: nothing free = clearly blocked; one house free = a normal day with a small dot of the free house
           const bm = busyNight('mali', k), bd = busyNight('dudi', k);
-          if (bm || bd) {
-            b.classList.add(bm && bd ? 'is-full' : 'is-half');
-            b.insertAdjacentHTML('beforeend', `<i class="hd">${bm ? '<i class="hd--mali"></i>' : ''}${bd ? '<i class="hd--dudi"></i>' : ''}</i>`);
-            b.title = bm && bd ? t('bothBooked') : t('bookedBy', HOUSES[bm ? 'mali' : 'dudi'].name);
+          if (bm && bd) { b.classList.add('is-full'); b.title = t('bothBooked'); if (!canBeOut) b.disabled = true; }
+          else if (bm || bd) {
+            const fr = bm ? 'dudi' : 'mali';
+            b.classList.add('is-half');
+            b.insertAdjacentHTML('beforeend', `<i class="hd"><i class="hd--${fr}"></i></i>`);
+            b.title = t('onlyFree', HOUSES[fr].name);
           }
         }
+        else if (busy) { b.classList.add('is-busy'); if (!canBeOut) b.disabled = true; }
         if (k === todayIso) b.classList.add('is-today');
         b.setAttribute('aria-label', fmt(k, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
         g.appendChild(b);
       }
+      // round the two ends of every run of blocked nights so each run reads as one block
+      const ds = $$('.day', g), off = (b) => b && (b.classList.contains('is-full') || b.classList.contains('is-busy'));
+      ds.forEach((b, i) => { if (off(b)) { b.classList.toggle('run-s', !off(ds[i - 1])); b.classList.toggle('run-e', !off(ds[i + 1])); } });
       wrap.appendChild(g);
       return wrap;
     }
@@ -403,6 +417,11 @@
       this.render(false);
     }
   }
+
+  const anyLegend = () => `<p class="hd-legend"><span><i class="lg-full"></i>${t('bothBooked')}</span>`
+    + `<span><i class="hd--mali"></i>${t('onlyFree', 'Mali House')}</span><span><i class="hd--dudi"></i>${t('onlyFree', 'Dudi House')}</span></p>`;
+  // houses that can take the whole stay (both, one or none)
+  const fitting = (a, b) => Object.keys(HOUSES).filter((h) => !hasData(h) || rangeFree(h, a, b));
 
   /* availability badges on the house cards (home) */
   function badges() {
@@ -438,8 +457,7 @@
       onChange: () => { labels(); if (picker.inD && picker.outD) setTimeout(close, 350); },
     });
     if (stay.guests) sGuests.value = stay.guests;
-    $('#popMonths').insertAdjacentHTML('afterend', `<p class="hd-legend"><span><i class="hd--mali"></i>${t('bookedBy', 'Mali House')}</span>`
-      + `<span><i class="hd--dudi"></i>${t('bookedBy', 'Dudi House')}</span></p>`);
+    $('#popMonths').insertAdjacentHTML('afterend', anyLegend());
     $$('[data-open]', search).forEach((b) => b.addEventListener('click', () => (pop.hidden ? open() : close())));
     $$('[data-step]', pop).forEach((b) => b.addEventListener('click', () => picker.step(+b.dataset.step)));
     $('#popClear').addEventListener('click', () => { picker.set(null, null); labels(); });
@@ -467,8 +485,23 @@
   if (calBox) {
     const fixed = $('#availability').dataset.house;
     const cal = {
-      house: fixed || 'mali',
+      house: fixed || 'any',
+      // the house the request is for: the chosen tab, or in "both houses" the only one free for the dates
+      pickHouse() {
+        if (this.house !== 'any') return this.house;
+        const p = this.picker;
+        if (!p.inD || !p.outD) return null;
+        const f = fitting(p.inD, p.outD);
+        return f.length === 1 ? f[0] : null;
+      },
       init() {
+        const tabs = $('#calTabs');
+        if (!fixed && tabs) {
+          $$('button', tabs).forEach((b) => b.classList.remove('is-active'));
+          tabs.insertAdjacentHTML('afterbegin', `<button role="tab" data-h="any" class="is-active">${t('anyTab')}</button>`);
+          $('.cal__legend').insertAdjacentHTML('beforeend', `<span class="lg-any"><i class="lg-full"></i>${t('bothBooked')}</span>`
+            + `<span class="lg-any"><i class="hd--mali"></i>${t('onlyFree', 'Mali House')}</span><span class="lg-any"><i class="hd--dudi"></i>${t('onlyFree', 'Dudi House')}</span>`);
+        }
         this.picker = new Picker(calBox, {
           house: this.house, months: innerWidth < 640 ? 1 : 2,
           onChange: (why) => { if (why === 'blocked') this.shake(); this.update(); },
@@ -478,13 +511,14 @@
         this.useStay();
       },
       useStay() {
-        const ok = stay.in && stay.out && (!hasData(this.house) || rangeFree(this.house, stay.in, stay.out));
+        const ok = stay.in && stay.out && (this.house === 'any' ? fitting(stay.in, stay.out).length > 0
+          : !hasData(this.house) || rangeFree(this.house, stay.in, stay.out));
         this.picker.set(ok ? stay.in : null, ok ? stay.out : null);
         if (stay.guests) $('#reqGuests').dataset.want = stay.guests;
         this.update();
       },
       setHouse(h) {
-        if (!HOUSES[h]) return;
+        if (!HOUSES[h] && h !== 'any') return;
         this.house = h; this.picker.house = h; $('.cal').dataset.house = h;
         $$('#calTabs button').forEach((b) => b.classList.toggle('is-active', b.dataset.h === h));
         this.useStay();
@@ -497,12 +531,15 @@
         const p = this.picker;
         $('#calPrev').disabled = !p.canPrev();
         const sync = $('#calSync');
-        if (hasData(this.house) && AV.updated) {
+        const dh = this.house === 'any' ? 'mali' : this.house, ph = this.pickHouse();
+        if (hasData(dh) && AV.updated) {
           sync.textContent = t('synced', new Date(AV.updated).toLocaleString(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
           sync.style.display = '';
         } else sync.style.display = 'none';
-        $('#calNote').textContent = hasData(this.house) ? (p.inD && !p.outD ? t('pickOut') : '') : t('studioNote');
-        $('#reqHouse').textContent = HOUSES[this.house].name;
+        let note = hasData(dh) ? (p.inD && !p.outD ? t('pickOut') : '') : t('studioNote');
+        if (this.house === 'any' && p.inD && p.outD) note = ph ? t('fitsOne', HOUSES[ph].name) : t('fitsBoth');
+        $('#calNote').textContent = note;
+        $('#reqHouse').textContent = ph ? HOUSES[ph].name : t('eitherHouse');
         const f = (k) => (k ? fmt(k, { weekday: 'short', day: 'numeric', month: 'short' }) : '—');
         $('#reqIn').textContent = f(p.inD);
         $('#reqOut').textContent = f(p.outD);
@@ -513,8 +550,9 @@
         const sel = $('#reqGuests');
         const want = +(sel.dataset.want || sel.value || 2);
         sel.innerHTML = '';
-        for (let i = 1; i <= HOUSES[this.house].max; i++) sel.insertAdjacentHTML('beforeend', `<option value="${i}">${t('guests', i)}</option>`);
-        sel.value = Math.min(want, HOUSES[this.house].max);
+        const max = ph ? HOUSES[ph].max : Math.max(...Object.values(HOUSES).map((x) => x.max));
+        for (let i = 1; i <= max; i++) sel.insertAdjacentHTML('beforeend', `<option value="${i}">${t('guests', i)}</option>`);
+        sel.value = Math.min(want, max);
         if (p.inD && p.outD) { stay.in = p.inD; stay.out = p.outD; saveStay(); badges(); }
       },
     };
@@ -534,7 +572,7 @@
       if (requireContact && (!name || !/^\S+@\S+\.\S+$/.test(email))) { err.textContent = t('needName'); return null; }
       const long = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
       return {
-        house: HOUSES[cal.house].name, inn: fmt(p.inD, long), out: fmt(p.outD, long),
+        house: cal.pickHouse() ? HOUSES[cal.pickHouse()].name : t('eitherHouse'), inn: fmt(p.inD, long), out: fmt(p.outD, long),
         nights: nightsBetween(p.inD, p.outD), guests: form.guests.value,
         name: name || '-', email: email || '-', msg: form.msg.value.trim(),
       };
