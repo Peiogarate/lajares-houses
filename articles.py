@@ -175,3 +175,6 @@ ARTICLES = [
 
 from articles_more import MORE
 ARTICLES += MORE
+
+from articles_seo import SEO
+ARTICLES += SEO

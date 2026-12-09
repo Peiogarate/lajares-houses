@@ -1,0 +1,21 @@
+name: Avisar a Bing (IndexNow)
+
+# Cada vez que se publica la web, avisa a Bing, Yandex, etc. de las páginas del sitemap.
+# ChatGPT y Copilot buscan con Bing, así que esto ayuda a que encuentren las páginas nuevas antes.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["data/availability.js"]
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Esperar a que GitHub Pages publique
+        run: sleep 90
+      - name: Enviar URLs a IndexNow
+        run: |
+          URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g' | jq -R . | jq -s -c .)
+          curl -sS -o /dev/null -w "IndexNow: %{http_code}\n" -X POST https://api.indexnow.org/indexnow             -H "Content-Type: application/json; charset=utf-8"             -d "{\"host\":\"lajareshouses.com\",\"key\":\"46f346ff532dcabce42f119cb51a527e\",\"keyLocation\":\"https://lajareshouses.com/46f346ff532dcabce42f119cb51a527e.txt\",\"urlList\":$URLS}"
