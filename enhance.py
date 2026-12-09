@@ -404,7 +404,7 @@ LLMS = """# Lajares Houses
 - [Versión en español](https://lajareshouses.com/es/)
 
 ## Quick facts
-- Location: Lajares, La Oliva, Fuerteventura, Canary Islands, Spain. About 45 minutes by car from Fuerteventura airport (FUE).
+- Location: Lajares, La Oliva, Fuerteventura, Canary Islands, Spain. About 25 minutes by car from Fuerteventura airport (FUE).
 - Best for: couples and small families (Mali House, 4 guests), families and groups of friends (Dudi House, 6 guests), surfers, winter sun and remote work stays.
 - Winter: January highs around 21°C on average; both pools are heated all year.
 - A car is recommended in Lajares.

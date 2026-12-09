@@ -26,7 +26,7 @@ SEO = [
    "faq": [
     ("Is Lajares a good place to stay in Fuerteventura?", "Yes, if you want a quiet village with a surf feel, cafés and the beaches of El Cotillo and Corralejo within 10 to 15 minutes by car."),
     ("Do I need a car in Lajares?", "Yes, we recommend one. Buses exist but are not frequent, and the beaches and sights are spread out."),
-    ("How far is Lajares from the airport?", "About 45 minutes by car from Fuerteventura airport (FUE)."),
+    ("How far is Lajares from the airport?", "About 25 minutes by car from Fuerteventura airport (FUE)."),
     ("Is Lajares good in winter?", "Winter is the main season: January highs are around 21°C on average and the north shore has its best surf."),
    ],
    "cta": ("Stay in Lajares with us", "Mali House (4) and Dudi House (6): two villas with a heated pool, booked direct with the owners."),
@@ -53,7 +53,7 @@ SEO = [
    "faq": [
     ("¿Lajares es buen sitio para alojarse en Fuerteventura?", "Sí, si buscas un pueblo tranquilo con ambiente surfero, cafés y las playas de El Cotillo y Corralejo a 10-15 minutos en coche."),
     ("¿Necesito coche en Lajares?", "Sí, lo recomendamos. Hay autobús, pero no es frecuente, y las playas y los sitios para visitar están repartidos."),
-    ("¿A cuánto está Lajares del aeropuerto?", "A unos 45 minutos en coche del aeropuerto de Fuerteventura (FUE)."),
+    ("¿A cuánto está Lajares del aeropuerto?", "A unos 25 minutos en coche del aeropuerto de Fuerteventura (FUE)."),
     ("¿Lajares merece la pena en invierno?", "El invierno es la temporada principal: en enero las máximas rondan los 21 °C de media y el norte tiene sus mejores olas."),
    ],
    "cta": ("Alójate en Lajares con nosotros", "Mali House (4) y Dudi House (6): dos villas con piscina climatizada, reserva directa con los dueños."),
@@ -128,8 +128,8 @@ SEO += [
    "intro": "Lajares is a village in the north of Fuerteventura, between Corralejo and El Cotillo. These are the usual ways to get here, and what we tell our guests before they book their flights.",
    "sections": [
     ("From Fuerteventura airport (FUE)", [
-      "Fuerteventura airport is next to Puerto del Rosario, on the east coast. From there to Lajares is about 45 minutes by car, almost all of it on a good main road north towards Corralejo and then inland to Lajares.",
-      "Most guests pick up a hire car at the airport. Taxis wait outside arrivals too, and the ride to Lajares takes about the same 45 minutes."], "img/articles/january-green.jpg", "Book the car together with the flights: in winter the island fills up."),
+      "Fuerteventura airport is next to Puerto del Rosario, on the east coast. From there to Lajares is about 25 minutes by car, almost all of it on a good main road north towards Corralejo and then inland to Lajares.",
+      "Most guests pick up a hire car at the airport. Taxis wait outside arrivals too, and the ride to Lajares takes about the same 25 minutes."], "img/articles/january-green.jpg", "Book the car together with the flights: in winter the island fills up."),
     ("From Lanzarote by ferry", [
       "Lanzarote is just across the water. Ferries run several times a day from Playa Blanca, in the south of Lanzarote, to Corralejo, and the crossing takes about half an hour.",
       "From Corralejo harbour to Lajares is about 15 minutes by car. Flying into Lanzarote (ACE) and taking the ferry is a good option when flights to Fuerteventura are full or expensive."], "img/articles/beaches-majanicho.jpg", ""),
@@ -141,7 +141,7 @@ SEO += [
       "When you book, we send you the exact location and directions."], "img/articles/cotillo-southbeach.jpg", ""),
    ],
    "faq": [
-    ("How far is Lajares from Fuerteventura airport?", "About 45 minutes by car."),
+    ("How far is Lajares from Fuerteventura airport?", "About 25 minutes by car."),
     ("Can I get to Lajares from Lanzarote?", "Yes: ferry from Playa Blanca to Corralejo (about 30 minutes), then about 15 minutes by car."),
     ("Do I need a car in Lajares?", "We recommend one. Buses exist but are not frequent, and the beaches are spread around the north."),
     ("Is Lajares a good base for the whole north?", "Yes: El Cotillo is about 10 minutes away and Corralejo about 15."),
@@ -155,8 +155,8 @@ SEO += [
    "intro": "Lajares es un pueblo del norte de Fuerteventura, entre Corralejo y El Cotillo. Estas son las formas habituales de llegar y lo que contamos a nuestros huéspedes antes de que compren los vuelos.",
    "sections": [
     ("Desde el aeropuerto de Fuerteventura (FUE)", [
-      "El aeropuerto está junto a Puerto del Rosario, en la costa este. De allí a Lajares hay unos 45 minutos en coche, casi todo por buena carretera hacia Corralejo y luego hacia el interior.",
-      "Casi todos los huéspedes recogen un coche de alquiler en el aeropuerto. También hay taxis a la salida de llegadas, con un trayecto de esos mismos 45 minutos más o menos."], "img/articles/january-green.jpg", "Reserva el coche junto con los vuelos: en invierno la isla se llena."),
+      "El aeropuerto está junto a Puerto del Rosario, en la costa este. De allí a Lajares hay unos 25 minutos en coche, casi todo por buena carretera hacia Corralejo y luego hacia el interior.",
+      "Casi todos los huéspedes recogen un coche de alquiler en el aeropuerto. También hay taxis a la salida de llegadas, con un trayecto de esos mismos 25 minutos más o menos."], "img/articles/january-green.jpg", "Reserva el coche junto con los vuelos: en invierno la isla se llena."),
     ("Desde Lanzarote en ferry", [
       "Lanzarote está justo enfrente. Hay ferris varias veces al día de Playa Blanca, en el sur de Lanzarote, a Corralejo, y el trayecto dura una media hora.",
       "Del puerto de Corralejo a Lajares hay unos 15 minutos en coche. Volar a Lanzarote (ACE) y cruzar en ferry es buena opción cuando los vuelos a Fuerteventura están llenos o caros."], "img/articles/beaches-majanicho.jpg", ""),
@@ -168,7 +168,7 @@ SEO += [
       "Al reservar te mandamos la ubicación exacta y cómo llegar."], "img/articles/cotillo-southbeach.jpg", ""),
    ],
    "faq": [
-    ("¿A cuánto está Lajares del aeropuerto de Fuerteventura?", "A unos 45 minutos en coche."),
+    ("¿A cuánto está Lajares del aeropuerto de Fuerteventura?", "A unos 25 minutos en coche."),
     ("¿Se puede llegar a Lajares desde Lanzarote?", "Sí: ferry de Playa Blanca a Corralejo (una media hora) y luego unos 15 minutos en coche."),
     ("¿Necesito coche en Lajares?", "Lo recomendamos. Hay guaguas, pero no son frecuentes y las playas están repartidas por el norte."),
     ("¿Lajares es buena base para todo el norte?", "Sí: El Cotillo está a unos 10 minutos y Corralejo a unos 15."),
