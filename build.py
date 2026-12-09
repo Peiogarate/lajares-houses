@@ -304,6 +304,7 @@ def write(lang, page, html):
         html = apply_es(html)
     for a in ("style.css", "app.js", "shop.css", "shop.js"):
         html = html.replace(f'assets/{a}"', f'assets/{a}?v={asset_ver(a)}"')
+    html = html.replace('data/offers.js"', f'data/offers.js?v={asset_ver("../data/offers.js")}"')
     out = ROOT / ("es" if lang == "es" else "") / page
     out.parent.mkdir(exist_ok=True)
     out.write_text(html, encoding="utf-8")
