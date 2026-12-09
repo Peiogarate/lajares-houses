@@ -117,3 +117,120 @@ SEO = [
   },
  },
 ]
+
+SEO += [
+ {
+  "slug": "how-to-get-to-lajares.html", "hero": "img/articles/beaches-coast.jpg",
+  "en": {
+   "title": "How to get to Lajares, Fuerteventura: airport, car, ferry and bus",
+   "desc": "How to get to Lajares in the north of Fuerteventura: from Fuerteventura airport (FUE), by ferry from Lanzarote, by bus, and why you will want a car once you are there.",
+   "crumb": "Getting to Lajares", "big": "Getting here", "h1": "How to get to Lajares, Fuerteventura",
+   "intro": "Lajares is a village in the north of Fuerteventura, between Corralejo and El Cotillo. These are the usual ways to get here, and what we tell our guests before they book their flights.",
+   "sections": [
+    ("From Fuerteventura airport (FUE)", [
+      "Fuerteventura airport is next to Puerto del Rosario, on the east coast. From there to Lajares is about 45 minutes by car, almost all of it on a good main road north towards Corralejo and then inland to Lajares.",
+      "Most guests pick up a hire car at the airport. Taxis wait outside arrivals too, and the ride to Lajares takes about the same 45 minutes."], "img/articles/january-green.jpg", "Book the car together with the flights: in winter the island fills up."),
+    ("From Lanzarote by ferry", [
+      "Lanzarote is just across the water. Ferries run several times a day from Playa Blanca, in the south of Lanzarote, to Corralejo, and the crossing takes about half an hour.",
+      "From Corralejo harbour to Lajares is about 15 minutes by car. Flying into Lanzarote (ACE) and taking the ferry is a good option when flights to Fuerteventura are full or expensive."], "img/articles/beaches-majanicho.jpg", ""),
+    ("By bus", [
+      "There are buses between the airport, Puerto del Rosario, Corralejo, Lajares and El Cotillo, but they are not very frequent and you may need to change. It works for getting to the village, less well for exploring.",
+      "Check the current timetable before you travel."], None, ""),
+    ("Once you are in Lajares", [
+      "We recommend a car. The beaches of El Cotillo are about 10 minutes away, Corralejo and its dunes about 15, and the volcano trail of Calderón Hondo starts on the edge of the village.",
+      "When you book, we send you the exact location and directions."], "img/articles/cotillo-southbeach.jpg", ""),
+   ],
+   "faq": [
+    ("How far is Lajares from Fuerteventura airport?", "About 45 minutes by car."),
+    ("Can I get to Lajares from Lanzarote?", "Yes: ferry from Playa Blanca to Corralejo (about 30 minutes), then about 15 minutes by car."),
+    ("Do I need a car in Lajares?", "We recommend one. Buses exist but are not frequent, and the beaches are spread around the north."),
+    ("Is Lajares a good base for the whole north?", "Yes: El Cotillo is about 10 minutes away and Corralejo about 15."),
+   ],
+   "cta": ("Your base once you land", "Mali House and Dudi House: two villas with a heated pool in Lajares, booked direct with the owners."),
+  },
+  "es": {
+   "title": "Cómo llegar a Lajares, Fuerteventura: aeropuerto, coche, ferry y guagua",
+   "desc": "Cómo llegar a Lajares, en el norte de Fuerteventura: desde el aeropuerto (FUE), en ferry desde Lanzarote, en guagua, y por qué vas a querer coche una vez allí.",
+   "crumb": "Cómo llegar", "big": "Cómo llegar", "h1": "Cómo llegar a Lajares, Fuerteventura",
+   "intro": "Lajares es un pueblo del norte de Fuerteventura, entre Corralejo y El Cotillo. Estas son las formas habituales de llegar y lo que contamos a nuestros huéspedes antes de que compren los vuelos.",
+   "sections": [
+    ("Desde el aeropuerto de Fuerteventura (FUE)", [
+      "El aeropuerto está junto a Puerto del Rosario, en la costa este. De allí a Lajares hay unos 45 minutos en coche, casi todo por buena carretera hacia Corralejo y luego hacia el interior.",
+      "Casi todos los huéspedes recogen un coche de alquiler en el aeropuerto. También hay taxis a la salida de llegadas, con un trayecto de esos mismos 45 minutos más o menos."], "img/articles/january-green.jpg", "Reserva el coche junto con los vuelos: en invierno la isla se llena."),
+    ("Desde Lanzarote en ferry", [
+      "Lanzarote está justo enfrente. Hay ferris varias veces al día de Playa Blanca, en el sur de Lanzarote, a Corralejo, y el trayecto dura una media hora.",
+      "Del puerto de Corralejo a Lajares hay unos 15 minutos en coche. Volar a Lanzarote (ACE) y cruzar en ferry es buena opción cuando los vuelos a Fuerteventura están llenos o caros."], "img/articles/beaches-majanicho.jpg", ""),
+    ("En guagua", [
+      "Hay guaguas entre el aeropuerto, Puerto del Rosario, Corralejo, Lajares y El Cotillo, pero no son muy frecuentes y a veces hay que hacer transbordo. Sirve para llegar al pueblo, no tanto para moverse por la isla.",
+      "Mira los horarios actualizados antes de viajar."], None, ""),
+    ("Una vez en Lajares", [
+      "Recomendamos coche. Las playas de El Cotillo están a unos 10 minutos, Corralejo y sus dunas a unos 15, y la ruta al volcán Calderón Hondo sale de las afueras del pueblo.",
+      "Al reservar te mandamos la ubicación exacta y cómo llegar."], "img/articles/cotillo-southbeach.jpg", ""),
+   ],
+   "faq": [
+    ("¿A cuánto está Lajares del aeropuerto de Fuerteventura?", "A unos 45 minutos en coche."),
+    ("¿Se puede llegar a Lajares desde Lanzarote?", "Sí: ferry de Playa Blanca a Corralejo (una media hora) y luego unos 15 minutos en coche."),
+    ("¿Necesito coche en Lajares?", "Lo recomendamos. Hay guaguas, pero no son frecuentes y las playas están repartidas por el norte."),
+    ("¿Lajares es buena base para todo el norte?", "Sí: El Cotillo está a unos 10 minutos y Corralejo a unos 15."),
+   ],
+   "cta": ("Tu base nada más aterrizar", "Mali House y Dudi House: dos villas con piscina climatizada en Lajares, reserva directa con los dueños."),
+  },
+ },
+ {
+  "slug": "north-fuerteventura-with-kids.html", "hero": "img/articles/cotillo-lagoon.jpg",
+  "en": {
+   "title": "North Fuerteventura with kids: calm beaches and easy days out",
+   "desc": "A family guide to the north of Fuerteventura: the calm lagoons of El Cotillo, the Corralejo dunes, the boat to Lobos, an easy volcano walk and tips for a winter holiday with children.",
+   "crumb": "With kids", "big": "With kids", "h1": "North Fuerteventura with kids",
+   "intro": "Many of our guests come with children, especially in winter. These are the places and plans in the north that work best for families, with a few honest tips.",
+   "sections": [
+    ("The lagoons of El Cotillo", [
+      "North of El Cotillo, a line of rocks protects a string of small coves from the ocean. At low tide the water is shallow, calm and clear: the best place in the north for small children to swim and paddle.",
+      "Go at low to mid tide and take shoes for the rocks. It is about 10 minutes by car from Lajares."], "img/articles/cotillo-coves.jpg", "Check the tide times: at high tide the coves are smaller."),
+    ("The Corralejo dunes", [
+      "The dunes of the Corralejo Natural Park are a giant sandpit: children love running and sliding down them. The beaches on the edge of the park are wide, but the water can have waves and current, so stay close.",
+      "Take water, sun cream and something for the wind."], "img/articles/beaches-sandprints.jpg", ""),
+    ("A boat to Lobos and an easy volcano", [
+      "Small ferries leave Corralejo for the islet of Lobos, a short crossing to a protected island with a calm bay and an easy walking path. Places are limited, so check the rules and book ahead.",
+      "Calderón Hondo, next to Lajares, is a walk most children used to walking can do: about two hours there and back, with a crater at the top."], "img/articles/calderon-view.jpg", ""),
+    ("Staying in Lajares with children", [
+      "A house with a pool makes days easier: a swim before breakfast, a nap after lunch, and somewhere to be when the wind is up. In winter a heated pool is what makes the swimming possible every day.",
+      "Dudi House sleeps 6 and has three bedrooms and a covered terrace; Mali House sleeps 4. If you travel with small children, write to us before booking and we will tell you exactly what the pool and garden are like."], "img/articles/january-pool.jpg", ""),
+   ],
+   "faq": [
+    ("Where are the calmest beaches in the north of Fuerteventura?", "The lagoons north of El Cotillo, at low to mid tide."),
+    ("Is Fuerteventura good for kids in winter?", "Yes: January highs are around 21°C on average. The sea is cool, so a heated pool helps."),
+    ("Can children walk up Calderón Hondo?", "Most children used to walking can. Allow about two hours and keep them close at the rim."),
+    ("Which villa is better for a family?", "Dudi House, for up to 6, with three bedrooms. Mali House suits families of up to 4."),
+   ],
+   "cta": ("A family base in Lajares", "Dudi House (6) and Mali House (4): two villas with a heated pool, booked direct with the owners."),
+  },
+  "es": {
+   "title": "El norte de Fuerteventura con niños: playas tranquilas y planes fáciles",
+   "desc": "Guía para familias en el norte de Fuerteventura: las lagunas de El Cotillo, las dunas de Corralejo, el barco a Lobos, un volcán fácil y consejos para unas vacaciones de invierno con niños.",
+   "crumb": "Con niños", "big": "Con niños", "h1": "El norte de Fuerteventura con niños",
+   "intro": "Muchos de nuestros huéspedes vienen con niños, sobre todo en invierno. Estos son los sitios y planes del norte que mejor funcionan en familia, con algunos consejos honestos.",
+   "sections": [
+    ("Las lagunas de El Cotillo", [
+      "Al norte de El Cotillo, una línea de rocas protege del océano varias calas pequeñas. Con marea baja el agua es poco profunda, tranquila y transparente: el mejor sitio del norte para que los peques se bañen.",
+      "Ve con marea baja o media y lleva escarpines para las rocas. Está a unos 10 minutos en coche de Lajares."], "img/articles/cotillo-coves.jpg", "Mira la tabla de mareas: con marea alta las calas se hacen pequeñas."),
+    ("Las dunas de Corralejo", [
+      "Las dunas del Parque Natural de Corralejo son un arenero gigante: a los niños les encanta correr y tirarse por ellas. Las playas del parque son amplias, pero puede haber olas y corriente, así que mantenlos cerca.",
+      "Lleva agua, crema y algo para el viento."], "img/articles/beaches-sandprints.jpg", ""),
+    ("Un barco a Lobos y un volcán fácil", [
+      "De Corralejo salen barcos pequeños al islote de Lobos, una travesía corta a una isla protegida con una bahía tranquila y un sendero fácil. Las plazas son limitadas: mira las normas y reserva con tiempo.",
+      "El Calderón Hondo, junto a Lajares, es un paseo que pueden hacer casi todos los niños acostumbrados a andar: unas dos horas ida y vuelta, con un cráter arriba."], "img/articles/calderon-view.jpg", ""),
+    ("Alojarse en Lajares con niños", [
+      "Una casa con piscina facilita mucho los días: un baño antes del desayuno, la siesta después de comer y un sitio donde estar cuando sopla el viento. En invierno, que la piscina esté climatizada es lo que permite bañarse todos los días.",
+      "Dudi House es para 6, con tres dormitorios y terraza cubierta; Mali House es para 4. Si viajas con niños pequeños, escríbenos antes de reservar y te contamos exactamente cómo son la piscina y el jardín."], "img/articles/january-pool.jpg", ""),
+   ],
+   "faq": [
+    ("¿Dónde están las playas más tranquilas del norte de Fuerteventura?", "En las lagunas al norte de El Cotillo, con marea baja o media."),
+    ("¿Fuerteventura está bien con niños en invierno?", "Sí: en enero las máximas rondan los 21 °C de media. El mar está fresco, así que una piscina climatizada ayuda."),
+    ("¿Pueden los niños subir al Calderón Hondo?", "La mayoría de los que están acostumbrados a andar, sí. Calcula unas dos horas y tenlos cerca en el borde."),
+    ("¿Qué villa es mejor para una familia?", "Dudi House, hasta 6 personas, con tres dormitorios. Mali House va bien a familias de hasta 4."),
+   ],
+   "cta": ("Una base familiar en Lajares", "Dudi House (6) y Mali House (4): dos villas con piscina climatizada, reserva directa con los dueños."),
+  },
+ },
+]
