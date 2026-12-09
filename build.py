@@ -389,7 +389,7 @@ def build_house(key, lang):
               "identifier": key, "brand": {"@id": SITE_URL + "/#business"}, "telephone": PHONE, "address": ADDRESS,
               "image": [f"{SITE_URL}/{p['src']}" for p in PHOTOS[key][:8]],
               "containsPlace": {"@type": "Accommodation", "additionalType": "EntirePlace",
-                                "occupancy": {"@type": "QuantitativeValue", "maxValue": h["guests"]},
+                                "occupancy": {"@type": "QuantitativeValue", "value": h["guests"], "maxValue": h["guests"]},
                                 "numberOfBedrooms": h["bedrooms"], "numberOfBathroomsTotal": h["bathrooms"],
                                 "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": en, "value": True} for _, en, _ in AMENITIES[key]]}}
     if COORDS[key]:
