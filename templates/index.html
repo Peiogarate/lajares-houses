@@ -7,7 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="{{root}}img/hero/hero-01.jpg">
+<link rel="preload" as="image" href="{{root}}img/hero/hero-01.jpg" media="(min-width:761px)">
+<link rel="preload" as="image" href="{{root}}img/hero/hero-01-m.jpg" media="(max-width:760px)">
+<style>@media (max-width:760px){.hero__slide.hero__slide--first{background-image:url({{root}}img/hero/hero-01-m.jpg)!important}}</style>
 <link rel="stylesheet" href="{{root}}assets/style.css">
 </head>
 <body class="is-loading">
@@ -18,7 +20,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero__slides" aria-hidden="true">
-      <div class="hero__slide is-active" style="background-image:url({{root}}img/hero/hero-01.jpg)"></div>
+      <div class="hero__slide hero__slide--first is-active" style="background-image:url({{root}}img/hero/hero-01.jpg)"></div>
       <div class="hero__slide" data-bg="{{root}}img/hero/hero-02.jpg"></div>
       <div class="hero__slide" data-bg="{{root}}img/hero/hero-03.jpg"></div>
       <div class="hero__slide" data-bg="{{root}}img/hero/hero-04.jpg"></div>

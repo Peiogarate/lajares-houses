@@ -132,7 +132,7 @@
     dotsWrap.appendChild(b);
   });
   const dots = $$('button', dotsWrap);
-  function load(s) { if (s.dataset.bg) { s.style.backgroundImage = `url(${s.dataset.bg})`; delete s.dataset.bg; } }
+  function load(s) { if (s.dataset.bg) { const m = matchMedia('(max-width:760px)').matches; s.style.backgroundImage = `url(${m ? s.dataset.bg.replace(/\.jpg$/, '-m.jpg') : s.dataset.bg})`; delete s.dataset.bg; } }
   function go(i) {
     slides[cur].classList.remove('is-active'); dots[cur].classList.remove('is-active');
     cur = (i + slides.length) % slides.length;
