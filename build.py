@@ -189,6 +189,9 @@ def business():
             "priceRange": "€€", "areaServed": "Lajares, Fuerteventura"}
 
 def head(lang, page, title, desc, image, ld):
+    # Google corta los titulos a ~60 caracteres: si es largo, quitamos la coletilla de marca
+    if len(title) > 60 and title.endswith(" · Lajares Houses"):
+        title = title[:-len(" · Lajares Houses")]
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -299,12 +302,33 @@ def asset_ver(name):
     import hashlib
     return hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
 
+_IMG_SIZE = {}
+def img_sizes(html, lang):
+    """Pone width/height a cada <img> local para que la pagina no 'salte' al cargar."""
+    from PIL import Image
+    def fix(m):
+        tag = m.group(0)
+        if " width=" in tag: return tag
+        src = re.search(r'src="([^"]+)"', tag)
+        if not src or src.group(1).startswith(("http", "data:")): return tag
+        rel = src.group(1).split("?")[0]
+        if lang == "es" and rel.startswith("../"): rel = rel[3:]
+        f = ROOT / rel
+        if f not in _IMG_SIZE:
+            try: _IMG_SIZE[f] = Image.open(f).size
+            except Exception: _IMG_SIZE[f] = None
+        if not _IMG_SIZE[f]: return tag
+        w, h = _IMG_SIZE[f]
+        return tag[:4] + f' width="{w}" height="{h}"' + tag[4:]
+    return re.sub(r'<img\b[^>]*>', fix, html)
+
 def write(lang, page, html):
     if lang == "es":
         html = apply_es(html)
     for a in ("style.css", "app.js", "shop.css", "shop.js"):
         html = html.replace(f'assets/{a}"', f'assets/{a}?v={asset_ver(a)}"')
     html = html.replace('data/offers.js"', f'data/offers.js?v={asset_ver("../data/offers.js")}"')
+    html = img_sizes(html, lang)
     out = ROOT / ("es" if lang == "es" else "") / page
     out.parent.mkdir(exist_ok=True)
     out.write_text(html, encoding="utf-8")
