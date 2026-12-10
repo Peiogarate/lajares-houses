@@ -863,15 +863,3 @@ html.c11 main > .explore{order:2}
 .cmp__cta{background:var(--paper)}
 @media (max-width:640px){.cmp__row{grid-template-columns:.9fr 1fr 1fr;gap:10px;padding:14px 14px}.cmp__row>span{font-size:13px}.cmp__row i{font-size:13px}.cmp__row b{font-size:21px}.cmp__cta .btn{padding:11px 10px;letter-spacing:.08em}}
 
-/* a day in winter */
-.winday{padding:clamp(80px,10vw,140px) 0;overflow:hidden}
-.winday__hint{font:500 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--stone)}
-.winday__track{--pad:max(var(--gut),calc((100vw - 1320px)/2 + var(--gut)));display:flex;gap:clamp(14px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 18px;scroll-padding-inline:var(--pad);scrollbar-width:thin;outline:0}
-.winday__card{flex:none;width:clamp(250px,26vw,360px);aspect-ratio:4/5;position:relative;border-radius:8px;overflow:hidden;scroll-snap-align:start;margin:0}
-.winday__card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.winday__card:hover img{transform:scale(1.05)}
-.winday__card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,18,16,.72),rgba(20,18,16,0) 55%)}
-.winday__card figcaption{position:absolute;z-index:1;left:20px;right:20px;bottom:18px;color:#fff}
-.winday__card b{display:block;font:400 38px/1 var(--serif);margin-bottom:6px}
-.winday__card span{font-size:15px}
-
