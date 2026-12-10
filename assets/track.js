@@ -35,8 +35,9 @@
   document.addEventListener('submit', (e) => {
     const f = e.target;
     if (f.matches('.quick')) setTimeout(() => push('search_dates', { guests: +(f.querySelector('select') || {}).value || undefined }), 0);
-    if (f.id === 'req') setTimeout(() => { if (!(document.querySelector('#reqError') || {}).textContent) push('booking_request', { house: house(), nights: n(), guests: +f.guests.value }); }, 0);
   });
+  // the request form fires 'lh:request' only once the request has really been sent
+  document.addEventListener('lh:request', (e) => push('booking_request', e.detail || {}));
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a,button'); if (!a) return;
     if (a.id === 'reqIg') return setTimeout(() => push('instagram_request', { house: house(), nights: n() }), 0);

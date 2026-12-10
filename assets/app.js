@@ -8,6 +8,7 @@
 
   const CONTACT_EMAIL = 'lajaresvillarental@gmail.com';
   const INSTAGRAM = 'lajareshouses';
+  const FORMSPREE = '';   // id del formulario de Formspree (formspree.io/f/<id>). Vacío = se abre el email del visitante
   const HOUSES = {
     mali: { name: 'Mali House', max: 4 },
     dudi: { name: 'Dudi House', max: 6 },
@@ -19,7 +20,9 @@
       synced: (x) => `Synced with our bookings · ${x}`, studioNote: 'Send us your dates and we will confirm by email.',
       pickIn: 'Choose your arrival day.', pickOut: 'Now choose your departure day.', blocked: 'Those dates overlap a booking. Try other days.',
       needDates: 'Please choose your dates in the calendar first.', needName: 'Please add your name and a valid email.',
-      mailOpened: 'Your email app is opening with the request ready to send.', copied: 'Message copied. Paste it in our Instagram chat.',
+      mailOpened: 'Your email app is opening with the request ready to send.', sending: 'Sending…',
+      sentT: 'Request sent', sentP: (e) => `Thank you! Borja will reply within 24 hours to <b>${e}</b>. If you don't see it, check your spam folder.`, sentAgain: 'Send another request',
+      sendFail: 'We could not send it. Please try again, or email us at', copied: 'Message copied. Paste it in our Instagram chat.',
       guests: (n) => `${n} guest${n === 1 ? '' : 's'}`,
       add: 'Add date', free: 'Available for your dates', busy: 'Booked on these dates', ask: 'Ask us for these dates', tooMany: (n) => `Sleeps up to ${n}`,
       searchNeed: 'Choose your check-in and check-out first.',
@@ -39,7 +42,9 @@
       synced: (x) => `Sincronizado con nuestras reservas · ${x}`, studioNote: 'Envíanos tus fechas y te confirmamos por email.',
       pickIn: 'Elige tu día de llegada.', pickOut: 'Ahora elige tu día de salida.', blocked: 'Esas fechas coinciden con una reserva. Prueba otros días.',
       needDates: 'Primero elige tus fechas en el calendario.', needName: 'Añade tu nombre y un email válido.',
-      mailOpened: 'Se está abriendo tu email con la solicitud lista para enviar.', copied: 'Mensaje copiado. Pégalo en nuestro chat de Instagram.',
+      mailOpened: 'Se está abriendo tu email con la solicitud lista para enviar.', sending: 'Enviando…',
+      sentT: 'Solicitud enviada', sentP: (e) => `¡Gracias! Borja te responderá en menos de 24 horas a <b>${e}</b>. Si no lo ves, mira en la carpeta de spam.`, sentAgain: 'Enviar otra solicitud',
+      sendFail: 'No se ha podido enviar. Inténtalo de nuevo o escríbenos a', copied: 'Mensaje copiado. Pégalo en nuestro chat de Instagram.',
       guests: (n) => `${n} huésped${n === 1 ? '' : 'es'}`,
       add: 'Añadir fecha', free: 'Libre en tus fechas', busy: 'Ocupada en esas fechas', ask: 'Consúltanos esas fechas', tooMany: (n) => `Máximo ${n} personas`,
       searchNeed: 'Elige primero la entrada y la salida.',
@@ -631,12 +636,37 @@
         name: name || '-', email: email || '-', msg: form.msg.value.trim(), offer: cal.offer || '',
       };
     };
-    $('#req').addEventListener('submit', (e) => {
+    const sent = (d) => document.dispatchEvent(new CustomEvent('lh:request', { detail: { house: d.house, nights: d.nights, guests: +d.guests } }));
+    $('#req').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const d = requestData(true);
+      const form = e.currentTarget, d = requestData(true);
       if (!d) return;
-      location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t('subject', d.house, d.inn, d.out))}&body=${encodeURIComponent(t('body', d))}`;
-      toast(t('mailOpened'));
+      if (form._gotcha && form._gotcha.value) return;   // bots
+      if (!FORMSPREE) {   // sin Formspree: como antes, se abre el email del visitante
+        location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t('subject', d.house, d.inn, d.out))}&body=${encodeURIComponent(t('body', d))}`;
+        toast(t('mailOpened')); sent(d); return;
+      }
+      const btn = form.querySelector('button[type="submit"]'), label = btn.innerHTML;
+      btn.disabled = true; btn.innerHTML = t('sending');
+      try {
+        const r = await fetch(`https://formspree.io/f/${FORMSPREE}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            _subject: t('subject', d.house, d.inn, d.out), house: d.house, check_in: d.inn, check_out: d.out,
+            nights: d.nights, guests: d.guests, name: d.name, email: d.email, message: d.msg || '-',
+            offer: d.offer || '-', language: lang, page: location.pathname,
+          }),
+        });
+        if (!r.ok) throw new Error(r.status);
+        sent(d);
+        const box = document.createElement('div'); box.className = 'req__done'; box.setAttribute('role', 'status');
+        box.innerHTML = `<span class="req__tick" aria-hidden="true">✓</span><h3>${t('sentT')}</h3><p>${t('sentP', d.email.replace(/[<>&"]/g, ''))}</p>`
+          + `<p class="req__sum">${d.house} · ${d.inn} → ${d.out} · ${t('guests', +d.guests)}</p><button type="button" class="link">${t('sentAgain')}</button>`;
+        box.querySelector('button').onclick = () => { box.remove(); form.hidden = false; form.msg.value = ''; };
+        form.hidden = true; form.after(box); box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        $('#reqError').innerHTML = `${t('sendFail')} <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
+      } finally { btn.disabled = false; btn.innerHTML = label; }
     });
     $('#reqIg').addEventListener('click', async () => {
       const d = requestData(false);
