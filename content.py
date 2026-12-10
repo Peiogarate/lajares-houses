@@ -172,6 +172,11 @@ ES_EXTRA = {
  'amen.title': 'Todo para unos <em>días fáciles</em>', 'loc.title': 'En el corazón de <em>Lajares</em>',
  'info.title': 'Antes de <em>llegar</em>', 'map.load': 'Ver mapa', 'map.open': 'Abrir en Google Maps',
  'map.note': 'El mapa se carga desde Google al pulsar.',
+ 'cmp.kicker': 'Cara a cara', 'cmp.title': '¿Mali o Dudi? <em>Elige la tuya</em>',
+ 'cmp.r1': 'Huéspedes', 'cmp.r2': 'Dormitorios', 'cmp.r3': 'Baños',
+ 'cmp.r4': 'Piscina privada climatizada', 'cmp.r5': 'Exterior', 'cmp.mali5': 'Porche, solárium, barbacoa',
+ 'cmp.dudi5': 'Gran terraza, patio, barbacoa', 'cmp.r6': 'Trabajar', 'cmp.work': 'Escritorio y buen wifi',
+ 'cmp.r7': 'Ideal para', 'cmp.mali7': 'Parejas y familias pequeñas', 'cmp.dudi7': 'Amigos y familias grandes',
 }
 
 INFO = {
