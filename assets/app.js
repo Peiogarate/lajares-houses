@@ -8,7 +8,7 @@
 
   const CONTACT_EMAIL = 'lajaresvillarental@gmail.com';
   const INSTAGRAM = 'lajareshouses';
-  const FORMSPREE = '';   // id del formulario de Formspree (formspree.io/f/<id>). Vacío = se abre el email del visitante
+  const FORMSPREE = 'mqpbewyz';   // id del formulario de Formspree (formspree.io/f/<id>). Vacío = se abre el email del visitante
   const HOUSES = {
     mali: { name: 'Mali House', max: 4 },
     dudi: { name: 'Dudi House', max: 6 },
