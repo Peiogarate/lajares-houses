@@ -1,6 +1,6 @@
 // Generado por sync_calendar.py - no editar a mano
 window.AVAILABILITY = {
- "updated": "2026-12-12T02:35+00:00",
+ "updated": "2026-12-12T18:30+00:00",
  "houses": {
   "mali": [
    [
@@ -34,7 +34,7 @@ window.AVAILABILITY = {
   ],
   "dudi": [
    [
-    "2026-12-09",
+    "2026-12-10",
     "2026-12-16"
    ],
    [
@@ -74,8 +74,8 @@ window.AVAILABILITY = {
     "2027-11-20"
    ],
    [
-    "2027-12-11",
-    "2027-12-12"
+    "2027-12-12",
+    "2027-12-13"
    ]
   ]
  }
