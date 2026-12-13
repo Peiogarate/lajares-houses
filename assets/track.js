@@ -38,6 +38,7 @@
   });
   // the request form fires 'lh:request' only once the request has really been sent
   document.addEventListener('lh:request', (e) => push('booking_request', e.detail || {}));
+  document.addEventListener('lh:notify', () => push('notify_request', {}));
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a,button'); if (!a) return;
     if (a.id === 'reqIg') return setTimeout(() => push('instagram_request', { house: house(), nights: n() }), 0);

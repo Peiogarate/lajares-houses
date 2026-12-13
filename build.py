@@ -489,7 +489,8 @@ FULL = {
         "cals_k": "Live availability", "cals_t": "When each house <em>is free</em>",
         "mali": "Up to 4 guests · heated saltwater pool", "dudi": "Up to 6 guests · heated pool",
         "booked": "Booked", "free": "Free", "prev": "Previous month", "next": "Next month",
-        "jan_k": "Book direct · January 2027", "jan_h": "Mali House has free nights in January.", "jan_p": "Every January night is 15% off when you book on this website.", "jan_btn": "See January dates →"},
+        "jan_k": "Book direct · January 2027", "jan_h": "Mali House has free nights in January.", "jan_p": "Every January night is 15% off when you book on this website.", "jan_btn": "See January dates →",
+        "n_k": "Or wait for these dates", "n_h": "Leave your email and we'll write to you if a villa frees up on the dates you wanted.", "n_ph": "Your email", "n_btn": "Notify me", "n_note": "One email about these dates, nothing else.", "n_ok": "Done. We'll let you know if they free up.", "n_err": "That didn't go through. Try again, or write to lajaresvillarental@gmail.com."},
  "es": {"title": "No hay villas libres en esas fechas · Lajares Houses", "desc": "Las dos villas están ocupadas en las fechas que elegiste. Mira cuándo están libres Mali House y Dudi House.",
         "kicker": "Completo", "title_h": "Hasta las cabras <em>reservaron antes que tú.</em>",
         "lead": "Mali House y Dudi House están ocupadas esas fechas. Lo bueno: la piscina está climatizada todo el año, así que otra semana vale igual. Elige nuevas fechas aquí abajo.",
@@ -497,7 +498,8 @@ FULL = {
         "cals_k": "Disponibilidad real", "cals_t": "Cuándo está libre <em>cada casa</em>",
         "mali": "Hasta 4 personas · piscina climatizada de agua salada", "dudi": "Hasta 6 personas · piscina climatizada",
         "booked": "Ocupada", "free": "Libre", "prev": "Mes anterior", "next": "Mes siguiente",
-        "jan_k": "Reserva directa · enero 2027", "jan_h": "Mali House tiene noches libres en enero.", "jan_p": "Todas las noches de enero con un 15% de descuento reservando en esta web.", "jan_btn": "Ver fechas de enero →"},
+        "jan_k": "Reserva directa · enero 2027", "jan_h": "Mali House tiene noches libres en enero.", "jan_p": "Todas las noches de enero con un 15% de descuento reservando en esta web.", "jan_btn": "Ver fechas de enero →",
+        "n_k": "O espera a esas fechas", "n_h": "Déjanos tu email y te escribimos si se libera una villa en las fechas que buscabas.", "n_ph": "Tu email", "n_btn": "Avísame", "n_note": "Un solo email sobre esas fechas, nada más.", "n_ok": "Hecho. Te avisamos si se liberan.", "n_err": "No se ha podido enviar. Prueba otra vez o escribe a lajaresvillarental@gmail.com."},
 }
 
 def build_full(lang):
@@ -509,7 +511,7 @@ def build_full(lang):
     vals.update(head=h, avail_attr="", f_kicker=t["kicker"], f_title=t["title_h"], f_lead=t["lead"], f_want_k=t["want_k"],
                 f_art=t["art"], f_sign=t["sign"], f_cals_k=t["cals_k"], f_cals_t=t["cals_t"], f_mali=t["mali"], f_dudi=t["dudi"],
                 f_booked=t["booked"], f_free=t["free"], f_prev=t["prev"], f_next=t["next"],
-                f_jan_k=t["jan_k"], f_jan_h=t["jan_h"], f_jan_p=t["jan_p"], f_jan_btn=t["jan_btn"])
+                f_jan_k=t["jan_k"], f_jan_h=t["jan_h"], f_jan_p=t["jan_p"], f_jan_btn=t["jan_btn"], **{f"f_n_{k}": t[f"n_{k}"] for k in ("k", "h", "ph", "btn", "note", "ok", "err")})
     write(lang, page, fill((TPL / "full.html").read_text(encoding="utf-8"), vals, lang))
 
 def build_shop(lang):
@@ -591,7 +593,7 @@ def write_photos_js():
     (ROOT / "assets" / "photos.js").write_text("window.PHOTOS = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 
 import tracking  # estadísticas: Cloudflare + Google Analytics con aviso de cookies
-TRACK_VER = "2"
+TRACK_VER = "3"
 
 if __name__ == "__main__":
     (ROOT / "assets" / "track.js").write_text(tracking.js_file(), encoding="utf-8")
@@ -612,4 +614,5 @@ if __name__ == "__main__":
     build_seo_files()
     import enhance; enhance.run()          # mejoras publicadas (antes prueba 3): textos, mapa, reservas, accesibilidad, SEO
     import build_de; build_de.run()        # version en aleman (de/) a partir de las paginas inglesas ya terminadas
+    import webp; webp.run()                # fotos en WebP (los JPG se quedan para redes y Google)
     print("Listo.")

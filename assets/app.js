@@ -159,7 +159,7 @@
     dotsWrap.appendChild(b);
   });
   const dots = $$('button', dotsWrap);
-  function load(s) { if (s.dataset.bg) { const m = matchMedia('(max-width:760px)').matches; s.style.backgroundImage = `url(${m ? s.dataset.bg.replace(/\.jpg$/, '-m.jpg') : s.dataset.bg})`; delete s.dataset.bg; } }
+  function load(s) { if (s.dataset.bg) { const m = matchMedia('(max-width:760px)').matches; s.style.backgroundImage = `url(${m ? s.dataset.bg.replace(/\.(jpg|webp)$/, '-m.$1') : s.dataset.bg})`; delete s.dataset.bg; } }
   function go(i) {
     slides[cur].classList.remove('is-active'); dots[cur].classList.remove('is-active');
     cur = (i + slides.length) % slides.length;
@@ -278,8 +278,9 @@
     ((window.PHOTOS || {})[key] || []).forEach((p) => {
       const alt = (lang === 'es' && p.alt_es) || (lang === 'de' && p.alt_de) || p.alt;
       const f = document.createElement('figure');
-      f.dataset.full = root + p.src;
-      f.innerHTML = `<img src="${root + p.sm}" alt="${alt}" loading="lazy" ${p.o === 'p' ? 'width="720" height="950"' : 'width="720" height="480"'}><figcaption>${alt}</figcaption>`;
+      const wp = (u) => u.replace(/\.jpg$/, '.webp');   // WebP copies of every photo (JPG kept for social previews)
+      f.dataset.full = root + wp(p.src);
+      f.innerHTML = `<img src="${root + wp(p.sm)}" alt="${alt}" loading="lazy" ${p.o === 'p' ? 'width="720" height="950"' : 'width="720" height="480"'}><figcaption>${alt}</figcaption>`;
       grid.appendChild(f);
     });
     wireGrid();

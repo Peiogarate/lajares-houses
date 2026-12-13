@@ -509,5 +509,12 @@ DE = {
  "FULL": "VOLL",
  "Lanzarote ↑ 30 min by ferry": "Lanzarote ↑ 30 Min. mit der Fähre",
  "Not to scale · drawn by hand": "Nicht maßstabsgetreu · von Hand gezeichnet",
- "Hand-drawn map of the north of Fuerteventura": "Handgezeichnete Karte des Nordens von Fuerteventura"
+ "Hand-drawn map of the north of Fuerteventura": "Handgezeichnete Karte des Nordens von Fuerteventura",
+ "Or wait for these dates": "Oder warte auf diese Daten",
+ "Leave your email and we'll write to you if a villa frees up on the dates you wanted.": "Hinterlass deine E-Mail und wir schreiben dir, wenn an deinen Wunschdaten eine Villa frei wird.",
+ "Your email": "Deine E-Mail",
+ "Notify me": "Benachrichtige mich",
+ "One email about these dates, nothing else.": "Eine E-Mail zu diesen Daten, sonst nichts.",
+ "Done. We'll let you know if they free up.": "Erledigt. Wir melden uns, wenn sie frei werden.",
+ "That didn't go through. Try again, or write to lajaresvillarental@gmail.com.": "Das hat nicht geklappt. Versuch es noch einmal oder schreib an lajaresvillarental@gmail.com.",
 }
