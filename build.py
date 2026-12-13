@@ -170,6 +170,8 @@ SHOP = {
 }
 
 # paginas que tambien existen en aleman (las genera build_de.py a partir de las inglesas)
+# beds for Google's vacation-rental data (Mali: pending, ask Borja)
+BEDS = {"dudi": [{"@type": "BedDetails", "numberOfBeds": 3, "typeOfBed": "Double"}]}
 DE_PAGES = ["index.html", "mali-house.html", "dudi-house.html", "fully-booked.html", "lajares-guide.html"]
 
 def url(lang, page):
@@ -414,13 +416,15 @@ def build_house(key, lang):
     first_rev = next((r for r in REVIEWS if r["house"] == key), None)
     quote = f'<blockquote class="pull rv">“{first_rev[lang]}”<cite>— {first_rev["name"]}</cite></blockquote>' if first_rev else ""
     page_url = url(lang, h["page"])
-    rental = {"@type": "VacationRental", "@id": page_url + "#rental", "name": h["name"], "description": t["desc"], "url": page_url,
+    rental = {"@type": "VacationRental", "additionalType": "Villa", "@id": page_url + "#rental", "name": h["name"], "description": t["desc"], "url": page_url,
               "identifier": key, "brand": {"@id": SITE_URL + "/#business"}, "telephone": PHONE, "address": ADDRESS,
               "image": [f"{SITE_URL}/{p['src']}" for p in PHOTOS[key][:8]],
               "containsPlace": {"@type": "Accommodation", "additionalType": "EntirePlace",
                                 "occupancy": {"@type": "QuantitativeValue", "value": h["guests"], "maxValue": h["guests"]},
+                                **({"bed": BEDS[key]} if BEDS.get(key) else {}),
                                 "numberOfBedrooms": h["bedrooms"], "numberOfBathroomsTotal": h["bathrooms"],
                                 "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": en, "value": True} for _, en, _ in AMENITIES[key]]}}
+    rental["checkinTime"], rental["checkoutTime"] = CHECKIN, CHECKOUT
     if COORDS[key]:
         rental["geo"] = {"@type": "GeoCoordinates", "latitude": COORDS[key][0], "longitude": COORDS[key][1]}
     if PRICES[key]:

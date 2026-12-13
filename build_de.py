@@ -37,6 +37,9 @@ def fix_path(v):
     return v if page in DE_PAGES else "../" + v
 
 
+EN2DE = {url("en", p): url("de", p) for p in DE_PAGES}
+
+
 def translate(s, missing):
     def text(m):
         raw = m.group(1); core = raw.strip()
@@ -59,6 +62,13 @@ def translate(s, missing):
         block = m.group(1)
         block = re.sub(r'("(?:name|description|text|headline)": ")((?:[^"\\]|\\.)*)(")',
                        lambda k: k.group(1) + json.dumps(DE[k.group(2)], ensure_ascii=False)[1:-1] + k.group(3) if k.group(2) in DE else k.group(0), block)
+        # links to the German pages point at /de/ (the business @id stays shared)
+        def link(k):
+            base, frag = (k.group(2).split("#", 1) + [""])[:2]
+            if frag == "business" or base not in EN2DE:
+                return k.group(0)
+            return k.group(1) + EN2DE[base] + ("#" + frag if frag else "") + '"'
+        block = re.sub(r'("(?:url|@id|item)": ")([^"]*)"', link, block)
         return '<script type="application/ld+json">' + block + "</script>"
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, s, flags=re.S)
 
