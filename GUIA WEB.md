@@ -76,3 +76,6 @@ Nadie puede garantizar el primer puesto en Google. Con el nombre propio ("Mali H
 
 ## Tienda de camisetas
 - Retirada el 13-12-2026 (página, enlaces, código y fotos). Si se recupera, todo está en el historial de git, en los commits anteriores a «Remove shop leftovers». Los diseños están en `DISCO DURO/_ARCHIVO/CAMISETAS`.
+
+## Enlace corto de Instagram
+- `ig/index.html` (a mano, no lo genera build.py): lajareshouses.com/ig redirige a la portada con la etiqueta utm de la biografía de Instagram. No sale en Google (noindex) ni en el sitemap.
