@@ -201,6 +201,7 @@ def head(lang, page, title, desc, image, ld):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="p:domain_verify" content="f09a33498564dcaab8ea6ee4402384d2">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url(lang, page)}">
