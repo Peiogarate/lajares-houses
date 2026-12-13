@@ -75,4 +75,4 @@ Nadie puede garantizar el primer puesto en Google. Con el nombre propio ("Mali H
 - Los artículos largos no están en alemán: desde /de/ enlazan a la versión inglesa.
 
 ## Tienda de camisetas
-- En pausa desde el 13-12-2026: sin enlaces ni página. Para recuperarla, descomenta `build_shop(lang)` en `build.py`, vuelve a poner los enlaces en `templates/_header.html` y `_footer.html` y `shop.html` en `build_seo_files`.
+- Retirada el 13-12-2026 (página, enlaces, código y fotos). Si se recupera, todo está en el historial de git, en los commits anteriores a «Remove shop leftovers». Los diseños están en `DISCO DURO/_ARCHIVO/CAMISETAS`.

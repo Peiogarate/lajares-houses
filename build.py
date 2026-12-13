@@ -162,12 +162,7 @@ ES.update({
     'shop.mail': 'Escríbenos', 'shop.ask': 'Preguntar por esta camiseta', 'shop.dm': 'Mensaje por Instagram',
     'shop.see': 'Ver la colección', 'shop.look_k': 'Lookbook', 'shop.look_t': 'Desliza la <em>colección</em>', 'shop.drag': 'Psst… arrastra las pegatinas',
 })
-SHOP = {
-  "en": {"title": "Lajares Tee Club · Surf T-shirts from Lajares, Fuerteventura · Lajares Houses",
-         "desc": "The first Lajares Houses T-shirt collection: eight surf designs from Lajares and the north shore of Fuerteventura. Coming soon, ask us about yours."},
-  "es": {"title": "Lajares Tee Club · Camisetas de surf de Lajares, Fuerteventura · Lajares Houses",
-         "desc": "La primera colección de camisetas de Lajares Houses: ocho diseños surferos de Lajares y el norte de Fuerteventura. Muy pronto, pregúntanos por la tuya."},
-}
+# tienda de camisetas: retirada el 13-12-2026 (el codigo esta en el historial de git, commit anterior a 'Remove shop leftovers')
 
 # paginas que tambien existen en aleman (las genera build_de.py a partir de las inglesas)
 # beds for Google's vacation-rental data
@@ -335,7 +330,7 @@ def img_sizes(html, lang):
 def write(lang, page, html):
     if lang == "es":
         html = apply_es(html)
-    for a in ("style.css", "app.js", "shop.css", "shop.js"):
+    for a in ("style.css", "app.js"):
         html = html.replace(f'assets/{a}"', f'assets/{a}?v={asset_ver(a)}"')
     html = html.replace('data/offers.js"', f'data/offers.js?v={asset_ver("../data/offers.js")}"')
     html = img_sizes(html, lang)
@@ -514,20 +509,6 @@ def build_full(lang):
                 f_jan_k=t["jan_k"], f_jan_h=t["jan_h"], f_jan_p=t["jan_p"], f_jan_btn=t["jan_btn"], **{f"f_n_{k}": t[f"n_{k}"] for k in ("k", "h", "ph", "btn", "note", "ok", "err")})
     write(lang, page, fill((TPL / "full.html").read_text(encoding="utf-8"), vals, lang))
 
-def build_shop(lang):
-    page = "shop.html"; t = SHOP[lang]
-    ld = {"@context": "https://schema.org", "@graph": [
-        business(),
-        {"@type": "CollectionPage", "name": "Lajares Tee Club", "description": t["desc"], "inLanguage": lang, "url": url(lang, page),
-         "image": SITE_URL + "/img/shop/tee-11-back.jpg", "isPartOf": {"@id": SITE_URL + "/#site"}},
-        {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Lajares Houses", "item": url(lang, "index.html")},
-            {"@type": "ListItem", "position": 2, "name": "Lajares Tee Club", "item": url(lang, page)}]},
-    ]}
-    vals = common(lang, page)
-    vals.update(head=head(lang, page, t["title"], t["desc"], "img/shop/tee-11-back.jpg", ld), avail_attr="")
-    write(lang, page, fill((TPL / "shop.html").read_text(encoding="utf-8"), vals, lang))
-
 from articles import ARTICLES
 
 def article_cards(lang, current=None):
@@ -604,7 +585,6 @@ if __name__ == "__main__":
         for key in HOUSES:
             build_house(key, lang)
         build_guide(lang)
-        # build_shop(lang)   # tienda de camisetas en pausa (13-12-2026): sin enlaces ni pagina
         build_full(lang)
         for a in ARTICLES: build_article(a, lang)
     base = "/" + SITE_URL.split("://", 1)[1].partition("/")[2].strip("/")
