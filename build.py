@@ -40,7 +40,7 @@ ES = {
     'mali.desc': 'Una villa luminosa de una planta que rodea su piscina y un jardín volcánico de palmeras y cactus. Salón, cocina y dormitorios se abren a la tarima, para que el día fluya del desayuno a la puesta de sol sin paredes de por medio.',
     'mali.a1': 'Porche, barbacoa y solárium privado', 'mali.a2': 'Cocina totalmente equipada y lavandería', 'mali.a3': 'Ducha exterior para la vuelta de la playa', 'mali.a4': 'A pie de los cafés y restaurantes de Lajares',
     'dudi.tag': 'Villa familiar · piscina climatizada · patio interior',
-    'dudi.desc': 'Espacio para todos: tres dormitorios dobles, un amplio salón-comedor abierto y una gran terraza alrededor de la piscina. Un patio de piedra volcánica da sombra y calma cuando aprieta el sol de la tarde.',
+    'dudi.desc': 'Espacio para todos: tres dormitorios (uno de matrimonio y dos con dos camas individuales), un amplio salón-comedor abierto y una gran terraza alrededor de la piscina. Un patio de piedra volcánica da sombra y calma cuando aprieta el sol de la tarde.',
     'dudi.a1': 'Gran terraza con solárium', 'dudi.a2': 'Patio interior privado', 'dudi.a3': 'Cocina, salón y comedor abiertos', 'dudi.a4': 'Ducha exterior y sitio para las tablas',
     'spec.guests': 'huéspedes', 'spec.bedrooms': 'dormitorios', 'spec.bathrooms': 'baños', 'spec.bedroom': 'dormitorio', 'spec.bathroom': 'baño', 'spec.heated': 'piscina climat.', 'spec.terrace': 'terraza',
     'cta.dates': 'Ver fechas', 'cta.ask': 'Consultar fechas', 'cta.gallery': 'Fotos',
@@ -108,7 +108,7 @@ HOUSES = {
       "kicker": "Villa for 6 · Lajares", "htitle": "Room for everyone, <em>sun all day</em>",
       "paras": [
         "Dudi House is a spacious family villa in Lajares, in the north of Fuerteventura, built around a private heated pool and a big terrace with solarium. Lava-stone walls and palms give it privacy, and an inner courtyard offers shade when the afternoon sun is strong.",
-        "It has three double bedrooms and two full bathrooms, a generous open-plan living and dining area and a modern, fully equipped kitchen. It's ideal for families or groups of friends travelling together.",
+        "It has three bedrooms (one with a double bed, two with twin beds) and two full bathrooms, a generous open-plan living and dining area and a modern, fully equipped kitchen. It's ideal for families or groups of friends travelling together.",
         "Outside there is a covered terrace with sun loungers, a charcoal barbecue and an outdoor dining table. Lajares village, with its cafés, bakeries, supermarket and Saturday craft market, is a short walk away; El Cotillo's beaches are about 10 minutes by car and Corralejo about 15. Guests rate Dudi House 4.95 out of 5 on Airbnb, where it is a Guest Favourite.",
       ],
       "amen": ["Private heated pool, usable all year", "Large terrace with solarium and sun loungers", "Covered outdoor dining area", "Private inner courtyard", "Open-plan living and dining room", "Modern fully equipped kitchen", "Outdoor shower", "Space to store surfboards", "Smart TV"],
@@ -121,7 +121,7 @@ HOUSES = {
       "kicker": "Villa para 6 · Lajares", "htitle": "Espacio para todos, <em>sol todo el día</em>",
       "paras": [
         "Dudi House es una amplia villa familiar en Lajares, al norte de Fuerteventura, construida alrededor de una piscina privada climatizada y una gran terraza con solárium. Los muros de piedra volcánica y las palmeras le dan intimidad, y un patio interior ofrece sombra cuando el sol de la tarde aprieta.",
-        "Tiene tres dormitorios dobles y dos baños completos, un salón-comedor abierto muy amplio y una cocina moderna totalmente equipada. Es ideal para familias o grupos de amigos que viajan juntos.",
+        "Tiene tres dormitorios (uno de matrimonio y dos con dos camas individuales) y dos baños completos, un salón-comedor abierto muy amplio y una cocina moderna totalmente equipada. Es ideal para familias o grupos de amigos que viajan juntos.",
         "Fuera hay una terraza cubierta con tumbonas, barbacoa de carbón y comedor al aire libre. El pueblo de Lajares, con sus cafés, panaderías, supermercado y el mercadillo artesanal de los sábados, está a un paseo; las playas de El Cotillo están a unos 10 minutos en coche y Corralejo a unos 15. Los huéspedes valoran Dudi House con un 4,95 sobre 5 en Airbnb, donde es Favorito de los viajeros.",
       ],
       "amen": ["Piscina privada climatizada todo el año", "Gran terraza con solárium y tumbonas", "Comedor exterior cubierto", "Patio interior privado", "Salón-comedor abierto", "Cocina moderna totalmente equipada", "Ducha exterior", "Sitio para guardar las tablas de surf", "Smart TV"],
@@ -170,8 +170,11 @@ SHOP = {
 }
 
 # paginas que tambien existen en aleman (las genera build_de.py a partir de las inglesas)
-# beds for Google's vacation-rental data (Mali: pending, ask Borja)
-BEDS = {"dudi": [{"@type": "BedDetails", "numberOfBeds": 3, "typeOfBed": "Double"}]}
+# beds for Google's vacation-rental data
+BEDS = {"mali": [{"@type": "BedDetails", "numberOfBeds": 1, "typeOfBed": "Double"},
+                 {"@type": "BedDetails", "numberOfBeds": 2, "typeOfBed": "Single"}],
+        "dudi": [{"@type": "BedDetails", "numberOfBeds": 1, "typeOfBed": "Double"},
+                 {"@type": "BedDetails", "numberOfBeds": 4, "typeOfBed": "Single"}]}
 DE_PAGES = ["index.html", "mali-house.html", "dudi-house.html", "fully-booked.html", "lajares-guide.html"]
 
 def url(lang, page):

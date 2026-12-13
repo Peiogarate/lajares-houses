@@ -82,7 +82,7 @@ AMENITIES = {
           ("terrace", "Covered terrace with loungers & dining", "Terraza cubierta con tumbonas y comedor"), ("bbq", "Charcoal barbecue", "Barbacoa de carbón"), ("court", "Private inner courtyard", "Patio interior privado"),
           ("sofa", "Open-plan living & dining", "Salón-comedor abierto"), ("kitchen", "Modern equipped kitchen", "Cocina moderna equipada"),
           ("shower", "Outdoor shower", "Ducha exterior"), ("surf", "Space for surfboards", "Sitio para las tablas"),
-          ("tv", "Smart TV", "Smart TV"), ("bed", "3 double bedrooms", "3 dormitorios dobles"), ("bath", "2 full bathrooms", "2 baños completos"),
+          ("tv", "Smart TV", "Smart TV"), ("bed", "3 bedrooms: 1 double, 2 twin", "3 dormitorios: 1 de matrimonio, 2 con dos camas"), ("bath", "2 full bathrooms", "2 baños completos"),
           ("walk", "Walk to cafés, bakeries & supermarket", "A pie de cafés, panaderías y súper")],
 }
 
