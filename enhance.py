@@ -364,10 +364,10 @@ JS = """(() => {
   });
   io([...document.querySelectorAll('.st')], (c) => c.classList.add('in'), 0.15);
   // phones: whole map by default, a button to zoom in (then it scrolls sideways, centred on Lajares)
-  const es = document.documentElement.lang === 'es';
+  const es = document.documentElement.lang === 'es', de = document.documentElement.lang === 'de';
   document.querySelectorAll('.hm-scroll').forEach((w) => {
     const z = document.createElement('button'); z.type = 'button'; z.className = 'hm-zoom';
-    const lab = () => { const on = w.classList.contains('is-zoom'); z.innerHTML = on ? `<b>−</b>${es ? 'Ver el mapa entero' : 'Show the whole map'}` : `<b>+</b>${es ? 'Ampliar el mapa' : 'Zoom in'}`; z.setAttribute('aria-pressed', on); };
+    const lab = () => { const on = w.classList.contains('is-zoom'); z.innerHTML = on ? `<b>−</b>${es ? 'Ver el mapa entero' : de ? 'Ganze Karte zeigen' : 'Show the whole map'}` : `<b>+</b>${es ? 'Ampliar el mapa' : de ? 'Karte vergrößern' : 'Zoom in'}`; z.setAttribute('aria-pressed', on); };
     z.addEventListener('click', () => { w.classList.toggle('is-zoom'); lab(); w.scrollLeft = w.classList.contains('is-zoom') ? (w.scrollWidth - w.clientWidth) * 0.42 : 0; });
     lab(); w.parentNode.insertBefore(z, w);
   });

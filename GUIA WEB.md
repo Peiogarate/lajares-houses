@@ -68,3 +68,11 @@ Nadie puede garantizar el primer puesto en Google. Con el nombre propio ("Mali H
 - La web promete: *"Te respondemos en 24 horas"*. Si no lo vais a cumplir, cambiadlo.
 - Las distancias de la sección Lajares son aproximadas: El Cotillo 10 min, Corralejo 15, ferry 20 y aeropuerto 40.
 - No hay precios ni reseñas, porque no tenía datos reales. Si me los pasáis, los añado.
+
+## Versión en alemán (de/)
+- Páginas en alemán: portada, Mali House, Dudi House, «Full house» y la guía de Lajares. Las genera `build_de.py` al final de `python build.py`, traduciendo las páginas inglesas.
+- **Textos en alemán:** `i18n_de.py` (inglés → alemán). Si cambias o añades un texto en inglés, añade aquí su traducción; si falta, sale en inglés y la consola lo avisa.
+- Los artículos largos no están en alemán: desde /de/ enlazan a la versión inglesa.
+
+## Tienda de camisetas
+- En pausa desde el 13-12-2026: sin enlaces ni página. Para recuperarla, descomenta `build_shop(lang)` en `build.py`, vuelve a poner los enlaces en `templates/_header.html` y `_footer.html` y `shop.html` en `build_seo_files`.

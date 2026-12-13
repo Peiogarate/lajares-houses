@@ -169,9 +169,12 @@ SHOP = {
          "desc": "La primera colección de camisetas de Lajares Houses: ocho diseños surferos de Lajares y el norte de Fuerteventura. Muy pronto, pregúntanos por la tuya."},
 }
 
+# paginas que tambien existen en aleman (las genera build_de.py a partir de las inglesas)
+DE_PAGES = ["index.html", "mali-house.html", "dudi-house.html", "fully-booked.html", "lajares-guide.html"]
+
 def url(lang, page):
     page = "" if page == "index.html" else page
-    return f"{SITE_URL}/{'es/' if lang == 'es' else ''}{page}"
+    return f"{SITE_URL}/{lang + '/' if lang in ('es', 'de') else ''}{page}"
 
 def apply_es(html):
     pat = re.compile(r'(<(\w+)\b[^>]*?\bdata-i18n="([^"]+)"[^>]*>)(.*?)(</\2>)', re.S)
@@ -192,6 +195,7 @@ def head(lang, page, title, desc, image, ld):
     # Google corta los titulos a ~60 caracteres: si es largo, quitamos la coletilla de marca
     if len(title) > 60 and title.endswith(" · Lajares Houses"):
         title = title[:-len(" · Lajares Houses")]
+    alt_de = f'<link rel="alternate" hreflang="de" href="{url("de", page)}">\n' if page in DE_PAGES else ""
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -202,7 +206,7 @@ def head(lang, page, title, desc, image, ld):
 <link rel="canonical" href="{url(lang, page)}">
 <link rel="alternate" hreflang="en" href="{url('en', page)}">
 <link rel="alternate" hreflang="es" href="{url('es', page)}">
-<link rel="alternate" hreflang="x-default" href="{url('en', page)}">
+{alt_de}<link rel="alternate" hreflang="x-default" href="{url('en', page)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lajares Houses">
@@ -294,7 +298,8 @@ def common(lang, page, license=""):
         "availability": partial("availability"), "logo": LOGO, "regline": lic,
         "root": "../" if lang == "es" else "", "home": "" if page == "index.html" else "index.html",
         "url_en": other if lang == "es" else "#", "url_es": other if lang == "en" else "#",
-        "act_en": "is-active" if lang == "en" else "", "act_es": "is-active" if lang == "es" else "",
+        "act_en": "is-active" if lang == "en" else "", "act_es": "is-active" if lang == "es" else "", "act_de": "",
+        "url_de": ("../" if lang == "es" else "") + "de/" + (page if page in DE_PAGES else "index.html"),
     }
 
 def asset_ver(name):
@@ -476,14 +481,16 @@ FULL = {
         "want_k": "You asked for", "art": "Two villas with FULL signs and a goat in sunglasses on a sunbed", "sign": "FULL",
         "cals_k": "Live availability", "cals_t": "When each house <em>is free</em>",
         "mali": "Up to 4 guests · heated saltwater pool", "dudi": "Up to 6 guests · heated pool",
-        "booked": "Booked", "free": "Free", "prev": "Previous month", "next": "Next month"},
+        "booked": "Booked", "free": "Free", "prev": "Previous month", "next": "Next month",
+        "jan_k": "Book direct · January 2027", "jan_h": "Mali House has free nights in January.", "jan_p": "Every January night is 15% off when you book on this website.", "jan_btn": "See January dates →"},
  "es": {"title": "No hay villas libres en esas fechas · Lajares Houses", "desc": "Las dos villas están ocupadas en las fechas que elegiste. Mira cuándo están libres Mali House y Dudi House.",
         "kicker": "Completo", "title_h": "Hasta las cabras <em>reservaron antes que tú.</em>",
         "lead": "Mali House y Dudi House están ocupadas esas fechas. Lo bueno: la piscina está climatizada todo el año, así que otra semana vale igual. Elige nuevas fechas aquí abajo.",
         "want_k": "Pediste", "art": "Dos villas con carteles de COMPLETO y una cabra con gafas de sol en una tumbona", "sign": "COMPLETO",
         "cals_k": "Disponibilidad real", "cals_t": "Cuándo está libre <em>cada casa</em>",
         "mali": "Hasta 4 personas · piscina climatizada de agua salada", "dudi": "Hasta 6 personas · piscina climatizada",
-        "booked": "Ocupada", "free": "Libre", "prev": "Mes anterior", "next": "Mes siguiente"},
+        "booked": "Ocupada", "free": "Libre", "prev": "Mes anterior", "next": "Mes siguiente",
+        "jan_k": "Reserva directa · enero 2027", "jan_h": "Mali House tiene noches libres en enero.", "jan_p": "Todas las noches de enero con un 15% de descuento reservando en esta web.", "jan_btn": "Ver fechas de enero →"},
 }
 
 def build_full(lang):
@@ -494,7 +501,8 @@ def build_full(lang):
     h = h.replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"')
     vals.update(head=h, avail_attr="", f_kicker=t["kicker"], f_title=t["title_h"], f_lead=t["lead"], f_want_k=t["want_k"],
                 f_art=t["art"], f_sign=t["sign"], f_cals_k=t["cals_k"], f_cals_t=t["cals_t"], f_mali=t["mali"], f_dudi=t["dudi"],
-                f_booked=t["booked"], f_free=t["free"], f_prev=t["prev"], f_next=t["next"])
+                f_booked=t["booked"], f_free=t["free"], f_prev=t["prev"], f_next=t["next"],
+                f_jan_k=t["jan_k"], f_jan_h=t["jan_h"], f_jan_p=t["jan_p"], f_jan_btn=t["jan_btn"])
     write(lang, page, fill((TPL / "full.html").read_text(encoding="utf-8"), vals, lang))
 
 def build_shop(lang):
@@ -556,12 +564,15 @@ def build_article(a, lang):
 
 def build_seo_files():
     today = date.today().isoformat()
-    pages = ["index.html"] + [h["page"] for h in HOUSES.values()] + ["lajares-guide.html", "shop.html"] + [a["slug"] for a in ARTICLES]
+    pages = ["index.html"] + [h["page"] for h in HOUSES.values()] + ["lajares-guide.html"] + [a["slug"] for a in ARTICLES]
     rows = []
     for p in pages:
         for lang in ("en", "es"):
-            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(l, p)}"/>' for l in ("en", "es"))
+            langs = ("en", "es", "de") if p in DE_PAGES else ("en", "es")
+            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(l, p)}"/>' for l in langs)
             rows.append(f"  <url><loc>{url(lang, p)}</loc><lastmod>{today}</lastmod>{alts}</url>")
+        if p in DE_PAGES:
+            rows.append(f"  <url><loc>{url('de', p)}</loc><lastmod>{today}</lastmod>{alts}</url>")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8")
@@ -584,7 +595,7 @@ if __name__ == "__main__":
         for key in HOUSES:
             build_house(key, lang)
         build_guide(lang)
-        build_shop(lang)
+        # build_shop(lang)   # tienda de camisetas en pausa (13-12-2026): sin enlaces ni pagina
         build_full(lang)
         for a in ARTICLES: build_article(a, lang)
     base = "/" + SITE_URL.split("://", 1)[1].partition("/")[2].strip("/")
@@ -593,4 +604,5 @@ if __name__ == "__main__":
     print("   404.html")
     build_seo_files()
     import enhance; enhance.run()          # mejoras publicadas (antes prueba 3): textos, mapa, reservas, accesibilidad, SEO
+    import build_de; build_de.run()        # version en aleman (de/) a partir de las paginas inglesas ya terminadas
     print("Listo.")

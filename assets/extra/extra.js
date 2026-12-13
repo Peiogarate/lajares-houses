@@ -1,6 +1,6 @@
 /* live weather (Open-Meteo) and the phone booking bar */
 (() => {
-  const d = document.documentElement, es = d.lang === 'es';
+  const d = document.documentElement, es = d.lang === 'es' || d.lang === 'de';
 
   /* ---------- 3 · live weather (Open-Meteo, no key, no personal data) ---------- */
   const boxes = [...document.querySelectorAll('.wx')];

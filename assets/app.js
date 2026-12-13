@@ -3,8 +3,8 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
-  const locale = lang === 'es' ? 'es-ES' : 'en-GB';
+  const lang = ['es', 'de'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
+  const locale = { es: 'es-ES', de: 'de-DE' }[lang] || 'en-GB';
 
   const CONTACT_EMAIL = 'lajaresvillarental@gmail.com';
   const INSTAGRAM = 'lajareshouses';
@@ -59,6 +59,28 @@
       offMail: (ti, p, n) => `${ti}, -${p}% en ${n} noche${n === 1 ? '' : 's'}`,
       offPill: (ti, h, p) => `${ti} · ${h} <b>-${p}%</b>`, offFlag: (p, m) => `-${p}% · ${m}`,
       offCard: (p, a, b) => `<b>-${p}%</b> en las noches libres del ${a} al ${b}. Solo reservando directo.`,
+    },
+    de: {
+      synced: (x) => `Mit unseren Buchungen synchronisiert · ${x}`, studioNote: 'Schick uns deine Daten und wir bestätigen per E-Mail.',
+      pickIn: 'Wähle deinen Anreisetag.', pickOut: 'Wähle jetzt deinen Abreisetag.', blocked: 'Diese Daten überschneiden sich mit einer Buchung. Probier andere Tage.',
+      needDates: 'Bitte wähle zuerst deine Daten im Kalender.', needName: 'Bitte gib deinen Namen und eine gültige E-Mail-Adresse an.',
+      mailOpened: 'Dein E-Mail-Programm öffnet sich mit der fertigen Anfrage.', sending: 'Wird gesendet…',
+      sentT: 'Anfrage gesendet', sentP: (e) => `Danke! Borja antwortet innerhalb von 24 Stunden an <b>${e}</b>. Falls du nichts siehst, schau im Spam-Ordner nach.`, sentAgain: 'Weitere Anfrage senden',
+      sendFail: 'Das hat leider nicht geklappt. Versuch es noch einmal oder schreib uns an', copied: 'Nachricht kopiert. Füge sie in unseren Instagram-Chat ein.',
+      guests: (n) => `${n} ${n === 1 ? 'Gast' : 'Gäste'}`,
+      add: 'Datum wählen', free: 'Frei zu deinen Daten', busy: 'Zu diesen Daten belegt', ask: 'Frag uns nach diesen Daten', tooMany: (n) => `Für bis zu ${n} Personen`,
+      searchNeed: 'Wähle zuerst An- und Abreise.',
+      bookedBy: (h) => `${h} belegt`, bothBooked: 'Beide Häuser belegt', onlyFree: (h) => `Nur ${h} frei`, anyTab: 'Beide Häuser',
+      eitherHouse: 'Mali oder Dudi House', fitsOne: (h) => `Zu diesen Daten ist nur ${h} frei.`, fitsBoth: 'Zu diesen Daten sind beide Häuser frei.', seeBoth: 'Sieh nach, wann welches Haus frei ist',
+      nextFree: (h, d) => `${h} ist ab dem ${d} für dieselbe Anzahl Nächte frei.`, noneSoon: (h) => `${h}: In den nächsten Monaten gibt es keine so lange Lücke. Probier weniger Nächte.`,
+      bookThese: (h) => `${h} zu diesen Daten buchen`, pickHere: 'Tippe auf deinen Anreisetag und dann auf deinen Abreisetag.',
+      subject: (h, a, b) => `Buchungsanfrage · ${h} · ${a} → ${b}`,
+      body: (d) => `Hallo! Ich möchte ${d.house} buchen.\n\nAnreise: ${d.inn}\nAbreise: ${d.out}\nNächte: ${d.nights}\nGäste: ${d.guests}\nName: ${d.name}\nE-Mail: ${d.email}${d.offer ? `\nAngebot: ${d.offer}` : ''}\n\n${d.msg}`,
+      offLegend: (p) => `-${p} %`, offDay: (p, ti) => `${ti}: -${p} %`,
+      offStay: (ti, p, n, all) => all ? `${ti}: -${p} % auf deinen ganzen Aufenthalt.` : `${ti}: -${p} % auf ${n} deiner Nächte.`,
+      offMail: (ti, p, n) => `${ti}, -${p} % auf ${n} ${n === 1 ? 'Nacht' : 'Nächte'}`,
+      offPill: (ti, h, p) => `${ti} · ${h} <b>-${p}%</b>`, offFlag: (p, m) => `-${p}% · ${m}`,
+      offCard: (p, a, b) => `<b>-${p} %</b> auf freie Nächte vom ${a} bis ${b}. Nur bei Direktbuchung.`,
     },
   };
   const t = (k, ...a) => { const v = STR[lang][k]; return typeof v === 'function' ? v(...a) : v; };
@@ -239,7 +261,7 @@
 
   /* ---------------- gallery + lightbox ---------------- */
   const grid = $('#grid');
-  const root = lang === 'es' ? '../' : '';
+  const root = lang === 'en' ? '' : '../';
   const gio = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); gio.unobserve(e.target); }
   }), { threshold: 0.1 });
@@ -254,7 +276,7 @@
     $$('#galleryTabs button').forEach((b) => b.classList.toggle('is-active', b.dataset.g === key));
     grid.innerHTML = '';
     ((window.PHOTOS || {})[key] || []).forEach((p) => {
-      const alt = (lang === 'es' && p.alt_es) || p.alt;
+      const alt = (lang === 'es' && p.alt_es) || (lang === 'de' && p.alt_de) || p.alt;
       const f = document.createElement('figure');
       f.dataset.full = root + p.src;
       f.innerHTML = `<img src="${root + p.sm}" alt="${alt}" loading="lazy" ${p.o === 'p' ? 'width="720" height="950"' : 'width="720" height="480"'}><figcaption>${alt}</figcaption>`;
@@ -315,7 +337,7 @@
 
   /* offers (data/offers.js): a discount on the free nights of one house between two dates; gone once they end */
   const OFFERS = (window.OFFERS || []).filter((o) => HOUSES[o.house] && o.to > todayIso && o.pct > 0);
-  const offerTitle = (o) => (o.title && o.title[lang]) || (lang === 'es' ? 'Oferta' : 'Offer');
+  const offerTitle = (o) => (o.title && o.title[lang]) || ({ es: 'Oferta', de: 'Angebot' }[lang] || 'Offer');
   const offerOn = (h, d) => OFFERS.find((o) => o.house === h && d >= o.from && d < o.to) || null;
   // nights of a stay [a, b) that fall in an offer of house h
   const offerStay = (h, a, b) => {
@@ -713,7 +735,7 @@
   if (fine && !reduce) {
     const c = document.createElement('div');
     c.className = 'cursor';
-    c.innerHTML = `<span>${lang === 'es' ? 'Ver' : 'View'}</span>`;
+    c.innerHTML = `<span>${{ es: 'Ver', de: 'Ansehen' }[lang] || 'View'}</span>`;
     document.body.appendChild(c);
     let mx = -100, my = -100, cx = -100, cy = -100;
     addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; c.classList.add('is-on'); }, { passive: true });
