@@ -18,6 +18,7 @@ SITE_URL = "https://lajareshouses.com"
 PHONE = "+34644871336"
 EMAIL = "lajaresvillarental@gmail.com"
 INSTAGRAM = "https://www.instagram.com/lajareshouses/"
+PINTEREST = "https://www.pinterest.com/lajareshouses/"
 ADDRESS = {"@type": "PostalAddress", "streetAddress": "Calle la Costilla", "addressLocality": "Lajares",
            "addressRegion": "Las Palmas", "postalCode": "35650", "addressCountry": "ES"}
 
@@ -52,6 +53,7 @@ ES = {
     'req.name': 'Nombre', 'req.email': 'Email', 'req.guests': 'Huéspedes', 'req.msg': 'Mensaje (opcional)',
     'req.send': 'Enviar solicitud de reserva', 'req.ig': 'O escríbenos por Instagram',
     'req.small': 'Sin pago ahora. Te respondemos en 24 horas con el precio y cómo confirmar.',
+    'req.trust': '★ 4,9 de 161 huéspedes en Airbnb · Superanfitrión desde hace 8 años',
     'place.kicker': 'El pueblo', 'place.title': 'Lajares, el <em>alma del norte</em>',
     'place.p1': 'Entre el volcán Calderón Hondo y el Atlántico, Lajares es donde surfistas, artistas y familias vienen a bajar el ritmo. Mercadillo artesanal los sábados, pequeños cafés, escuelas de surf y pistas de tierra hacia los campos de lava, todo a pie o en bici.',
     'dist.cotillo': 'Playas y lagunas de El Cotillo', 'dist.corralejo': 'Corralejo y sus dunas', 'dist.ferry': 'Ferry a Lobos y Lanzarote', 'dist.airport': 'Aeropuerto de Fuerteventura',
@@ -170,7 +172,8 @@ BEDS = {"mali": [{"@type": "BedDetails", "numberOfBeds": 1, "typeOfBed": "Double
                  {"@type": "BedDetails", "numberOfBeds": 2, "typeOfBed": "Single"}],
         "dudi": [{"@type": "BedDetails", "numberOfBeds": 1, "typeOfBed": "Double"},
                  {"@type": "BedDetails", "numberOfBeds": 4, "typeOfBed": "Single"}]}
-DE_PAGES = ["index.html", "mali-house.html", "dudi-house.html", "fully-booked.html", "lajares-guide.html"]
+DE_PAGES = ["index.html", "mali-house.html", "dudi-house.html", "fully-booked.html", "lajares-guide.html",
+            "surf-lajares-winter.html", "best-beaches-north-fuerteventura.html", "fuerteventura-in-january.html"]
 
 def url(lang, page):
     page = "" if page == "index.html" else page
@@ -186,7 +189,7 @@ def jsonld(obj):
 def business():
     return {"@type": "LodgingBusiness", "@id": SITE_URL + "/#business", "name": "Lajares Houses",
             "alternateName": ["Mali & Dudi Houses", "Lajares Villa Rental"], "url": SITE_URL + "/",
-            "telephone": PHONE, "email": EMAIL, "address": ADDRESS, "sameAs": [INSTAGRAM],
+            "telephone": PHONE, "email": EMAIL, "address": ADDRESS, "sameAs": [INSTAGRAM, PINTEREST],
             "geo": {"@type": "GeoCoordinates", "latitude": COORDS["mali"][0], "longitude": COORDS["mali"][1]},
             "image": [SITE_URL + "/img/hero/hero-02.jpg", SITE_URL + "/img/hero/hero-01.jpg"],
             "priceRange": "€€", "areaServed": "Lajares, Fuerteventura"}

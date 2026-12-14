@@ -18,7 +18,7 @@
   const STR = {
     en: {
       synced: (x) => `Synced with our bookings · ${x}`, studioNote: 'Send us your dates and we will confirm by email.',
-      pickIn: 'Choose your arrival day.', pickOut: 'Now choose your departure day.', blocked: 'Those dates overlap a booking. Try other days.',
+      pickIn: 'Choose your arrival day.', pickOut: 'Now choose your departure day (5 nights minimum).', minStay: 'Minimum stay: 5 nights.', blocked: 'Those dates overlap a booking. Try other days.',
       needDates: 'Please choose your dates in the calendar first.', needName: 'Please add your name and a valid email.',
       mailOpened: 'Your email app is opening with the request ready to send.', sending: 'Sending…',
       sentT: 'Request sent', sentP: (e) => `Thank you! Borja will reply within 24 hours to <b>${e}</b>. If you don't see it, check your spam folder.`, sentAgain: 'Send another request',
@@ -40,7 +40,7 @@
     },
     es: {
       synced: (x) => `Sincronizado con nuestras reservas · ${x}`, studioNote: 'Envíanos tus fechas y te confirmamos por email.',
-      pickIn: 'Elige tu día de llegada.', pickOut: 'Ahora elige tu día de salida.', blocked: 'Esas fechas coinciden con una reserva. Prueba otros días.',
+      pickIn: 'Elige tu día de llegada.', pickOut: 'Ahora elige tu día de salida (mínimo 5 noches).', minStay: 'Estancia mínima: 5 noches.', blocked: 'Esas fechas coinciden con una reserva. Prueba otros días.',
       needDates: 'Primero elige tus fechas en el calendario.', needName: 'Añade tu nombre y un email válido.',
       mailOpened: 'Se está abriendo tu email con la solicitud lista para enviar.', sending: 'Enviando…',
       sentT: 'Solicitud enviada', sentP: (e) => `¡Gracias! Borja te responderá en menos de 24 horas a <b>${e}</b>. Si no lo ves, mira en la carpeta de spam.`, sentAgain: 'Enviar otra solicitud',
@@ -62,7 +62,7 @@
     },
     de: {
       synced: (x) => `Mit unseren Buchungen synchronisiert · ${x}`, studioNote: 'Schick uns deine Daten und wir bestätigen per E-Mail.',
-      pickIn: 'Wähle deinen Anreisetag.', pickOut: 'Wähle jetzt deinen Abreisetag.', blocked: 'Diese Daten überschneiden sich mit einer Buchung. Probier andere Tage.',
+      pickIn: 'Wähle deinen Anreisetag.', pickOut: 'Wähle jetzt deinen Abreisetag (mindestens 5 Nächte).', minStay: 'Mindestaufenthalt: 5 Nächte.', blocked: 'Diese Daten überschneiden sich mit einer Buchung. Probier andere Tage.',
       needDates: 'Bitte wähle zuerst deine Daten im Kalender.', needName: 'Bitte gib deinen Namen und eine gültige E-Mail-Adresse an.',
       mailOpened: 'Dein E-Mail-Programm öffnet sich mit der fertigen Anfrage.', sending: 'Wird gesendet…',
       sentT: 'Anfrage gesendet', sentP: (e) => `Danke! Borja antwortet innerhalb von 24 Stunden an <b>${e}</b>. Falls du nichts siehst, schau im Spam-Ordner nach.`, sentAgain: 'Weitere Anfrage senden',
@@ -334,6 +334,7 @@
   const hasData = (h) => Array.isArray(AV.houses[h]);
   const busyNight = (h, d) => (AV.houses[h] || []).some(([s, e]) => d >= s && d < e);
   const firstBusyAfter = (h, d) => (AV.houses[h] || []).map(([s]) => s).filter((s) => s > d).sort()[0] || null;
+  const MIN_N = 5; // minimum stay (nights)
   const rangeFree = (h, a, b) => !(AV.houses[h] || []).some(([s, e]) => s < b && e > a);
 
   /* offers (data/offers.js): a discount on the free nights of one house between two dates; gone once they end */
@@ -382,6 +383,11 @@
       // both houses: you can stay as long as at least one house stays free from the arrival day
       const ends = Object.keys(HOUSES).filter((h) => !busyNight(h, this.inD)).map((h) => firstBusyAfter(h, this.inD));
       return ends.includes(null) ? null : ends.sort().pop() || null;
+    }
+    // longest stay that can start on day k (Infinity = open-ended)
+    gap(k) {
+      const hs = this.combo() ? Object.keys(HOUSES).filter((h) => !busyNight(h, k)) : (busyNight(this.house, k) ? [] : [this.house]);
+      return hs.reduce((m, h) => { const e = firstBusyAfter(h, k); return Math.max(m, e ? nightsBetween(k, e) : Infinity); }, 0);
     }
     canPrev() { return this.view > new Date(today.getFullYear(), today.getMonth(), 1); }
     step(n) {
@@ -433,6 +439,10 @@
           const o = free.map((h) => offerOn(h, k)).find(Boolean);
           if (o) { b.classList.add('is-offer'); b.title = `${b.title ? `${b.title} · ` : ''}${HOUSES[o.house].name} · ${t('offDay', o.pct, offerTitle(o))}`; }
         }
+        // minimum stay: departure at least MIN_N nights after arrival; no arrival on a day with a shorter free gap
+        if (!b.disabled && k >= todayIso && (canBeOut ? nightsBetween(this.inD, k) < MIN_N : this.gap(k) < MIN_N)) {
+          b.classList.add('is-short'); b.disabled = true; b.title = t('minStay');
+        }
         if (k === todayIso) b.classList.add('is-today');
         b.setAttribute('aria-label', fmt(k, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
         g.appendChild(b);
@@ -461,6 +471,7 @@
       } else {
         const limit = this.limit();
         if (limit && k > limit) { why = 'blocked'; this.inD = this.busy(k) ? null : k; this.outD = null; }
+        else if (nightsBetween(this.inD, k) < MIN_N) { why = 'short'; }
         else this.outD = k;
       }
       this.hover = null;
@@ -581,7 +592,7 @@
         $('.req__dates').insertAdjacentHTML('afterend', '<p class="req__offer" id="reqOffer" hidden></p>');
         this.picker = new Picker(calBox, {
           house: this.house, months: innerWidth < 640 ? 1 : 2,
-          onChange: (why) => { if (why === 'blocked') this.shake(); this.update(); },
+          onChange: (why) => { if (why === 'blocked') this.shake(); this.update(); if (why === 'short') $('#calNote').textContent = t('minStay'); },
         });
         if (fixed) { const tabs = $('#calTabs'); if (tabs) tabs.style.display = 'none'; }
         $('.cal').dataset.house = this.house;
@@ -782,7 +793,7 @@
     if (stay.in && stay.out) {
       want.textContent = `${fmt(stay.in, { day: 'numeric', month: 'long' })} → ${fmt(stay.out, { day: 'numeric', month: 'long' })}`;
     } else want.closest('p').hidden = true;
-    const n = stay.in && stay.out ? nightsBetween(stay.in, stay.out) : 0;
+    const n = stay.in && stay.out ? Math.max(MIN_N, nightsBetween(stay.in, stay.out)) : 0;
     // first gap of the same length on or after the wanted arrival, up to ~5 months ahead
     const nextGap = (h) => {
       let d = stay.in && stay.in > todayIso ? parse(stay.in) : today;

@@ -181,11 +181,11 @@ ES_EXTRA = {
 
 INFO = {
  "en": [("key", "Check-in & check-out", "Check-in from 16:00 and check-out by 10:00. Times are flexible: tell Borja your flight times and he will do his best to make it easy."),
-        ("card", "Booking & payment", "Send a request with your dates: we reply within 24 hours with the total price and how to confirm. Nothing is charged until you agree."),
+        ("card", "Booking & payment", "Minimum stay 5 nights. Send a request with your dates: we reply within 24 hours with the total price and how to confirm. Nothing is charged until you agree."),
         ("car", "Getting around", "Restaurants, cafés and shops are walkable. For beaches and the rest of the island, a hire car is the easiest option."),
         ("heart", "Pets & special requests", "Travelling with a pet, a baby or a special occasion? Tell us in your request and we'll do our best.")],
  "es": [("key", "Entrada y salida", "Entrada a partir de las 16:00 y salida antes de las 10:00. Los horarios son flexibles: cuéntale a Borja tus vuelos y hará lo posible por ponértelo fácil."),
-        ("card", "Reserva y pago", "Envía una solicitud con tus fechas: te respondemos en 24 horas con el precio total y cómo confirmar. No se cobra nada hasta que estés de acuerdo."),
+        ("card", "Reserva y pago", "Estancia mínima de 5 noches. Envía una solicitud con tus fechas: te respondemos en 24 horas con el precio total y cómo confirmar. No se cobra nada hasta que estés de acuerdo."),
         ("car", "Moverse", "Restaurantes, cafés y tiendas están a pie. Para las playas y el resto de la isla, lo más cómodo es alquilar un coche."),
         ("heart", "Mascotas y peticiones", "¿Viajas con mascota, con un bebé o celebras algo? Cuéntanoslo en la solicitud y haremos lo posible.")],
 }

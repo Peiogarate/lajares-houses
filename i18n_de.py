@@ -305,7 +305,7 @@ DE = {
  "Check-in & check-out": "Check-in und Check-out",
  "Check-in from 16:00 and check-out by 10:00. Times are flexible: tell Borja your flight times and he will do his best to make it easy.": "Check-in ab 16:00 und Check-out bis 10:00. Die Zeiten sind flexibel: Sag Borja deine Flugzeiten und er tut sein Bestes, damit es für dich passt.",
  "Booking & payment": "Buchung und Zahlung",
- "Send a request with your dates: we reply within 24 hours with the total price and how to confirm. Nothing is charged until you agree.": "Schick eine Anfrage mit deinen Daten: Wir antworten innerhalb von 24 Stunden mit dem Gesamtpreis und wie du bestätigst. Es wird nichts berechnet, bevor du zustimmst.",
+ "Minimum stay 5 nights. Send a request with your dates: we reply within 24 hours with the total price and how to confirm. Nothing is charged until you agree.": "Mindestaufenthalt 5 Nächte. Schick eine Anfrage mit deinen Daten: Wir antworten innerhalb von 24 Stunden mit dem Gesamtpreis und wie du bestätigst. Es wird nichts berechnet, bevor du zustimmst.",
  "Getting around": "Unterwegs vor Ort",
  "Restaurants, cafés and shops are walkable. For beaches and the rest of the island, a hire car is the easiest option.": "Restaurants, Cafés und Geschäfte erreichst du zu Fuß. Für die Strände und den Rest der Insel ist ein Mietwagen am einfachsten.",
  "Pets & special requests": "Haustiere und Sonderwünsche",
@@ -518,3 +518,152 @@ DE = {
  "Done. We'll let you know if they free up.": "Erledigt. Wir melden uns, wenn sie frei werden.",
  "That didn't go through. Try again, or write to lajaresvillarental@gmail.com.": "Das hat nicht geklappt. Versuch es noch einmal oder schreib an lajaresvillarental@gmail.com.",
 }
+
+# --- Artikel auf Deutsch (14 dic 2026): surf-lajares-winter, best-beaches-north-fuerteventura, fuerteventura-in-january ---
+DE.update({
+ # gemeinsam
+ "What guests ask us": "Was uns Gäste fragen",
+ "Questions": "Fragen",
+ "Keep reading": "Weiterlesen",
+ "Surf in winter": "Surfen im Winter",
+ "Beaches of the north": "Strände im Norden",
+ "Fuerteventura in January": "Fuerteventura im Januar",
+ "Mali House and Dudi House: two villas with a heated pool in Lajares, from €240 a night.":
+  "Mali House und Dudi House: zwei Villen mit beheiztem Pool in Lajares, ab 240 € pro Nacht.",
+ "Mali House and Dudi House: two villas with a heated pool and outdoor shower in Lajares, from €240 a night.":
+  "Mali House und Dudi House: zwei Villen mit beheiztem Pool und Außendusche in Lajares, ab 240 € pro Nacht.",
+
+ # surf-lajares-winter.html
+ "Surfing in Lajares in winter: spots, water and tips": "Surfen in Lajares im Winter: Spots, Wasser und Tipps",
+ "Surfing in Lajares and the north of Fuerteventura in winter": "Surfen in Lajares und im Norden Fuerteventuras im Winter",
+ "When and where to surf around Lajares and El Cotillo in winter: the north shore swell season, water temperature, wetsuits and spots for beginners and experienced surfers.":
+  "Wann und wo man rund um Lajares und El Cotillo im Winter surft: die Swell-Saison an der Nordküste, Wassertemperatur, Neoprenanzüge und Spots für Anfänger und Erfahrene.",
+ "Lajares is a surf village. Most of the year the waves come to the north shore, and in winter they are at their best. This is what we tell our guests before they pack the board.":
+  "Lajares ist ein Surfdorf. Fast das ganze Jahr kommen die Wellen an die Nordküste, und im Winter sind sie am besten. Das erzählen wir unseren Gästen, bevor sie das Board einpacken.",
+ "Why winter is surf season": "Warum der Winter Surfsaison ist",
+ "From roughly October to March, Atlantic storms send long-period swell from the north and north-west. The north coast of Fuerteventura faces straight into it, so this is when the reefs and beaches around Lajares work most often.":
+  "Von etwa Oktober bis März schicken Stürme im Atlantik langperiodischen Swell aus Norden und Nordwesten. Die Nordküste Fuerteventuras liegt genau in dieser Richtung, deshalb laufen die Riffe und Strände rund um Lajares in diesen Monaten am häufigsten.",
+ "The trade winds that blow hard in summer are usually lighter in winter, which helps too. Some days are flat and some are too big: check a forecast every evening and plan around it.":
+  "Dazu kommt, dass die Passatwinde, die im Sommer kräftig wehen, im Winter meist schwächer sind. Manche Tage sind flach, manche zu groß: Schau jeden Abend in die Vorhersage und plane danach.",
+ "Where to surf: El Cotillo's beaches": "Wo man surft: die Strände von El Cotillo",
+ "The long beaches south of El Cotillo, under the cliffs, are the friendliest option when the swell is small or medium. Surf schools from Lajares and El Cotillo take their students there.":
+  "Die langen Strände südlich von El Cotillo, unterhalb der Klippen, sind bei kleinem oder mittlerem Swell die angenehmste Wahl. Die Surfschulen aus Lajares und El Cotillo fahren mit ihren Schülern dorthin.",
+ "With big swell these beaches get powerful, with strong currents. If you are learning, go with a school or stay in the white water.":
+  "Bei großem Swell werden diese Strände kraftvoll, mit starken Strömungen. Wenn du noch lernst, geh mit einer Schule oder bleib im Weißwasser.",
+ "Where to surf: the north shore reefs": "Wo man surft: die Riffe der Nordküste",
+ "Between Majanicho and Corralejo there is a string of reef breaks reached by a dirt track. They are fast, shallow at low tide and for experienced surfers only.":
+  "Zwischen Majanicho und Corralejo liegt eine Reihe von Riffbreaks, die man über eine Schotterpiste erreicht. Sie sind schnell, bei Ebbe flach und nur etwas für erfahrene Surfer.",
+ "Watch from the rocks first, paddle out where the locals do and respect the line-up. If in doubt, don't go out.":
+  "Schau erst von den Felsen aus zu, paddle dort raus, wo die Locals es tun, und respektiere das Line-up. Im Zweifel: nicht rausgehen.",
+ "The track to Majanicho is bumpy: go slowly and leave nothing in the car.":
+  "Die Piste nach Majanicho ist holprig: Fahr langsam und lass nichts im Auto.",
+ "Water temperature and wetsuit": "Wassertemperatur und Neoprenanzug",
+ "In winter the sea around the island is cool rather than cold, usually around 18 to 19 °C. A 3/2 wetsuit works for most winter days; on cooler, windy days or for long sessions, a 4/3 can come in handy.":
+  "Im Winter ist das Meer rund um die Insel eher frisch als kalt, im Durchschnitt etwa 18 bis 19 °C. Ein 3/2-Anzug reicht an den meisten Wintertagen; an kühleren, windigen Tagen oder für lange Sessions ist ein 4/3 praktisch.",
+ "On the reefs, booties are worth it: the volcanic rock is sharp.":
+  "Auf den Riffen lohnen sich Neoprenschuhe: Das Vulkangestein ist scharf.",
+ "Learning, renting and shops": "Lernen, Leihen und Shops",
+ "Lajares has surf shops and schools in the village, so you can rent a board or book lessons a few minutes from the house. In winter, a lesson in the morning and a swim in the heated pool in the afternoon is a very good day.":
+  "In Lajares gibt es Surfshops und Surfschulen direkt im Dorf, du kannst also ein paar Minuten vom Haus entfernt ein Board leihen oder Unterricht buchen. Im Winter ist eine Stunde am Morgen und ein Bad im beheizten Pool am Nachmittag ein sehr guter Tag.",
+ "Rinse the salt off in the outdoor shower and leave the wetsuit to dry in the sun: by the next morning it is ready.":
+  "Spül das Salz unter der Außendusche ab und lass den Anzug in der Sonne trocknen: Am nächsten Morgen ist er wieder bereit.",
+ "A base for the surf season": "Eine Basis für die Surfsaison",
+ "Is winter good for beginners?": "Ist der Winter gut für Anfänger?",
+ "Yes, on the right days. The beaches south of El Cotillo are the usual place to learn when the swell is small. On big days, book a lesson with a school: they know where it is safe.":
+  "Ja, an den richtigen Tagen. Bei kleinem Swell lernt man meist an den Stränden südlich von El Cotillo. An großen Tagen buch eine Stunde bei einer Schule: Sie wissen, wo es sicher ist.",
+ "What is the water temperature in winter?": "Wie warm ist das Wasser im Winter?",
+ "Usually around 18 to 19 °C. A 3/2 wetsuit works; a 4/3 can come in handy on cooler days.":
+  "Im Durchschnitt etwa 18 bis 19 °C. Ein 3/2-Anzug reicht; an kühleren Tagen ist ein 4/3 praktisch.",
+ "Yes, we recommend it. The beaches and reefs are spread along the coast, and the track to the north shore is easier by car.":
+  "Ja, wir empfehlen es. Die Strände und Riffe liegen verteilt entlang der Küste, und die Piste an die Nordküste ist mit dem Auto einfacher.",
+ "How far are the waves from the villas?": "Wie weit sind die Wellen von den Villen entfernt?",
+ "El Cotillo's beaches are about 10 minutes by car from Lajares. The north shore track starts just outside the village.":
+  "Die Strände von El Cotillo sind etwa 10 Autominuten von Lajares entfernt. Die Piste zur Nordküste beginnt direkt am Ortsrand.",
+
+ # best-beaches-north-fuerteventura.html
+ "The best beaches in the north of Fuerteventura": "Die schönsten Strände im Norden Fuerteventuras",
+ "A local's guide to the beaches around Lajares: the calm lagoons of El Cotillo, the wild beaches under the cliffs, the dunes of Corralejo, Majanicho's rock pools and Lobos island.":
+  "Die Strände rund um Lajares, erklärt von Einheimischen: die ruhigen Lagunen von El Cotillo, die wilden Strände unter den Klippen, die Dünen von Corralejo, die Felsbecken von Majanicho und die Insel Lobos.",
+ "From Lajares you can be on a different beach every day of the week, and none of them is more than about fifteen minutes away. Here is how we would choose, depending on the day and the company.":
+  "Von Lajares aus kannst du jeden Tag der Woche an einem anderen Strand sein, und keiner ist mehr als etwa fünfzehn Minuten entfernt. So würden wir auswählen, je nach Tag und Begleitung.",
+ "The beaches": "Die Strände",
+ "For calm water: El Cotillo's lagoons": "Für ruhiges Wasser: die Lagunen von El Cotillo",
+ "North of El Cotillo, a reef shelters shallow turquoise lagoons with white sand. On a calm day the water is still and clear, the best place on the north coast for small children and for snorkelling.":
+  "Nördlich von El Cotillo schützt ein Riff flache, türkisfarbene Lagunen mit weißem Sand. An einem ruhigen Tag ist das Wasser still und klar, der beste Ort an der Nordküste für kleine Kinder und zum Schnorcheln.",
+ "They are at their best at low tide. More on El Cotillo in our": "Am schönsten sind sie bei Ebbe. Mehr über El Cotillo in unserem",
+ "guide to the village": "Ortsführer (auf Englisch)",
+ "Check the tide table: the lagoons are best at low tide.": "Schau in den Gezeitenkalender: Die Lagunen sind bei Ebbe am schönsten.",
+ "For the wild Atlantic: the beaches under the cliffs": "Für den wilden Atlantik: die Strände unter den Klippen",
+ "South of El Cotillo the beaches are long, golden and backed by tall cliffs. This is where the Atlantic arrives in full force: great for walks, surfing on the right days and sunsets.":
+  "Südlich von El Cotillo sind die Strände lang und golden, hinter ihnen hohe Klippen. Hier kommt der Atlantik mit voller Kraft an: ideal für Spaziergänge, an den richtigen Tagen zum Surfen und für Sonnenuntergänge.",
+ "The sea can be strong here, with currents: swim only on calm days, and stay where you can stand.":
+  "Das Meer kann hier stark sein, mit Strömungen: Bade nur an ruhigen Tagen und bleib dort, wo du stehen kannst.",
+ "For the postcard: the dunes of Corralejo": "Für die Postkarte: die Dünen von Corralejo",
+ "Fifteen minutes east of Lajares, the Corralejo natural park is a sea of white sand dunes meeting turquoise water, with long beaches along the coast. It is a beautiful place to walk and swim, and on windy days the kites come out.":
+  "Fünfzehn Minuten östlich von Lajares liegt der Naturpark von Corralejo: ein Meer aus weißen Sanddünen, das auf türkisfarbenes Wasser trifft, mit langen Stränden entlang der Küste. Ein wunderschöner Ort zum Spazieren und Baden, und an windigen Tagen kommen die Kites raus.",
+ "There is little shade and it can be windy: go early or late, and take water.":
+  "Es gibt wenig Schatten und es kann windig sein: Geh früh oder spät und nimm Wasser mit.",
+ "For something different: Majanicho": "Für etwas anderes: Majanicho",
+ "Majanicho is not a sandy beach but a handful of white fishermen's huts at the end of a dirt track, with rock pools and the sea all around. It feels like the island fifty years ago.":
+  "Majanicho ist kein Sandstrand, sondern eine Handvoll weißer Fischerhütten am Ende einer Schotterpiste, mit Felsbecken und Meer ringsum. Es fühlt sich an wie die Insel vor fünfzig Jahren.",
+ "Good for a walk and a look at the pools; the waves on the reef nearby are for experienced surfers.":
+  "Gut für einen Spaziergang und einen Blick in die Felsbecken; die Wellen am Riff nebenan sind etwas für erfahrene Surfer.",
+ "For a day trip: Lobos island": "Für einen Tagesausflug: die Insel Lobos",
+ "A short ferry ride from Corralejo takes you to Lobos, a small protected island with a lagoon-like beach, a walking trail around the island and a small volcano to climb.":
+  "Eine kurze Fährfahrt von Corralejo bringt dich nach Lobos, eine kleine geschützte Insel mit einem lagunenartigen Strand, einem Wanderweg rund um die Insel und einem kleinen Vulkan zum Besteigen.",
+ "Visits need a free permit booked online in advance, so plan it a few days ahead.":
+  "Für den Besuch braucht man eine kostenlose Genehmigung, die vorher online gebucht wird. Plane es also ein paar Tage im Voraus.",
+ "Between all of them": "Mittendrin",
+ "Which beach is best for children?": "Welcher Strand ist am besten für Kinder?",
+ "El Cotillo's lagoons, at low tide on a calm day.": "Die Lagunen von El Cotillo, bei Ebbe an einem ruhigen Tag.",
+ "Which beach has the best sunset?": "Wo ist der Sonnenuntergang am schönsten?",
+ "The beaches south of El Cotillo, or the old tower above El Cotillo's harbour.":
+  "An den Stränden südlich von El Cotillo oder am alten Turm über dem Hafen von El Cotillo.",
+ "How far are the beaches from Lajares?": "Wie weit sind die Strände von Lajares entfernt?",
+ "El Cotillo is about 10 minutes by car and the Corralejo dunes about 15.":
+  "El Cotillo ist etwa 10 Autominuten entfernt, die Dünen von Corralejo etwa 15.",
+ "Do I need a permit for Lobos?": "Brauche ich eine Genehmigung für Lobos?",
+ "Yes, a free permit booked online in advance, plus the ferry from Corralejo.":
+  "Ja, eine kostenlose Genehmigung, die vorher online gebucht wird, dazu die Fähre ab Corralejo.",
+
+ # fuerteventura-in-january.html
+ "Fuerteventura in January: weather, what to pack, what to do": "Fuerteventura im Januar: Wetter, Packliste und Ausflüge",
+ "Fuerteventura in January: weather, packing and plans": "Fuerteventura im Januar: Wetter, Packliste und Pläne",
+ "What January is really like in the north of Fuerteventura: mild days around 20 °C, cool evenings, an 18 °C sea, what to pack and how to spend a week around Lajares.":
+  "Wie der Januar im Norden Fuerteventuras wirklich ist: milde Tage mit im Durchschnitt rund 20 °C, kühle Abende, ein Meer um 18 °C, was du einpacken solltest und wie du eine Woche rund um Lajares verbringst.",
+ "January": "Januar",
+ "January is when most of Europe is grey and cold, and when Fuerteventura is at its calmest. Here is what to expect in the north of the island, and how we would spend a week.":
+  "Im Januar ist es in weiten Teilen Europas grau und kalt, und Fuerteventura ist am ruhigsten. Das erwartet dich im Norden der Insel, und so würden wir eine Woche verbringen.",
+ "The weather in January": "Das Wetter im Januar",
+ "Days are mild: usually around 20 to 22 °C in the afternoon, with plenty of sun and little rain. Evenings are cooler, around 14 to 16 °C, and the wind can make it feel fresher by the sea.":
+  "Die Tage sind mild: nachmittags im Durchschnitt rund 20 bis 22 °C, mit viel Sonne und wenig Regen. Die Abende sind kühler, im Durchschnitt etwa 14 bis 16 °C, und am Meer kann es sich durch den Wind frischer anfühlen.",
+ "Days are short compared with summer but still long enough for a full day out, with the sun setting over the Atlantic in the early evening.":
+  "Die Tage sind kürzer als im Sommer, reichen aber für einen ganzen Ausflugstag, und am frühen Abend geht die Sonne über dem Atlantik unter.",
+ "The sea, and why a heated pool matters": "Das Meer, und warum ein beheizter Pool wichtig ist",
+ "The Atlantic is around 18 to 19 °C in January: fine for a quick swim or a surf in a wetsuit, a bit cool for long, lazy swims.":
+  "Der Atlantik hat im Januar im Durchschnitt etwa 18 bis 19 °C: gut für ein kurzes Bad oder zum Surfen im Neoprenanzug, etwas kühl für lange, gemütliche Runden.",
+ "That is why both our villas have a heated pool. Morning laps and a last swim under the stars work the same in January as in August.":
+  "Deshalb haben beide Villen einen beheizten Pool. Morgens ein paar Bahnen und abends ein letztes Bad unter den Sternen klappen im Januar genauso wie im August.",
+ "What to pack": "Was du einpacken solltest",
+ "Summer clothes for the day, a jumper or light jacket for the evenings, a windbreaker for the beach and the lighthouse, good walking shoes for the volcano, sun cream (the winter sun is strong) and a wetsuit if you surf (a 3/2 works; a 4/3 can come in handy).":
+  "Sommerkleidung für den Tag, einen Pullover oder eine leichte Jacke für die Abende, eine Windjacke für den Strand und den Leuchtturm, gute Wanderschuhe für den Vulkan, Sonnencreme (die Wintersonne ist stark) und einen Neoprenanzug, wenn du surfst (ein 3/2 reicht, ein 4/3 ist praktisch).",
+ "If you only pack one warm thing, make it a windproof jacket.":
+  "Wenn du nur ein warmes Teil einpackst, dann eine winddichte Jacke.",
+ "How to spend a week": "So verbringst du eine Woche",
+ "Walk up Calderón Hondo, the volcano right next to Lajares, in the morning. Swim in El Cotillo's lagoons at low tide. Surf the north shore if there is swell, or take a lesson. Take the ferry from Corralejo to Lobos island for a day, and walk the Corralejo dunes.":
+  "Steig morgens auf den Calderón Hondo, den Vulkan direkt neben Lajares. Bade bei Ebbe in den Lagunen von El Cotillo. Surf an der Nordküste, wenn Swell da ist, oder nimm eine Stunde. Fahr für einen Tag mit der Fähre von Corralejo auf die Insel Lobos und lauf durch die Dünen von Corralejo.",
+ "Lobos island needs a free permit booked online in advance.":
+  "Für die Insel Lobos braucht man eine kostenlose Genehmigung, die vorher online gebucht wird.",
+ "And keep at least one evening for nothing: dinner outside, the pool lights on and the stars. Lajares has hardly any street lights.":
+  "Und halt dir mindestens einen Abend frei: Essen draußen, die Poolbeleuchtung an und die Sterne. Lajares hat kaum Straßenlaternen.",
+ "Swap the grey for this": "Tausch das Grau gegen das hier",
+ "Is it warm enough to swim in January?": "Ist es im Januar warm genug zum Baden?",
+ "In the sea, for a short swim or in a wetsuit. In a heated pool, yes, all day.":
+  "Im Meer für ein kurzes Bad oder im Neoprenanzug. Im beheizten Pool ja, den ganzen Tag.",
+ "Does it rain in January?": "Regnet es im Januar?",
+ "Not much. Most days are dry and sunny, with some cloudy or windy days.":
+  "Wenig. Die meisten Tage sind trocken und sonnig, dazwischen ein paar bewölkte oder windige Tage.",
+ "We recommend it: the beaches, the volcano and the ferry to Lobos are spread around the north.":
+  "Wir empfehlen es: Die Strände, der Vulkan und die Fähre nach Lobos liegen verteilt im Norden.",
+ "★ 4.9 from 161 guests on Airbnb · Superhost for 8 years": "★ 4.9 von 161 Gästen auf Airbnb · seit 8 Jahren Superhost",
+})

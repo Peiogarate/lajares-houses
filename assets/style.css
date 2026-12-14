@@ -200,6 +200,7 @@ body:not(.is-loading) .loader{transform:translateY(-100%)}
 .day:hover:not(:disabled)::before{background:var(--teal-soft)}
 .day:disabled{cursor:default}
 .day.is-past{color:#c9c2b8}
+.day.is-short{color:#c9c2b8}
 .day.is-busy{color:#b4aca2;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
 .day.is-busy::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(31,29,27,.06) 5px 6px);z-index:-2}
 .day.is-turn{background:linear-gradient(135deg,transparent 50%,rgba(31,29,27,.05) 50%)}
@@ -233,6 +234,7 @@ body:not(.is-loading) .loader{transform:translateY(-100%)}
 .req input:focus,.req select:focus,.req textarea:focus{border-color:var(--teal);background:rgba(255,255,255,.1)}
 .req .btn--ghost{border-color:rgba(255,255,255,.25);color:#fff}
 .req .btn--ghost:hover{border-color:#fff}
+.req__trust{font-size:13px;font-weight:600;text-align:center;margin:4px 0 0}
 .req__small{font-size:13px;opacity:.6;text-align:center}
 .req__error{font-size:14px;color:#ff9f86;min-height:0}
 .req__error:empty{display:none}

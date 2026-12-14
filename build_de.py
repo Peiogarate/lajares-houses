@@ -3,7 +3,7 @@ Version en aleman (de/) de las paginas principales.
 
 Toma cada pagina inglesa YA terminada (despues de build.py + enhance.py), traduce sus textos con
 i18n_de.py, ajusta rutas, idioma y enlaces, y la guarda en de/. Lo llama build.py al final.
-Las guias largas (articulos) no estan en aleman: desde de/ enlazan a la version inglesa.
+Los articulos que no estan en DE_PAGES no tienen version alemana: desde de/ enlazan a la version inglesa.
 
 Si un texto ingles no tiene traduccion, sale en ingles y se avisa en la consola.
 """
@@ -76,6 +76,7 @@ def translate(s, missing):
 def convert(page, missing):
     s = (ROOT / page).read_text(encoding="utf-8")
     s = re.sub(r'(<html\b[^>]*?\blang=")en(")', r'\1de\2', s, count=1)
+    s = s.replace('"inLanguage": "en"', '"inLanguage": "de"')
     # canonical, og:url, locale
     en_url = url("en", page)
     s = s.replace(f'<link rel="canonical" href="{en_url}">', f'<link rel="canonical" href="{url("de", page)}">', 1)
