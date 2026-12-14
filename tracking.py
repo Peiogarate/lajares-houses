@@ -8,6 +8,9 @@ Eventos que se envían a GTM (dataLayer), sin datos personales:
   instagram_request   solicitud enviada por Instagram (casa, noches)
   cta_click           clic en un botón de reservar / ver fechas (texto del botón)
   contact_click       clic en email, teléfono o Instagram (tipo)
+  ai_referral         la visita llega desde un asistente de IA (ChatGPT, Perplexity, Gemini, Claude, Copilot...) -> ai_source
+Además (sin cookies, solo sessionStorage): se guarda de dónde llegó la visita y se añade a los emails de Formspree
+(campo «arrived_from»), y el formulario de reserva lleva la pregunta opcional «How did you find us?» (campo «found_us»).
 """
 CF_TOKEN = "47bc05bffabb4cd8b58aab8c354cc7fa"          # Cloudflare Web Analytics -> el token del snippet (32 caracteres)
 GTM_ID = "GTM-PVRW95CD"  # etiqueta de Google creada en Analytics (envía a GA4 G-J19QYPJWVN)
@@ -82,6 +85,60 @@ JS = r"""(() => {
     document.body.appendChild(b);
   };
   const push = (event, data) => { if (get() === 'yes') window.gtag('event', event, data || {}); };
+
+  // ---------- where the visit came from (AI assistants included) ----------
+  const AI = [[/chatgpt|openai/i, 'ChatGPT'], [/perplexity/i, 'Perplexity'], [/gemini\.google|bard\.google/i, 'Gemini'],
+    [/claude\.ai|anthropic/i, 'Claude'], [/copilot|bing\.com\/chat/i, 'Copilot'], [/meta\.ai/i, 'Meta AI'],
+    [/deepseek/i, 'DeepSeek'], [/grok|x\.ai/i, 'Grok'], [/mistral/i, 'Mistral'], [/you\.com/i, 'You.com']];
+  let from = null;
+  try { from = JSON.parse(sessionStorage.getItem('lh_from') || 'null'); } catch (e) { /* ignore */ }
+  if (!from) {
+    const q = new URLSearchParams(location.search), utm = q.get('utm_source') || '';
+    let ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { /* ignore */ }
+    if (ref === location.hostname) ref = '';
+    const key = utm || ref, hit = AI.find(([re]) => re.test(key));
+    from = { ai: hit ? hit[1] : '', src: key || 'direct', land: location.pathname, sent: 0 };
+    try { sessionStorage.setItem('lh_from', JSON.stringify(from)); } catch (e) { /* ignore */ }
+  }
+  const sendAi = () => {
+    if (!from.ai || from.sent || get() !== 'yes') return;
+    push('ai_referral', { ai_source: from.ai, landing_page: from.land });
+    from.sent = 1; try { sessionStorage.setItem('lh_from', JSON.stringify(from)); } catch (e) { /* ignore */ }
+  };
+  sendAi(); document.addEventListener('click', (e) => { if (e.target.closest('[data-ok]')) setTimeout(sendAi, 300); });
+  const arrived = () => (from.ai ? from.ai + ' (' + from.src + ')' : from.src) + ' · landed on ' + from.land;
+
+  // optional "How did you find us?" in the booking form
+  const L = (document.documentElement.lang || 'en').slice(0, 2);
+  const Q = {
+    en: ['How did you find us? (optional)', ['', 'Google search', 'ChatGPT or another AI assistant', 'Instagram', 'TikTok or YouTube', 'Friends or family', "We've stayed before", 'Other']],
+    es: ['¿Cómo nos encontraste? (opcional)', ['', 'Búsqueda en Google', 'ChatGPT u otro asistente de IA', 'Instagram', 'TikTok o YouTube', 'Amigos o familia', 'Ya hemos estado', 'Otro']],
+    de: ['Wie hast du uns gefunden? (optional)', ['', 'Google-Suche', 'ChatGPT oder ein anderer KI-Assistent', 'Instagram', 'TikTok oder YouTube', 'Freunde oder Familie', 'Wir waren schon hier', 'Anders']],
+  }[L] || null;
+  const req = document.querySelector('#req');
+  if (req && Q && !req.querySelector('[name="found"]')) {
+    const lab = document.createElement('label');
+    lab.innerHTML = '<span></span><select name="found"></select>';
+    lab.querySelector('span').textContent = Q[0];
+    const sel = lab.querySelector('select');
+    Q[1].forEach((o, i) => { const op = document.createElement('option'); op.value = i ? Q[1][i] : ''; op.textContent = i ? o : '—'; sel.appendChild(op); });
+    const msg = req.querySelector('[name="msg"]'); (msg ? msg.closest('label') : req.querySelector('button[type="submit"]')).before(lab);
+  }
+  const found = () => ((req && req.querySelector('[name="found"]')) || {}).value || '';
+
+  // add both answers to every Formspree email (booking, notify, mailing list)
+  const _fetch = window.fetch;
+  if (_fetch) window.fetch = function (url, opt) {
+    try {
+      if (String(url).includes('formspree.io') && opt && typeof opt.body === 'string') {
+        const b = JSON.parse(opt.body);
+        b.arrived_from = arrived();
+        if (found()) b.found_us = found();
+        opt = Object.assign({}, opt, { body: JSON.stringify(b) });
+      }
+    } catch (e) { /* leave the request as it was */ }
+    return _fetch.call(this, url, opt);
+  };
   const c = get();
   if (c === 'yes') loadGTM(); else if (c !== 'no') banner();
   // "cookie settings" link in the footer
@@ -97,7 +154,7 @@ JS = r"""(() => {
     if (f.matches('.quick')) setTimeout(() => push('search_dates', { guests: +(f.querySelector('select') || {}).value || undefined }), 0);
   });
   // the request form fires 'lh:request' only once the request has really been sent
-  document.addEventListener('lh:request', (e) => push('booking_request', e.detail || {}));
+  document.addEventListener('lh:request', (e) => push('booking_request', Object.assign({}, e.detail || {}, { ai_source: from.ai || undefined, found_us: found() || undefined })));
   document.addEventListener('lh:notify', () => push('notify_request', {}));
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a,button'); if (!a) return;
