@@ -19,6 +19,8 @@ PHONE = "+34644871336"
 EMAIL = "lajaresvillarental@gmail.com"
 INSTAGRAM = "https://www.instagram.com/lajareshouses/"
 PINTEREST = "https://www.pinterest.com/lajareshouses/"
+YOUTUBE = "https://www.youtube.com/channel/UC7d46k396AfC1a7_agyV9Cw"
+TIKTOK = "https://www.tiktok.com/@lajaresvillasrent"
 ADDRESS = {"@type": "PostalAddress", "streetAddress": "Calle la Costilla", "addressLocality": "Lajares",
            "addressRegion": "Las Palmas", "postalCode": "35650", "addressCountry": "ES"}
 
@@ -189,7 +191,7 @@ def jsonld(obj):
 def business():
     return {"@type": "LodgingBusiness", "@id": SITE_URL + "/#business", "name": "Lajares Houses",
             "alternateName": ["Mali & Dudi Houses", "Lajares Villa Rental"], "url": SITE_URL + "/",
-            "telephone": PHONE, "email": EMAIL, "address": ADDRESS, "sameAs": [INSTAGRAM, PINTEREST],
+            "telephone": PHONE, "email": EMAIL, "address": ADDRESS, "sameAs": [INSTAGRAM, PINTEREST, YOUTUBE, TIKTOK],
             "geo": {"@type": "GeoCoordinates", "latitude": COORDS["mali"][0], "longitude": COORDS["mali"][1]},
             "image": [SITE_URL + "/img/hero/hero-02.jpg", SITE_URL + "/img/hero/hero-01.jpg"],
             "priceRange": "€€", "areaServed": "Lajares, Fuerteventura"}
