@@ -24,9 +24,9 @@ P2["T"]["es"].update({"check": "Ver fechas libres", "cta_sub": "Sin comisiones �
 # ---------------------------------------------------------------- SEO: shorter titles / descriptions (50-60 / <=158 chars)
 META = {
  ("en", "index.html"): ("Heated pool villas in Lajares, Fuerteventura · Lajares Houses",
-                        "Two villas with a private heated pool in Lajares, 10 min from El Cotillo's beaches. Mali House sleeps 4, Dudi House 6. ★4.9 · Book direct, no fees."),
+                        "Two villas with a private heated pool in Lajares, 10 min from El Cotillo's beaches. Mali House sleeps 4, Dudi House 6. ★4.94 · Book direct, no fees."),
  ("es", "index.html"): ("Villas con piscina climatizada en Lajares, Fuerteventura",
-                        "Dos villas con piscina privada climatizada en Lajares, a 10 min de las playas de El Cotillo. Mali House (4) y Dudi House (6). ★4,9 · Reserva directa."),
+                        "Dos villas con piscina privada climatizada en Lajares, a 10 min de las playas de El Cotillo. Mali House (4) y Dudi House (6). ★4,94 · Reserva directa."),
  ("en", "mali-house.html"): ("Mali House · Villa with heated pool for 4 in Lajares",
                              "2-bedroom villa for 4 with a private heated saltwater pool in Lajares, Fuerteventura. ★4.93 from 86 guests. Live calendar, book direct."),
  ("es", "mali-house.html"): ("Mali House · Villa con piscina climatizada para 4, Lajares",
@@ -382,7 +382,7 @@ LLMS = """# Lajares Houses
 
 > Two holiday villas with a private heated pool in Lajares, in the north of Fuerteventura (Canary Islands), rented directly by the owners. Mali House sleeps 4 (2 bedrooms) and Dudi House sleeps 6 (3 bedrooms). Both pools are heated all year. 10 minutes by car from the beaches of El Cotillo, 15 from Corralejo.
 
-- Rating: 4.9 out of 5 from 161 guest reviews on Airbnb (Mali House 4.93 from 86, Dudi House 4.95 from 75). Host: Borja, Superhost for 8 years.
+- Rating: 4.94 out of 5 from 161 guest reviews on Airbnb (Mali House 4.93 from 86, Dudi House 4.95 from 75). Host: Borja, Superhost for 8 years.
 - Price: from 240 € a night. Booking direct on the website has no platform fees; nothing is charged until the guest confirms.
 - Live availability calendar on each house page.
 

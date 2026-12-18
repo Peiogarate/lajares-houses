@@ -132,7 +132,7 @@ def hand_map(lang):
             f'{icons}{houses}{towns}{extra}</svg>')
 
 # ---------------------------------------------------------------- content per language
-FACTS = {"score": "4.9", "reviews": 161, "years": 8}
+FACTS = {"score": "4.94", "reviews": 161, "years": 8}
 VOICE = {   # clear, warm, and every line gives a reason to book
  "en": {
   "hero.t1": "The pool is warm.",

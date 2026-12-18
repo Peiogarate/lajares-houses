@@ -21,7 +21,7 @@ SEO = [
       "Wherever you stay, you will want a car: the beaches, the volcano trail, Corralejo and the ferry to Lobos are spread around the north."], None, "Book a car with your flights: in winter the island fills up with surfers and families."),
     ("Our two villas", [
       "Mali House is a minimalist villa for 4 with two bedrooms and a heated saltwater pool. Dudi House is a family villa for 6 with three bedrooms, a heated pool, a covered terrace and a charcoal barbecue. Both are in Lajares and both are rented by us, the owners, with Borja as the host.",
-      "Guests rate them 4.9 out of 5 on Airbnb (161 reviews). You can see live availability and book direct on this website, with no platform fees."], "img/articles/beaches-pool.jpg", ""),
+      "Guests rate them 4.94 out of 5 on Airbnb (161 reviews). You can see live availability and book direct on this website, with no platform fees."], "img/articles/beaches-pool.jpg", ""),
    ],
    "faq": [
     ("Is Lajares a good place to stay in Fuerteventura?", "Yes, if you want a quiet village with a surf feel, cafés and the beaches of El Cotillo and Corralejo within 10 to 15 minutes by car."),
@@ -48,7 +48,7 @@ SEO = [
       "Te alojes donde te alojes, vas a querer coche: las playas, la ruta del volcán, Corralejo y el ferry a Lobos están repartidos por el norte."], None, "Reserva el coche con los vuelos: en invierno la isla se llena de surfistas y familias."),
     ("Nuestras dos villas", [
       "Mali House es una villa minimalista para 4 con dos dormitorios y piscina de agua salada climatizada. Dudi House es una villa familiar para 6 con tres dormitorios, piscina climatizada, terraza cubierta y barbacoa de carbón. Las dos están en Lajares y las alquilamos nosotros, los dueños, con Borja como anfitrión.",
-      "Los huéspedes las valoran con 4,9 sobre 5 en Airbnb (161 opiniones). En esta web ves la disponibilidad en directo y reservas directamente, sin comisiones de plataforma."], "img/articles/beaches-pool.jpg", ""),
+      "Los huéspedes las valoran con 4,94 sobre 5 en Airbnb (161 opiniones). En esta web ves la disponibilidad en directo y reservas directamente, sin comisiones de plataforma."], "img/articles/beaches-pool.jpg", ""),
    ],
    "faq": [
     ("¿Lajares es buen sitio para alojarse en Fuerteventura?", "Sí, si buscas un pueblo tranquilo con ambiente surfero, cafés y las playas de El Cotillo y Corralejo a 10-15 minutos en coche."),

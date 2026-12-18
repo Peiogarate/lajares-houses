@@ -55,7 +55,7 @@ ES = {
     'req.name': 'Nombre', 'req.email': 'Email', 'req.guests': 'Huéspedes', 'req.msg': 'Mensaje (opcional)',
     'req.send': 'Enviar solicitud de reserva', 'req.ig': 'O escríbenos por Instagram',
     'req.small': 'Sin pago ahora. Te respondemos en 24 horas con el precio y cómo confirmar.',
-    'req.trust': '★ 4,9 de 161 huéspedes en Airbnb · Superanfitrión desde hace 8 años',
+    'req.trust': '★ 4,94 de 161 huéspedes en Airbnb · Superanfitrión desde hace 8 años',
     'place.kicker': 'El pueblo', 'place.title': 'Lajares, el <em>alma del norte</em>',
     'place.p1': 'Entre el volcán Calderón Hondo y el Atlántico, Lajares es donde surfistas, artistas y familias vienen a bajar el ritmo. Mercadillo artesanal los sábados, pequeños cafés, escuelas de surf y pistas de tierra hacia los campos de lava, todo a pie o en bici.',
     'dist.cotillo': 'Playas y lagunas de El Cotillo', 'dist.corralejo': 'Corralejo y sus dunas', 'dist.ferry': 'Ferry a Lobos y Lanzarote', 'dist.airport': 'Aeropuerto de Fuerteventura',
