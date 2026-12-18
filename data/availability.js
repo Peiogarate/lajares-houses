@@ -1,6 +1,6 @@
 // Generado por sync_calendar.py - no editar a mano
 window.AVAILABILITY = {
- "updated": "2026-12-18T12:58+00:00",
+ "updated": "2026-12-18T19:49+00:00",
  "houses": {
   "mali": [
    [
