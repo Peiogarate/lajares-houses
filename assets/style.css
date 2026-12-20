@@ -883,3 +883,6 @@ html.c11 main > .explore{order:2}
 .next-free__k{font:500 11px/1 var(--mono,monospace);letter-spacing:.16em;text-transform:uppercase;opacity:.65}
 .next-free__off{background:#F4C542;color:#1E1C1A;border-radius:30px;padding:4px 10px;font-size:13px;font-weight:600}
 .next-free:hover{border-color:rgba(30,28,26,.5)}
+
+/* keyboard focus for the date search (its select hides the native outline) */
+.quick__field:focus-within{outline:2px solid var(--teal);outline-offset:4px;border-radius:6px}

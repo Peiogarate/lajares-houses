@@ -527,6 +527,19 @@ def article_cards(lang, current=None):
                    f'<span class="art-card__t">{t["title"].split(":")[0]}</span><span class="art-card__s">{t["desc"][:96].rsplit(" ", 1)[0]}…</span></a>')
     return "\n".join(out)
 
+# ---- honest "last updated" dates: a page's date only moves when its content really changes ----
+import hashlib as _hl, json as _js
+_CD_FILE = ROOT / "data" / "content_dates.json"
+try: _CD = _js.loads(_CD_FILE.read_text(encoding="utf-8"))
+except Exception: _CD = {}
+def content_date(key, payload, first="2026-12-03"):
+    h = _hl.sha1(_js.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
+    e = _CD.get(key)
+    if not e: _CD[key] = e = {"hash": h, "date": first}
+    elif e["hash"] != h: e.update(hash=h, date=date.today().isoformat())
+    _CD_FILE.write_text(_js.dumps(_CD, indent=1, sort_keys=True), encoding="utf-8")
+    return e["date"]
+
 def build_article(a, lang):
     page = a["slug"]; t = a[lang]; es = lang == "es"
     secs = []
@@ -543,7 +556,7 @@ def build_article(a, lang):
         business(),
         {"@type": "Article", "headline": t["title"], "description": t["desc"], "inLanguage": lang, "url": url_,
          "image": SITE_URL + "/" + a["hero"], "author": {"@id": SITE_URL + "/#business"}, "publisher": {"@id": SITE_URL + "/#business"},
-         "datePublished": "2026-12-03", "dateModified": date.today().isoformat(), "about": {"@type": "Place", "name": "Lajares, Fuerteventura"}},
+         "datePublished": "2026-12-03", "dateModified": content_date(f"{lang}:{page}", t), "about": {"@type": "Place", "name": "Lajares, Fuerteventura"}},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in t["faq"]]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Lajares Houses", "item": url(lang, "index.html")},
@@ -566,9 +579,11 @@ def build_seo_files():
         for lang in ("en", "es"):
             langs = ("en", "es", "de") if p in DE_PAGES else ("en", "es")
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(l, p)}"/>' for l in langs)
-            rows.append(f"  <url><loc>{url(lang, p)}</loc><lastmod>{today}</lastmod>{alts}</url>")
+            lm = _CD.get(f"{lang}:{p}"); lm = f"<lastmod>{lm['date']}</lastmod>" if lm else ""
+            rows.append(f"  <url><loc>{url(lang, p)}</loc>{lm}{alts}</url>")
         if p in DE_PAGES:
-            rows.append(f"  <url><loc>{url('de', p)}</loc><lastmod>{today}</lastmod>{alts}</url>")
+            lm = _CD.get(f"de:{p}"); lm = f"<lastmod>{lm['date']}</lastmod>" if lm else ""
+            rows.append(f"  <url><loc>{url('de', p)}</loc>{lm}{alts}</url>")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8")
