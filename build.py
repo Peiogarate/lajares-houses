@@ -175,7 +175,8 @@ BEDS = {"mali": [{"@type": "BedDetails", "numberOfBeds": 1, "typeOfBed": "Double
         "dudi": [{"@type": "BedDetails", "numberOfBeds": 1, "typeOfBed": "Double"},
                  {"@type": "BedDetails", "numberOfBeds": 4, "typeOfBed": "Single"}]}
 DE_PAGES = ["index.html", "mali-house.html", "dudi-house.html", "fully-booked.html", "lajares-guide.html",
-            "surf-lajares-winter.html", "best-beaches-north-fuerteventura.html", "fuerteventura-in-january.html"]
+            "surf-lajares-winter.html", "best-beaches-north-fuerteventura.html", "fuerteventura-in-january.html",
+            "remote-work-fuerteventura-winter.html", "fuerteventura-in-february.html"]
 
 def url(lang, page):
     page = "" if page == "index.html" else page

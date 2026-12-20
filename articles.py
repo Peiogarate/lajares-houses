@@ -31,7 +31,7 @@ ARTICLES = [
     ("Do I need a car?", "Yes, we recommend it. The beaches and reefs are spread along the coast, and the track to the north shore is easier by car."),
     ("How far are the waves from the villas?", "El Cotillo's beaches are about 10 minutes by car from Lajares. The north shore track starts just outside the village."),
    ],
-   "cta": ("A base for the surf season", "Mali House and Dudi House: two villas with a heated pool and outdoor shower in Lajares, from €240 a night."),
+   "cta": ("A base for the surf season", "Mali House and Dudi House: two villas with a heated pool and outdoor shower in Lajares, from €250 a night."),
   },
   "es": {
    "title": "Surf en Lajares en invierno: spots, agua y consejos",
@@ -60,7 +60,7 @@ ARTICLES = [
     ("¿Necesito coche?", "Sí, lo recomendamos. Las playas y los arrecifes están repartidos por la costa, y la pista del norte es más cómoda en coche."),
     ("¿A qué distancia están las olas de las villas?", "Las playas de El Cotillo están a unos 10 minutos en coche de Lajares. La pista de la costa norte sale justo a las afueras del pueblo."),
    ],
-   "cta": ("Tu base para la temporada de surf", "Mali House y Dudi House: dos villas con piscina climatizada y ducha exterior en Lajares, desde 240 € la noche."),
+   "cta": ("Tu base para la temporada de surf", "Mali House y Dudi House: dos villas con piscina climatizada y ducha exterior en Lajares, desde 250 € la noche."),
   },
  },
  {
@@ -89,7 +89,7 @@ ARTICLES = [
     ("Is El Cotillo good for children?", "Yes: the lagoons north of the village are calm and shallow, especially at low tide."),
     ("Where is the best sunset?", "From the old tower above the harbour, or from the long beaches south of the village."),
    ],
-   "cta": ("Stay ten minutes away", "Mali House and Dudi House: two villas with a heated pool in Lajares, from €240 a night."),
+   "cta": ("Stay ten minutes away", "Mali House and Dudi House: two villas with a heated pool in Lajares, from €250 a night."),
   },
   "es": {
    "title": "Qué hacer en El Cotillo: lagos, playas y atardeceres",
@@ -115,7 +115,7 @@ ARTICLES = [
     ("¿El Cotillo es bueno para ir con niños?", "Sí: los lagos al norte del pueblo son tranquilos y poco profundos, sobre todo con marea baja."),
     ("¿Dónde se ve el mejor atardecer?", "Desde la torre sobre el puerto, o desde las playas largas al sur del pueblo."),
    ],
-   "cta": ("Quédate a diez minutos", "Mali House y Dudi House: dos villas con piscina climatizada en Lajares, desde 240 € la noche."),
+   "cta": ("Quédate a diez minutos", "Mali House y Dudi House: dos villas con piscina climatizada en Lajares, desde 250 € la noche."),
   },
  },
  {
@@ -143,7 +143,7 @@ ARTICLES = [
     ("Does it rain in January?", "Not much. Most days are dry and sunny, with some cloudy or windy days."),
     ("Do I need a car?", "We recommend it: the beaches, the volcano and the ferry to Lobos are spread around the north."),
    ],
-   "cta": ("Swap the grey for this", "Mali House and Dudi House: two villas with a heated pool in Lajares, from €240 a night."),
+   "cta": ("Swap the grey for this", "Mali House and Dudi House: two villas with a heated pool in Lajares, from €250 a night."),
   },
   "es": {
    "title": "Fuerteventura en enero: tiempo, qué llevar y qué hacer",
@@ -168,7 +168,7 @@ ARTICLES = [
     ("¿Llueve en enero?", "Poco. La mayoría de los días son secos y soleados, con algún día nublado o de viento."),
     ("¿Necesito coche?", "Lo recomendamos: las playas, el volcán y el ferry a Lobos están repartidos por el norte."),
    ],
-   "cta": ("Cambia el gris por esto", "Mali House y Dudi House: dos villas con piscina climatizada en Lajares, desde 240 € la noche."),
+   "cta": ("Cambia el gris por esto", "Mali House y Dudi House: dos villas con piscina climatizada en Lajares, desde 250 € la noche."),
   },
  },
 ]
@@ -178,3 +178,6 @@ ARTICLES += MORE
 
 from articles_seo import SEO
 ARTICLES += SEO
+
+from articles_new import NEW
+ARTICLES += NEW

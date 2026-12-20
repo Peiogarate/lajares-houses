@@ -75,7 +75,7 @@ DE = {
  "heated pool": "beheizter Pool",
  "From": "Ab",
  "/ night": "/ Nacht",
- "Up to 4 guests: about 60 € per person": "Bis zu 4 Gäste: etwa 60 € pro Person",
+ "Up to 4 guests: about 62 € per person": "Bis zu 4 Gäste: etwa 62 € pro Person",
  "Porch, barbecue and private solarium": "Veranda, Grill und privates Sonnendeck",
  "Fully equipped kitchen and laundry": "Voll ausgestattete Küche und Waschbereich",
  "Outdoor shower after the beach": "Außendusche nach dem Strand",
@@ -84,7 +84,7 @@ DE = {
  "Discover Mali House": "Mali House entdecken",
  "Family villa · heated pool · inner courtyard": "Familienvilla · beheizter Pool · Innenhof",
  "For families and groups of up to six: three bedrooms (one with a double bed, two with twin beds), a large open-plan living space and a terrace around the pool. The lava-stone courtyard gives you shade and quiet when the afternoon wind picks up.": "Für Familien und Gruppen bis zu sechs Personen: drei Schlafzimmer (eins mit Doppelbett, zwei mit je zwei Einzelbetten), ein großer offener Wohnbereich und eine Terrasse rund um den Pool. Der Innenhof aus Lavastein spendet Schatten und Ruhe, wenn der Nachmittagswind auffrischt.",
- "Up to 6 guests: about 40 € per person": "Bis zu 6 Gäste: etwa 40 € pro Person",
+ "Up to 6 guests: about 42 € per person": "Bis zu 6 Gäste: etwa 42 € pro Person",
  "Large terrace with solarium": "Große Terrasse mit Sonnendeck",
  "Private inner courtyard": "Privater Innenhof",
  "Open-plan kitchen, living and dining": "Offene Küche mit Wohn- und Essbereich",
@@ -211,7 +211,7 @@ DE = {
  "Borja replies within 24 h.": "Borja antwortet innerhalb von 24 h.",
  "Phone": "Telefon",
  "Address": "Adresse",
- "From 240 €": "Ab 240 €",
+ "From 250 €": "Ab 250 €",
  "/ night · ★ 4.94": "/ Nacht · ★ 4.94",
  "Holiday villas with heated pool in Lajares, north Fuerteventura. Book direct with the owners.": "Ferienvillen mit beheiztem Pool in Lajares, im Norden Fuerteventuras. Direkt bei den Eigentümern buchen.",
  "Discover": "Entdecken",
@@ -277,7 +277,7 @@ DE = {
  "Superhost on Airbnb with 8 years of experience. Guests highlight his local tips and his quick, friendly replies throughout their stay.": "Superhost auf Airbnb mit 8 Jahren Erfahrung. Gäste loben seine Tipps vor Ort und seine schnellen, freundlichen Antworten während des ganzen Aufenthalts.",
  "from": "ab",
  "Split between 4:": "Geteilt durch 4:",
- "about 60 € per person": "etwa 60 € pro Person",
+ "about 62 € per person": "etwa 62 € pro Person",
  "a night": "pro Nacht",
  "86 reviews": "86 Bewertungen",
  "Check-in 16:00 · check-out 10:00 · flexible": "Check-in 16:00 · Check-out 10:00 · flexibel",
@@ -379,7 +379,7 @@ DE = {
  "It has three bedrooms (one with a double bed, two with twin beds) and two full bathrooms, a generous open-plan living and dining area and a modern, fully equipped kitchen. It's ideal for families or groups of friends travelling together.": "Es hat drei Schlafzimmer (eins mit Doppelbett, zwei mit je zwei Einzelbetten) und zwei vollständige Badezimmer, einen großzügigen offenen Wohn- und Essbereich und eine moderne, voll ausgestattete Küche. Ideal für Familien oder Freundesgruppen, die zusammen reisen.",
  "Outside there is a covered terrace with sun loungers, a charcoal barbecue and an outdoor dining table. Lajares village, with its cafés, bakeries, supermarket and Saturday craft market, is a short walk away; El Cotillo's beaches are about 10 minutes by car and Corralejo about 15. Guests rate Dudi House 4.95 out of 5 on Airbnb, where it is a Guest Favourite.": "Draußen gibt es eine überdachte Terrasse mit Sonnenliegen, einen Holzkohlegrill und einen Esstisch im Freien. Das Dorf Lajares mit seinen Cafés, Bäckereien, dem Supermarkt und dem Kunsthandwerkermarkt am Samstag ist nur einen kurzen Spaziergang entfernt; die Strände von El Cotillo liegen etwa 10 Autominuten entfernt, Corralejo etwa 15. Gäste bewerten Dudi House auf Airbnb mit 4.95 von 5, dort ist es ein Gäste-Favorit.",
  "Split between 6:": "Geteilt durch 6:",
- "about 40 € per person": "etwa 40 € pro Person",
+ "about 42 € per person": "etwa 42 € pro Person",
  "75 reviews": "75 Bewertungen",
  "Dudi House is on Calle la Costilla in Lajares, a peaceful residential area a short walk from the village centre.": "Dudi House liegt in der Calle la Costilla in Lajares, einer ruhigen Wohngegend nur einen kurzen Spaziergang vom Dorfzentrum entfernt.",
  "75 reviews · one of the best-rated homes on Airbnb": "75 Bewertungen · eines der bestbewerteten Häuser auf Airbnb",
@@ -434,7 +434,7 @@ DE = {
  "With kids": "Mit Kindern",
  "These are the ten places I send every guest to. A couple are famous; most are just down the track. — Borja": "Das sind die zehn Orte, zu denen ich jeden Gast schicke. Ein paar sind berühmt, die meisten liegen gleich am Ende der Piste. — Borja",
  "Base yourself in Lajares": "Wohne in Lajares",
- "Mali House and Dudi House, two villas with a heated pool, from 240 € a night.": "Mali House und Dudi House, zwei Villen mit beheiztem Pool, ab 240 € pro Nacht.",
+ "Mali House and Dudi House, two villas with a heated pool, from 250 € a night.": "Mali House und Dudi House, zwei Villen mit beheiztem Pool, ab 250 € pro Nacht.",
  "See the houses": "Die Häuser ansehen",
  "Calderón Hondo volcano": "Vulkan Calderón Hondo",
  "One of the island's best short hikes starts right by the village. Follow the trail through the lava fields up to the rim of the crater and look straight down into it. Watch out for the friendly Barbary ground squirrels.": "Eine der schönsten kurzen Wanderungen der Insel beginnt direkt am Dorf. Folge dem Weg durch die Lavafelder bis zum Kraterrand und schau direkt hinein. Achte auf die zutraulichen Atlashörnchen.",
@@ -528,10 +528,10 @@ DE.update({
  "Surf in winter": "Surfen im Winter",
  "Beaches of the north": "Strände im Norden",
  "Fuerteventura in January": "Fuerteventura im Januar",
- "Mali House and Dudi House: two villas with a heated pool in Lajares, from €240 a night.":
-  "Mali House und Dudi House: zwei Villen mit beheiztem Pool in Lajares, ab 240 € pro Nacht.",
- "Mali House and Dudi House: two villas with a heated pool and outdoor shower in Lajares, from €240 a night.":
-  "Mali House und Dudi House: zwei Villen mit beheiztem Pool und Außendusche in Lajares, ab 240 € pro Nacht.",
+ "Mali House and Dudi House: two villas with a heated pool in Lajares, from €250 a night.":
+  "Mali House und Dudi House: zwei Villen mit beheiztem Pool in Lajares, ab 250 € pro Nacht.",
+ "Mali House and Dudi House: two villas with a heated pool and outdoor shower in Lajares, from €250 a night.":
+  "Mali House und Dudi House: zwei Villen mit beheiztem Pool und Außendusche in Lajares, ab 250 € pro Nacht.",
 
  # surf-lajares-winter.html
  "Surfing in Lajares in winter: spots, water and tips": "Surfen in Lajares im Winter: Spots, Wasser und Tipps",
@@ -667,3 +667,79 @@ DE.update({
   "Wir empfehlen es: Die Strände, der Vulkan und die Fähre nach Lobos liegen verteilt im Norden.",
  "★ 4.94 from 161 guests on Airbnb · Superhost for 8 years": "★ 4.94 von 161 Gästen auf Airbnb · seit 8 Jahren Superhost",
 })
+
+# --- Artikel auf Deutsch (20 dic 2026): remote-work-fuerteventura-winter, fuerteventura-in-february ---
+def _de_new():
+    from articles_new import NEW
+    de = [
+     "Remote arbeiten auf Fuerteventura im Winter: ein praktischer Leitfaden",
+     "Im Winter remote arbeiten aus Lajares im Norden Fuerteventuras: Zeitzone, das Wetter im Durchschnitt, Schreibtisch und gutes WLAN, wie ein Arbeitstag aussieht und wie lange man bleibt.",
+     "Remote arbeiten", "Remote arbeiten",
+     "Remote arbeiten auf Fuerteventura im Winter",
+     "Immer mehr unserer Gäste bringen einen Laptop mit. Sie arbeiten morgens, surfen oder schwimmen mittags und beenden den Tag auf der Terrasse. Das erzählen wir ihnen über das Arbeiten in Lajares zwischen November und April.",
+     "Die Zeitzone ist einfach",
+     "Die Kanaren haben dieselbe Uhrzeit wie Großbritannien, Irland und Portugal und sind Deutschland, Spanien und den meisten Ländern Mitteleuropas eine Stunde zurück. Ein Meeting um 9:00 Uhr in Berlin ist hier um 8:00 Uhr, ein normaler Arbeitstag passt also ohne frühen Wecker oder späte Anrufe.",
+     "Der Flughafen Fuerteventura hat Direktflüge aus vielen europäischen Städten, und Lajares liegt etwa 25 Autominuten vom Flughafen entfernt.",
+     "Das Winterwetter im Durchschnitt",
+     "Von Dezember bis März sind es nachmittags im Durchschnitt rund 20 bis 22 °C, abends etwa 14 bis 16 °C, und die meisten Tage sind sonnig und trocken. Genau darum geht es: Du arbeitest dieselben Stunden wie zu Hause, aber das Mittagessen ist draußen und der Abendspaziergang am Meer.",
+     "Der Atlantik hat im Winter etwa 18 bis 19 °C, gut zum Surfen im Neoprenanzug oder für ein kurzes Bad.",
+     "Schreibtisch und gutes WLAN",
+     "Unsere beiden Villen haben einen Schreibtisch und gutes WLAN, einen ruhigen Platz für Anrufe und einen großen Tisch, wenn ihr zu zweit arbeitet. Die Häuser sind ebenerdig, mit Türen zur Terrasse, die Pause ist also nur zehn Schritte entfernt.",
+     "Mali House bietet Platz für vier und passt zu einem Paar oder einer kleinen Familie. Dudi House bietet Platz für sechs, mit drei Schlafzimmern, sodass Freunde oder Kollegen jeweils ein eigenes Zimmer haben.",
+     "Bring einen Laptopständer und eine kleine Tastatur mit: Bei einem langen Aufenthalt wird jeder Tisch damit viel bequemer.",
+     "So sieht ein Arbeitstag aus",
+     "Kaffee und E-Mails auf der Terrasse, konzentriertes Arbeiten bis zum Mittag, dann das Meer: Die Strände und Lagunen von El Cotillo sind etwa 10 Autominuten entfernt, und an der Nordküste gibt es Surfschulen für jedes Niveau. Zurück für den Nachmittag, und ein Bad im Pool, der das ganze Jahr beheizt ist, wenn der Laptop zugeht.",
+     "Beide Häuser liegen weniger als fünf Gehminuten vom Zentrum von Lajares entfernt, mit seinen Cafés und dem Markt am Samstag.",
+     "Wie lange bleiben?",
+     "Der Mindestaufenthalt beträgt fünf Nächte. Viele Remote-Arbeiter buchen zwei bis vier Wochen: lang genug, um eine Routine zu finden, und trotzdem bleiben Wochenenden für die Insel Lobos, die Dünen von Corralejo oder die Vulkanwanderung neben dem Dorf.",
+     "Für Aufenthalte von mehreren Wochen schick uns deine Daten über den Kalender, und wir antworten per E-Mail.",
+     "Unter der Woche ist es an den Stränden und Lagunen am ruhigsten.",
+     "In welcher Zeitzone liegt Fuerteventura?",
+     "Dieselbe wie Großbritannien, Irland und Portugal: eine Stunde hinter Deutschland, Spanien und den meisten Ländern Mitteleuropas.",
+     "Gibt es gutes Internet in den Villen?",
+     "Ja. Beide Villen haben einen Schreibtisch und gutes WLAN.",
+     "Brauche ich ein Auto, um von Lajares aus remote zu arbeiten?",
+     "Für das Dorf nicht, es liegt weniger als fünf Gehminuten von beiden Häusern entfernt. Für die Strände und den Rest des Nordens macht ein Auto vieles einfacher.",
+     "Wie lange ist der Mindestaufenthalt?",
+     "Fünf Nächte. Längere Aufenthalte von mehreren Wochen sind willkommen: Schick uns deine Daten.",
+     "Dein Schreibtisch für den Winter",
+     "Mali House und Dudi House: zwei Villen mit privatem Pool in Lajares, ab 250 € pro Nacht.",
+     "Fuerteventura im Februar: Wetter, Meer, Karneval und Ausflüge",
+     "Wie der Februar im Norden Fuerteventuras ist: tagsüber im Durchschnitt rund 21 °C, ein Meer um 18 °C, längere Abende, Karnevalszeit und wie du eine Woche von Lajares aus verbringst.",
+     "Fuerteventura im Februar", "Februar",
+     "Fuerteventura im Februar: Wetter, Meer und Pläne",
+     "Im Februar wird der Winter in den meisten Teilen Europas lang. Im Norden Fuerteventuras werden die Tage schon länger, die Wellen sind weiter gut und die Insel ist ruhig. Das erwartet dich.",
+     "Das Wetter im Februar im Durchschnitt",
+     "Nachmittags sind es im Durchschnitt rund 20 bis 22 °C, mit viel Sonne und sehr wenig Regen. Die Abende sind kühler, etwa 14 bis 16 °C, und der Wind lässt die Küste frischer wirken, eine leichte Jacke lohnt sich also.",
+     "Die Tage sind deutlich länger als im Dezember: Ende des Monats geht die Sonne gegen 19 Uhr über dem Atlantik unter.",
+     "Das Meer und der Pool",
+     "Im Februar ist der Atlantik am kühlsten, im Durchschnitt etwa 18 °C: gut zum Surfen im Neoprenanzug, etwas frisch für lange Bäder.",
+     "Unsere beiden Villen haben einen eigenen Pool, das ganze Jahr beheizt, das Morgenbad hängt also nicht vom Ozean ab.",
+     "Karnevalszeit",
+     "Karneval ist das große Fest der Kanaren, und die Orte der Insel feiern ihn im Februar oder Anfang März, jeder an eigenen Terminen, mit Umzügen, Musik und Kostümen. Schau vor der Reise ins lokale Programm, wenn du mitfeiern oder ihm ausweichen willst.",
+     "Abseits der Umzüge bleibt der Norden ruhig: Lajares ist ein Dorf, keine Ferienanlage.",
+     None,
+     "Wandere früh am Morgen auf den Calderón Hondo, den Vulkan neben Lajares. Bade bei Ebbe in den Lagunen von El Cotillo und schau den Surfern an der Nordküste zu, wo der Winterswell noch läuft. Nimm die Fähre von Corralejo zur Insel Lobos, spaziere durch die Dünen von Corralejo und verbring den Samstagvormittag auf dem Markt in Lajares.",
+     "Beide Häuser liegen weniger als fünf Gehminuten vom Dorfzentrum entfernt, zum Abendessen brauchst du also kein Auto.",
+     None,
+     "Ist der Februar eine gute Reisezeit für Fuerteventura?",
+     "Ja, wenn du milde Sonne statt Hitze suchst: tagsüber im Durchschnitt rund 21 °C, wenig Andrang und gute Wellen im Norden.",
+     "Ist das Meer im Februar warm genug zum Baden?",
+     "Es hat im Durchschnitt etwa 18 °C, also für ein kurzes Bad oder zum Surfen im Neoprenanzug. Der Pool der Villa ist die bequeme Lösung.",
+     "Wann ist Karneval auf Fuerteventura?",
+     "Meist im Februar oder Anfang März. Jeder Ort legt eigene Termine fest, schau also ins Programm für dein Reisejahr.",
+     "Februar, erledigt",
+     "Mali House und Dudi House: zwei Villen mit privatem Pool in Lajares, ab 250 € pro Nacht.",
+    ]
+    en = []
+    for a in NEW:
+        t = a["en"]
+        for k in ("title", "desc", "crumb", "big", "h1", "intro"): en.append(t[k])
+        for h, ps, img, tip in t["sections"]:
+            en.append(h); en += ps
+            if tip: en.append(tip)
+        for q, an in t["faq"]: en += [q, an]
+        en += list(t["cta"])
+    assert len(en) == len(de), (len(en), len(de))
+    return {e: d for e, d in zip(en, de) if d}
+DE.update(_de_new())
