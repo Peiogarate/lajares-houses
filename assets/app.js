@@ -565,6 +565,21 @@
     if (mine && bc) bc.insertAdjacentHTML('afterbegin', `<p class="offer-card"><span class="offer-card__k">${offerTitle(mine)}</span>${t('offCard', mine.pct, fmt(mine.from, { day: 'numeric', month: 'long' }), fmt(addDays(parse(mine.to), -1), { day: 'numeric', month: 'long' }))}</p>`);
   }
 
+  /* house page: next free dates (and the offer, if any) right under the title, so visitors from ads see them first */
+  {
+    const h1 = $('.phead__h1'), hk = document.body.dataset.house;
+    if (h1 && HOUSES[hk] && hasData(hk)) {
+      let first = null;
+      for (let i = 0; i < 400 && !first; i++) { const a = iso(addDays(today, i)), b = iso(addDays(today, i + MIN_N)); if (rangeFree(hk, a, b)) first = a; }
+      if (first) {
+        const NX = { en: ['Next free dates', 'from'], es: ['Próximas fechas libres', 'desde el'], de: ['Nächste freie Termine', 'ab'] }[lang];
+        const off = OFFERS.find((x) => x.house === hk);
+        h1.insertAdjacentHTML('afterend', `<a class="next-free" href="#availability"><span class="next-free__k">${NX[0]}</span><span>${NX[1]} ${fmt(first, { day: 'numeric', month: 'long' })}</span>`
+          + (off ? `<b class="next-free__off">${offerTitle(off)} −${off.pct}%</b>` : '') + '</a>');
+      }
+    }
+  }
+
   /* ---------------- booking calendar ---------------- */
   const calBox = $('#calMonths');
   if (calBox) {

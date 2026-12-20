@@ -580,7 +580,7 @@ def write_photos_js():
     (ROOT / "assets" / "photos.js").write_text("window.PHOTOS = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 
 import tracking  # estadísticas: Cloudflare + Google Analytics con aviso de cookies
-TRACK_VER = "3"
+TRACK_VER = "4"
 
 if __name__ == "__main__":
     (ROOT / "assets" / "track.js").write_text(tracking.js_file(), encoding="utf-8")
