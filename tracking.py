@@ -13,7 +13,8 @@ Además (sin cookies, solo sessionStorage): se guarda de dónde llegó la visita
 (campo «arrived_from»), y el formulario de reserva lleva la pregunta opcional «How did you find us?» (campo «found_us»).
 """
 CF_TOKEN = "47bc05bffabb4cd8b58aab8c354cc7fa"          # Cloudflare Web Analytics -> el token del snippet (32 caracteres)
-GTM_ID = "GTM-PVRW95CD"  # etiqueta de Google creada en Analytics (envía a GA4 G-J19QYPJWVN)
+GTM_ID = "GTM-PVRW95CD"
+META_PIXEL_ID = ""   # Meta (Facebook/Instagram) píxel: pega aquí el número de Administrador de eventos. Vacío = no se carga.  # etiqueta de Google creada en Analytics (envía a GA4 G-J19QYPJWVN)
 
 TXT = {
  "en": {"t": "Cookies", "p": "We use analytics cookies to see which pages help guests choose a house. Only if you agree.",
@@ -47,7 +48,7 @@ def head(lang, js_url):
             + "})();</script>")
     if GTM_ID:
         t = TXT[lang]
-        out += (f'<script>window.LH_GTM="{GTM_ID}";window.LH_TXT={{t:"{t["t"]}",p:"{t["p"]}",ok:"{t["ok"]}",no:"{t["no"]}",set:"{t["set"]}"}};</script>'
+        out += (f'<script>window.LH_GTM="{GTM_ID}";window.LH_PIXEL="{META_PIXEL_ID}";window.LH_TXT={{t:"{t["t"]}",p:"{t["p"]}",ok:"{t["ok"]}",no:"{t["no"]}",set:"{t["set"]}"}};</script>'
                 f'<script defer src="{js_url}"></script>')
     return out
 
@@ -72,6 +73,12 @@ JS = r"""(() => {
     window.gtag('js', new Date());
     const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + ID;
     document.head.appendChild(s);
+    if (window.LH_PIXEL) {   // Meta pixel, same consent as Google
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+      s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', window.LH_PIXEL); window.fbq('track', 'PageView');
+    }
   };
   const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const set = (v) => { try { localStorage.setItem(KEY, v); } catch (e) { /* private mode */ } };
@@ -84,7 +91,12 @@ JS = r"""(() => {
     b.querySelector('[data-no]').onclick = () => { set('no'); b.remove(); };
     document.body.appendChild(b);
   };
-  const push = (event, data) => { if (get() === 'yes') window.gtag('event', event, data || {}); };
+  const FB = { booking_request: 'Lead', instagram_request: 'Contact', contact_click: 'Contact', select_dates: 'ViewContent', notify_request: 'Subscribe' };
+  const push = (event, data) => {
+    if (get() !== 'yes') return;
+    window.gtag('event', event, data || {});
+    if (window.fbq && FB[event]) window.fbq('track', FB[event], { content_name: (data && data.house) || undefined });
+  };
 
   // ---------- where the visit came from (AI assistants included) ----------
   const AI = [[/chatgpt|openai/i, 'ChatGPT'], [/perplexity/i, 'Perplexity'], [/gemini\.google|bard\.google/i, 'Gemini'],

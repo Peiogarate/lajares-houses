@@ -9,6 +9,12 @@
     window.gtag('js', new Date());
     const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + ID;
     document.head.appendChild(s);
+    if (window.LH_PIXEL) {   // Meta pixel, same consent as Google
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+      s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', window.LH_PIXEL); window.fbq('track', 'PageView');
+    }
   };
   const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const set = (v) => { try { localStorage.setItem(KEY, v); } catch (e) { /* private mode */ } };
@@ -21,7 +27,12 @@
     b.querySelector('[data-no]').onclick = () => { set('no'); b.remove(); };
     document.body.appendChild(b);
   };
-  const push = (event, data) => { if (get() === 'yes') window.gtag('event', event, data || {}); };
+  const FB = { booking_request: 'Lead', instagram_request: 'Contact', contact_click: 'Contact', select_dates: 'ViewContent', notify_request: 'Subscribe' };
+  const push = (event, data) => {
+    if (get() !== 'yes') return;
+    window.gtag('event', event, data || {});
+    if (window.fbq && FB[event]) window.fbq('track', FB[event], { content_name: (data && data.house) || undefined });
+  };
 
   // ---------- where the visit came from (AI assistants included) ----------
   const AI = [[/chatgpt|openai/i, 'ChatGPT'], [/perplexity/i, 'Perplexity'], [/gemini\.google|bard\.google/i, 'Gemini'],
