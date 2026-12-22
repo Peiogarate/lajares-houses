@@ -390,6 +390,8 @@ LLMS = """# Lajares Houses
 - [Home](https://lajareshouses.com/): both villas, reviews, availability, FAQ, contact
 - [Mali House](https://lajareshouses.com/mali-house.html): villa for 4 with heated saltwater pool
 - [Dudi House](https://lajareshouses.com/dudi-house.html): family villa for 6 with heated pool
+- [The Edition](https://lajareshouses.com/the-edition.html): lookbook of both villas with photos, a side-by-side comparison (guests, bedrooms, pool, best for) and a downloadable PDF
+- [Lookbook PDF](https://lajareshouses.com/lajares-houses-the-edition-lookbook.pdf): both villas room by room, plus a local map of the north
 - [Lajares guide](https://lajareshouses.com/lajares-guide.html): things to do in Lajares and the north of Fuerteventura
 - [Surfing in Lajares in winter](https://lajareshouses.com/surf-lajares-winter.html): swell season, water temperature, spots
 - [Things to do in El Cotillo](https://lajareshouses.com/things-to-do-el-cotillo.html): lagoons, beaches, tower, lighthouse
@@ -427,7 +429,7 @@ def run():
     (ROOT / "llms.txt").write_text(LLMS, encoding="utf-8")
     from articles import ARTICLES
     for lang in ("en", "es"):
-        for p in B.PAGES + [x["slug"] for x in ARTICLES]:      # content pages get the same look (colours, signature, phone bar)
+        for p in B.PAGES + ["the-edition.html"] + [x["slug"] for x in ARTICLES]:      # content pages get the same look (colours, signature, phone bar)
             B.build(p, lang); post(p, lang)
     print("  mejoras aplicadas (enhance.py)")
 
