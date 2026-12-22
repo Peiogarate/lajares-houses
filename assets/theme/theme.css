@@ -1,0 +1,261 @@
+/* generado por theme.py a partir de theme.src.css: no editar */
+:root{
+--paper:#F6F6F3; --sand:#ECEDE8; --sand-2:#E1E3DD;
+  --ink:#1D2328; --stone:#5B6369; --line:rgba(29,35,40,.14);
+  --teal:#1A5A8A; --teal-d:#164B73; --teal-soft:#E3ECF3;
+  --lava:#1D2328; --clay:#164B73; --picon:#1D2328;
+  --sun:#164B73; --sun-d:#123F61;
+  --serif:"Gloock", Georgia, "Times New Roman", serif;
+  --sans:"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"Hanken Grotesk", system-ui, sans-serif;
+  --hand:"Gloock", Georgia, serif;
+  --arch:clamp(110px,16vw,300px);
+  --text:#343B41;}
+html:root{
+--paper:#F6F6F3;--sand:#ECEDE8;--sand-2:#E1E3DD;--ink:#1D2328;--line:rgba(29,35,40,.14);--teal:#1A5A8A;--teal-d:#164B73;--lava:#1D2328;--sun:#164B73;--sun-d:#123F61;--picon:#1D2328}
+html:root body{
+background:var(--paper)!important;color:var(--ink);font:400 17.5px/1.7 var(--sans)!important;-webkit-font-smoothing:antialiased}
+html:root ::selection{
+background:#164B73;color:#fff}
+html:root :is(.hero__title,html:root .h2,html:root .h3,html:root .statement,html:root .contact__title,html:root .stat__n,html:root .loader__word,html:root .menu a,html:root .nav__logo-main,html:root .req__house,html:root .month__name,html:root .specs b,html:root .dist b,html:root summary,html:root .foot__logo,html:root .marquee__track,html:root .phead__h1,html:root .phead__title,html:root .tour__title,html:root .art__h,html:root .cta-row__t,html:root .other__name,html:root .bookcard__name,html:root .cmp__head th){
+font-family:var(--serif)!important;font-weight:400!important;letter-spacing:-.005em}
+html:root :is(.hero__title,html:root .h2,html:root .h3,html:root .statement,html:root .contact__title,html:root .stat__n,html:root .loader__word,html:root .menu a,html:root .nav__logo-main,html:root .req__house,html:root .month__name,html:root .specs b,html:root .dist b,html:root summary,html:root .foot__logo,html:root .marquee__track,html:root .cta-row__t) em{
+color:inherit!important;font-style:normal!important}
+html:root :is(.kicker,html:root .btn,html:root .link,html:root .nav__links a,html:root .house__tag,html:root .house__num,html:root .crumbs,html:root .side__h,html:root .contact__grid span,html:root .lang,html:root .loader__sub,html:root .nav__logo-sub,html:root .quick__field span,html:root .month__dow,html:root .req label span,html:root .req__dates span,html:root .specs span,html:root .stat__l){
+font-family:var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+html:root .h2{
+font-size:clamp(38px,5.2vw,74px)!important;line-height:1.04!important}
+html:root .h3{
+font-size:clamp(40px,4.4vw,64px)!important;line-height:1.02!important}
+html:root .statement{
+font-size:clamp(28px,3.4vw,48px)!important;line-height:1.2!important;color:var(--ink)}
+html:root .kicker{
+font:500 15px/1.3 var(--sans)!important;color:var(--teal-d)!important;margin-bottom:18px;gap:0}
+html:root .kicker::before{
+display:none!important}
+html:root .hero .kicker,html:root .contact .kicker,html:root .why .kicker{
+color:rgba(255,255,255,.86)!important}
+html:root .house__text>p:not(.house__tag),html:root .place__text>p:not(.kicker),html:root details p,html:root .overview__text p,html:root .art__txt p{
+color:var(--text)!important}
+html:root .btn{
+border-radius:4px!important;font:600 15px/1 var(--sans)!important;letter-spacing:.01em!important;text-transform:none!important;padding:18px 28px}
+html:root .btn--sm,html:root .btn--small{
+padding:13px 20px}
+html:root :is(.btn--teal,html:root .btn--dark,html:root .nav .btn--small,html:root .house__cta .btn--dark,html:root .bookcard .btn--teal,html:root .cmp__cta .btn){
+background:#164B73!important;color:#fff!important;box-shadow:none!important}
+html:root :is(.btn--teal,html:root .btn--dark,html:root .nav .btn--small,html:root .house__cta .btn--dark,html:root .bookcard .btn--teal,html:root .cmp__cta .btn):hover{
+background:#0F3A5B!important;transform:none!important}
+html:root .nav:not(.is-solid) .btn--small{
+background:#fff!important;color:#164B73!important;border:0!important;backdrop-filter:none}
+html:root .btn--ghost{
+border:1px solid var(--line)!important;background:transparent!important;color:inherit!important}
+html:root .link{
+font:600 15px/1 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--teal-d)}
+html:root .arrow{
+display:none}
+html:root a:focus-visible,html:root button:focus-visible,html:root select:focus-visible,html:root summary:focus-visible{
+outline:2px solid #164B73!important;outline-offset:3px}
+html:root .loader,html:root .sig-loader{
+background:var(--paper)!important;color:var(--ink)!important}
+html:root .loader__line{
+background:#164B73!important}
+html:root .nav{
+padding-top:20px;padding-bottom:20px}
+html:root .nav.is-solid{
+background:rgba(246,246,243,.94)!important;box-shadow:0 1px 0 var(--line)!important}
+html:root .nav__logo-main{
+font-size:28px!important}
+html:root .nav__logo-sub{
+font:500 13px/1 var(--sans)!important;opacity:.75}
+html:root .nav__links{
+gap:30px}
+html:root .nav__links a{
+font:500 15px/1 var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+html:root .lang{
+font:500 14px/1 var(--sans)!important}
+html:root .menu{
+background:var(--paper)!important;color:var(--ink)!important}
+html:root .menu-open .nav{
+color:var(--ink)!important}
+html:root .hero__shade{
+background:linear-gradient(180deg,rgba(16,24,32,.45) 0%,rgba(16,24,32,0) 30%,rgba(16,24,32,.05) 55%,rgba(16,24,32,.62) 100%)!important}
+html:root .hero__title{
+font-size:clamp(52px,7.6vw,124px)!important;line-height:.98!important;letter-spacing:-.015em!important;text-shadow:0 2px 30px rgba(0,0,0,.18)}
+html:root .hero__title em{
+color:#fff!important}
+html:root .hero__kicker{
+font:500 15px/1.3 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;opacity:.95}
+html:root .hero__lead{
+font-size:clamp(17px,1.35vw,20px);max-width:560px}
+html:root .quick{
+border-radius:6px!important;background:#fff!important;padding:6px!important;box-shadow:0 24px 60px -28px rgba(10,20,30,.55)!important}
+html:root .quick__field{
+border-right:1px solid var(--line)}
+html:root .quick__field span{
+font:500 13px/1 var(--sans)!important;color:var(--stone)!important;margin-bottom:6px}
+html:root .quick__field b{
+font-weight:500}
+html:root .hero__dots button{
+height:2px}
+html:root .house__img--main,html:root .pc:first-child,html:root .collage__item--big,html:root .ed-hero img,html:root .other__img,html:root .art-card__img{
+border-radius:var(--arch) var(--arch) 4px 4px!important;overflow:hidden}
+html:root .other__img,html:root .art-card__img{
+--arch:clamp(80px,9vw,170px)}
+html:root .house__img--main{
+clip-path:none!important;aspect-ratio:4/4.6!important}
+html:root .house__img--float{
+border:6px solid var(--paper)!important;border-radius:4px!important;box-shadow:0 30px 60px -32px rgba(10,20,30,.45)!important}
+html:root .place__img{
+height:min(74vh,720px)!important}
+html:root .pc,html:root .collage__item,html:root .gitem,html:root .gb__e,html:root .ex__card img{
+border-radius:4px!important}
+html:root .houses,html:root .intro,html:root .faq,html:root .cmp,html:root .explore,html:root .place,html:root .avail,html:root .overview,html:root .amenities,html:root .location,html:root .reviews{
+background:var(--paper)}
+html:root .faq,html:root .cmp,html:root .explore,html:root .reviews{
+background:var(--sand)!important}
+html:root .house__num{
+font:500 15px/1 var(--sans)!important;color:var(--stone)!important}
+html:root .house__tag{
+font:500 15px/1.4 var(--sans)!important;color:var(--stone)!important}
+html:root .specs{
+border-color:var(--line)!important}
+html:root .specs b{
+color:var(--ink)!important;font-size:36px!important}
+html:root .specs span{
+font-size:13px!important;color:var(--stone)!important}
+html:root .amen li::before{
+background:#164B73!important;width:6px!important;height:6px!important;border-radius:50%;top:.65em!important}
+html:root .stat__n{
+color:var(--ink)!important}
+html:root .stat__l{
+font-size:15px!important;color:var(--stone)!important}
+html:root .marquee{
+background:var(--paper)!important;color:var(--ink)!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+html:root .marquee__track{
+font-family:var(--serif)!important;font-style:normal!important;color:var(--ink)!important}
+html:root .marquee__track i{
+color:#164B73!important}
+html:root .why{
+background:#1D2328!important;color:#F6F6F3!important}
+html:root .why .h2 em{
+color:inherit!important}
+html:root .why__item{
+background:transparent!important;border:0!important;border-top:1px solid rgba(246,246,243,.18)!important;border-radius:0!important;padding-left:0!important}
+html:root .why__item p{
+color:rgba(246,246,243,.72)!important}
+html:root .dist b{
+color:var(--ink)!important}
+html:root .pc figcaption{
+font:400 22px/1.1 var(--serif)!important;font-style:normal!important}
+html:root summary::after{
+color:#164B73!important}
+html:root summary{
+font-size:clamp(21px,2.1vw,27px)!important}
+html:root .contact{
+background:#1D2328!important}
+html:root .contact__title{
+font-size:clamp(44px,6.4vw,98px)!important}
+html:root .contact__title em{
+color:inherit!important}
+html:root .contact__grid span{
+font:500 14px/1 var(--sans)!important;opacity:.6}
+html:root .contact__grid a:hover{
+color:#9CC3E3!important}
+html:root .foot{
+background:#161B1F!important}
+html:root .intro__seo a,html:root .overview__text a,html:root .art__txt a{
+color:#164B73!important}
+html:root .cmp__table{
+border-radius:6px!important;overflow:hidden;background:#fff!important;box-shadow:none!important;border:1px solid var(--line)}
+html:root .cmp__table thead th,html:root .cmp__head{
+background:#fff!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}
+html:root .cmp__table th,html:root .cmp__table td{
+border-color:var(--line)!important}
+html:root .rev{
+background:#fff!important;border:0!important;border-radius:6px!important;box-shadow:none!important}
+html:root .rev__stars{
+color:#164B73!important}
+html:root .cal,html:root .bookcard{
+border-radius:6px!important;background:#fff!important;box-shadow:0 1px 0 var(--line),0 24px 60px -40px rgba(10,20,30,.4)!important}
+html:root .month__name{
+font-size:24px!important}
+html:root .badge,html:root .hero [href*="availability"] span,html:root .ppp{
+border-radius:4px!important}
+html:root .phead__h1{
+font-family:var(--sans)!important;font-weight:500!important}
+html:root .subnav{
+background:rgba(246,246,243,.96)!important}
+html:root .art__n{
+color:#164B73!important;font-family:var(--serif)!important}
+html:root .art__tip{
+background:var(--teal-soft)!important;border-color:transparent!important;border-radius:6px}
+@media (max-width:760px){
+:root{
+--arch:clamp(90px,34vw,170px)}
+html:root .hero__title{
+font-size:min(48px,12vw)!important}
+html:root .quick{
+border-radius:6px!important}
+html:root .place__img{
+margin:0}
+}
+@media (prefers-reduced-motion:reduce){
+html:root .hero__slide{
+transition:none!important;transform:none!important}
+}
+html:root .kicker::after,html:root .kicker--center::after{
+display:none!important}
+html:root .reviews{
+background:var(--sand)!important;color:var(--ink)!important}
+html:root .reviews .h2,html:root .reviews .revs__sum{
+color:var(--ink)!important}
+html:root .revs__sum .ico{
+color:#164B73!important;fill:#164B73!important}
+html:root .gb__e{
+background:#fff!important;color:var(--ink)!important;border-radius:6px!important}
+html:root .gb__e blockquote{
+font:400 19px/1.5 var(--serif)!important}
+html:root .gb__e b{
+font:400 24px/1 var(--serif)!important;color:var(--ink)!important}
+html:root .gb__e span{
+font:500 13px/1.3 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--stone)!important}
+html:root .badge:empty{
+display:none!important}
+html:root .why .ico,html:root .why svg{
+color:#9CC3E3!important}
+html:root .offer-pill{
+background:#fff!important;color:#164B73!important;border-radius:4px!important;font:600 14px/1.2 var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+html:root .offer-pill__dot{
+background:#164B73!important}
+html:root .offer-flag{
+background:#fff!important;color:#164B73!important;border-radius:4px!important;font:600 13px/1 var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+html:root .offer-card{
+border-radius:6px!important;background:var(--teal-soft)!important;border-color:transparent!important;color:var(--ink)!important}
+html:root .day.is-offer:not(.is-start):not(.is-end):not(.is-range)::before{
+background:rgba(22,75,115,.10)!important}
+html:root .day.is-offer::after{
+color:#164B73!important}
+html:root .req__offer{
+background:var(--teal-soft)!important;border-color:transparent!important}
+html:root .offer-card__k{
+color:#164B73!important;font:600 13px/1 var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+html:root .req{
+border-radius:6px!important;background:#1D2328!important;color:#F6F6F3!important}
+html:root .req .btn--teal,html:root .req .btn--dark{
+background:#fff!important;color:#164B73!important}
+html:root .req__offer:empty{
+display:none!important}
+html:root .req .req__offer{
+background:rgba(156,195,227,.14)!important;color:#F6F6F3!important;border:1px solid rgba(156,195,227,.35)!important}
+html:root body *{
+text-transform:none!important}
+html:root :is(.subnav a,html:root .next-free,html:root .next-free span,html:root .bookcard__dates span,html:root .bookcard small,html:root .pull cite,html:root .pull figcaption,html:root .crumbs,html:root .wx__h,html:root .wx span,html:root .cal__sync,html:root .lg,html:root .trust li,html:root .foot,html:root .foot a,html:root .mbar,html:root .cmp__table td,html:root .ppp__per,html:root .rating__cat,html:root .tour__bar,html:root .art__n,html:root .gb__e span){
+letter-spacing:0!important}
+html:root .subnav a{
+font:500 15px/1 var(--sans)!important}
+html:root .next-free__off,html:root .lg--off{
+background:#164B73!important;color:#fff!important}
+html:root .pull,html:root .pull blockquote,html:root .pull p{
+font-style:normal!important}
+html:root .rev blockquote{
+font-style:normal!important}

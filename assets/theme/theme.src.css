@@ -1,0 +1,177 @@
+/* ============================================================
+   TEMA A · «CAL»
+   Blanco de cal, basalto y azul Atlántico. Fotos con arco canario.
+   Gloock (titulares) + Hanken Grotesk (texto). Sin mayúsculas de adorno.
+   theme.py antepone «html:root» a cada selector (gana a las capas antiguas).
+   ============================================================ */
+:root{
+  --paper:#F6F6F3; --sand:#ECEDE8; --sand-2:#E1E3DD;
+  --ink:#1D2328; --stone:#5B6369; --line:rgba(29,35,40,.14);
+  --teal:#1A5A8A; --teal-d:#164B73; --teal-soft:#E3ECF3;
+  --lava:#1D2328; --clay:#164B73; --picon:#1D2328;
+  --sun:#164B73; --sun-d:#123F61;
+  --serif:"Gloock", Georgia, "Times New Roman", serif;
+  --sans:"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"Hanken Grotesk", system-ui, sans-serif;
+  --hand:"Gloock", Georgia, serif;
+  --arch:clamp(110px,16vw,300px);
+  --text:#343B41;
+}
+html{--paper:#F6F6F3;--sand:#ECEDE8;--sand-2:#E1E3DD;--ink:#1D2328;--line:rgba(29,35,40,.14);--teal:#1A5A8A;--teal-d:#164B73;--lava:#1D2328;--sun:#164B73;--sun-d:#123F61;--picon:#1D2328}
+body{background:var(--paper)!important;color:var(--ink);font:400 17.5px/1.7 var(--sans)!important;-webkit-font-smoothing:antialiased}
+::selection{background:#164B73;color:#fff}
+
+/* ---------- type: one serif voice for titles, calm sans for everything else ---------- */
+:is(.hero__title,.h2,.h3,.statement,.contact__title,.stat__n,.loader__word,.menu a,.nav__logo-main,.req__house,.month__name,.specs b,.dist b,summary,.foot__logo,.marquee__track,.phead__h1,.phead__title,.tour__title,.art__h,.cta-row__t,.other__name,.bookcard__name,.cmp__head th){font-family:var(--serif)!important;font-weight:400!important;letter-spacing:-.005em}
+:is(.hero__title,.h2,.h3,.statement,.contact__title,.stat__n,.loader__word,.menu a,.nav__logo-main,.req__house,.month__name,.specs b,.dist b,summary,.foot__logo,.marquee__track,.cta-row__t) em{color:inherit!important;font-style:normal!important}
+:is(.kicker,.btn,.link,.nav__links a,.house__tag,.house__num,.crumbs,.side__h,.contact__grid span,.lang,.loader__sub,.nav__logo-sub,.quick__field span,.month__dow,.req label span,.req__dates span,.specs span,.stat__l){font-family:var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+.h2{font-size:clamp(38px,5.2vw,74px)!important;line-height:1.04!important}
+.h3{font-size:clamp(40px,4.4vw,64px)!important;line-height:1.02!important}
+.statement{font-size:clamp(28px,3.4vw,48px)!important;line-height:1.2!important;color:var(--ink)}
+.kicker{font:500 15px/1.3 var(--sans)!important;color:var(--teal-d)!important;margin-bottom:18px;gap:0}
+.kicker::before{display:none!important}
+.hero .kicker,.contact .kicker,.why .kicker{color:rgba(255,255,255,.86)!important}
+.house__text>p:not(.house__tag),.place__text>p:not(.kicker),details p,.overview__text p,.art__txt p{color:var(--text)!important}
+
+/* ---------- buttons: quiet rectangles in Atlantic blue ---------- */
+.btn{border-radius:4px!important;font:600 15px/1 var(--sans)!important;letter-spacing:.01em!important;text-transform:none!important;padding:18px 28px}
+.btn--sm,.btn--small{padding:13px 20px}
+:is(.btn--teal,.btn--dark,.nav .btn--small,.house__cta .btn--dark,.bookcard .btn--teal,.cmp__cta .btn){background:#164B73!important;color:#fff!important;box-shadow:none!important}
+:is(.btn--teal,.btn--dark,.nav .btn--small,.house__cta .btn--dark,.bookcard .btn--teal,.cmp__cta .btn):hover{background:#0F3A5B!important;transform:none!important}
+.nav:not(.is-solid) .btn--small{background:#fff!important;color:#164B73!important;border:0!important;backdrop-filter:none}
+.btn--ghost{border:1px solid var(--line)!important;background:transparent!important;color:inherit!important}
+.link{font:600 15px/1 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--teal-d)}
+.arrow{display:none}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #164B73!important;outline-offset:3px}
+
+/* ---------- loader: a white wall, nothing else ---------- */
+.loader,.sig-loader{background:var(--paper)!important;color:var(--ink)!important}
+.loader__line{background:#164B73!important}
+
+/* ---------- nav ---------- */
+.nav{padding-top:20px;padding-bottom:20px}
+.nav.is-solid{background:rgba(246,246,243,.94)!important;box-shadow:0 1px 0 var(--line)!important}
+.nav__logo-main{font-size:28px!important}
+.nav__logo-sub{font:500 13px/1 var(--sans)!important;opacity:.75}
+.nav__links{gap:30px}
+.nav__links a{font:500 15px/1 var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+.lang{font:500 14px/1 var(--sans)!important}
+.menu{background:var(--paper)!important;color:var(--ink)!important}
+.menu-open .nav{color:var(--ink)!important}
+
+/* ---------- hero: the photo, a white arch of text, the search ---------- */
+.hero__shade{background:linear-gradient(180deg,rgba(16,24,32,.45) 0%,rgba(16,24,32,0) 30%,rgba(16,24,32,.05) 55%,rgba(16,24,32,.62) 100%)!important}
+.hero__title{font-size:clamp(52px,7.6vw,124px)!important;line-height:.98!important;letter-spacing:-.015em!important;text-shadow:0 2px 30px rgba(0,0,0,.18)}
+.hero__title em{color:#fff!important}
+.hero__kicker{font:500 15px/1.3 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;opacity:.95}
+.hero__lead{font-size:clamp(17px,1.35vw,20px);max-width:560px}
+.quick{border-radius:6px!important;background:#fff!important;padding:6px!important;box-shadow:0 24px 60px -28px rgba(10,20,30,.55)!important}
+.quick__field{border-right:1px solid var(--line)}
+.quick__field span{font:500 13px/1 var(--sans)!important;color:var(--stone)!important;margin-bottom:6px}
+.quick__field b{font-weight:500}
+.hero__dots button{height:2px}
+
+/* ---------- the signature: Canarian arches on the big photos ---------- */
+.house__img--main,.pc:first-child,.collage__item--big,.ed-hero img,.other__img,.art-card__img{border-radius:var(--arch) var(--arch) 4px 4px!important;overflow:hidden}
+.other__img,.art-card__img{--arch:clamp(80px,9vw,170px)}
+.house__img--main{clip-path:none!important;aspect-ratio:4/4.6!important}
+.house__img--float{border:6px solid var(--paper)!important;border-radius:4px!important;box-shadow:0 30px 60px -32px rgba(10,20,30,.45)!important}
+.place__img{height:min(74vh,720px)!important}
+.pc,.collage__item,.gitem,.gb__e,.ex__card img{border-radius:4px!important}
+
+/* ---------- sections ---------- */
+.houses,.intro,.faq,.cmp,.explore,.place,.avail,.overview,.amenities,.location,.reviews{background:var(--paper)}
+.faq,.cmp,.explore,.reviews{background:var(--sand)!important}
+.house__num{font:500 15px/1 var(--sans)!important;color:var(--stone)!important}
+.house__tag{font:500 15px/1.4 var(--sans)!important;color:var(--stone)!important}
+.specs{border-color:var(--line)!important}
+.specs b{color:var(--ink)!important;font-size:36px!important}
+.specs span{font-size:13px!important;color:var(--stone)!important}
+.amen li::before{background:#164B73!important;width:6px!important;height:6px!important;border-radius:50%;top:.65em!important}
+.stat__n{color:var(--ink)!important}
+.stat__l{font-size:15px!important;color:var(--stone)!important}
+.marquee{background:var(--paper)!important;color:var(--ink)!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.marquee__track{font-family:var(--serif)!important;font-style:normal!important;color:var(--ink)!important}
+.marquee__track i{color:#164B73!important}
+.why{background:#1D2328!important;color:#F6F6F3!important}
+.why .h2 em{color:inherit!important}
+.why__item{background:transparent!important;border:0!important;border-top:1px solid rgba(246,246,243,.18)!important;border-radius:0!important;padding-left:0!important}
+.why__item p{color:rgba(246,246,243,.72)!important}
+.dist b{color:var(--ink)!important}
+.pc figcaption{font:400 22px/1.1 var(--serif)!important;font-style:normal!important}
+summary::after{color:#164B73!important}
+summary{font-size:clamp(21px,2.1vw,27px)!important}
+.contact{background:#1D2328!important}
+.contact__title{font-size:clamp(44px,6.4vw,98px)!important}
+.contact__title em{color:inherit!important}
+.contact__grid span{font:500 14px/1 var(--sans)!important;opacity:.6}
+.contact__grid a:hover{color:#9CC3E3!important}
+.foot{background:#161B1F!important}
+.intro__seo a,.overview__text a,.art__txt a{color:#164B73!important}
+
+/* compare table: a spec sheet, not a dark slab */
+.cmp__table{border-radius:6px!important;overflow:hidden;background:#fff!important;box-shadow:none!important;border:1px solid var(--line)}
+.cmp__table thead th,.cmp__head{background:#fff!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}
+.cmp__table th,.cmp__table td{border-color:var(--line)!important}
+
+/* reviews */
+.rev{background:#fff!important;border:0!important;border-radius:6px!important;box-shadow:none!important}
+.rev__stars{color:#164B73!important}
+
+/* calendar + booking */
+.cal,.bookcard{border-radius:6px!important;background:#fff!important;box-shadow:0 1px 0 var(--line),0 24px 60px -40px rgba(10,20,30,.4)!important}
+.month__name{font-size:24px!important}
+
+/* offers / badges */
+.badge,.hero [href*="availability"] span,.ppp{border-radius:4px!important}
+
+/* house pages */
+.phead__h1{font-family:var(--sans)!important;font-weight:500!important}
+.subnav{background:rgba(246,246,243,.96)!important}
+
+/* articles */
+.art__n{color:#164B73!important;font-family:var(--serif)!important}
+.art__tip{background:var(--teal-soft)!important;border-color:transparent!important;border-radius:6px}
+
+@media (max-width:760px){
+  :root{--arch:clamp(90px,34vw,170px)}
+  .hero__title{font-size:min(48px,12vw)!important}
+  .quick{border-radius:6px!important}
+  .place__img{margin:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero__slide{transition:none!important;transform:none!important}
+}
+
+/* ---------- fixes after the first look ---------- */
+.kicker::after,.kicker--center::after{display:none!important}
+.reviews{background:var(--sand)!important;color:var(--ink)!important}
+.reviews .h2,.reviews .revs__sum{color:var(--ink)!important}
+.revs__sum .ico{color:#164B73!important;fill:#164B73!important}
+.gb__e{background:#fff!important;color:var(--ink)!important;border-radius:6px!important}
+.gb__e blockquote{font:400 19px/1.5 var(--serif)!important}
+.gb__e b{font:400 24px/1 var(--serif)!important;color:var(--ink)!important}
+.gb__e span{font:500 13px/1.3 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--stone)!important}
+.badge:empty{display:none!important}
+.why .ico,.why svg{color:#9CC3E3!important}
+/* offers: white tags with Atlantic text, not yellow */
+.offer-pill{background:#fff!important;color:#164B73!important;border-radius:4px!important;font:600 14px/1.2 var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+.offer-pill__dot{background:#164B73!important}
+.offer-flag{background:#fff!important;color:#164B73!important;border-radius:4px!important;font:600 13px/1 var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+.offer-card{border-radius:6px!important;background:var(--teal-soft)!important;border-color:transparent!important;color:var(--ink)!important}
+.day.is-offer:not(.is-start):not(.is-end):not(.is-range)::before{background:rgba(22,75,115,.10)!important}
+.day.is-offer::after{color:#164B73!important}
+.req__offer{background:var(--teal-soft)!important;border-color:transparent!important}
+.offer-card__k{color:#164B73!important;font:600 13px/1 var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+
+.req{border-radius:6px!important;background:#1D2328!important;color:#F6F6F3!important}
+.req .btn--teal,.req .btn--dark{background:#fff!important;color:#164B73!important}
+.req__offer:empty{display:none!important}
+.req .req__offer{background:rgba(156,195,227,.14)!important;color:#F6F6F3!important;border:1px solid rgba(156,195,227,.35)!important}
+/* no shouting anywhere: this theme never uses capitals as decoration */
+body *{text-transform:none!important}
+:is(.subnav a,.next-free,.next-free span,.bookcard__dates span,.bookcard small,.pull cite,.pull figcaption,.crumbs,.wx__h,.wx span,.cal__sync,.lg,.trust li,.foot,.foot a,.mbar,.cmp__table td,.ppp__per,.rating__cat,.tour__bar,.art__n,.gb__e span){letter-spacing:0!important}
+.subnav a{font:500 15px/1 var(--sans)!important}
+.next-free__off,.lg--off{background:#164B73!important;color:#fff!important}
+.pull,.pull blockquote,.pull p{font-style:normal!important}
+.rev blockquote{font-style:normal!important}

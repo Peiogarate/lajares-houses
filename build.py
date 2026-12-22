@@ -618,4 +618,5 @@ if __name__ == "__main__":
     import enhance; enhance.run()          # mejoras publicadas (antes prueba 3): textos, mapa, reservas, accesibilidad, SEO
     import build_de; build_de.run()        # version en aleman (de/) a partir de las paginas inglesas ya terminadas
     import webp; webp.run()                # fotos en WebP (los JPG se quedan para redes y Google)
+    import theme; theme.run()              # capa de diseño (assets/theme): solo fuentes y CSS, mismo HTML
     print("Listo.")
