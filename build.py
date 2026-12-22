@@ -574,7 +574,7 @@ def build_article(a, lang):
 
 def build_seo_files():
     today = date.today().isoformat()
-    pages = ["index.html"] + [h["page"] for h in HOUSES.values()] + ["lajares-guide.html"] + [a["slug"] for a in ARTICLES]
+    pages = ["index.html"] + [h["page"] for h in HOUSES.values()] + ["lajares-guide.html", "the-edition.html"] + [a["slug"] for a in ARTICLES]
     rows = []
     for p in pages:
         for lang in ("en", "es"):
@@ -609,6 +609,7 @@ if __name__ == "__main__":
         build_guide(lang)
         build_full(lang)
         for a in ARTICLES: build_article(a, lang)
+        import edition_web; edition_web.build_edition(lang)   # The Edition (lookbook page)
     base = "/" + SITE_URL.split("://", 1)[1].partition("/")[2].strip("/")
     base = base.rstrip("/") + "/"
     (ROOT / "404.html").write_text((TPL / "404.html").read_text(encoding="utf-8").replace("{{logo}}", LOGO).replace("{{base}}", base), encoding="utf-8")
