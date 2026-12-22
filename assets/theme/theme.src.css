@@ -175,3 +175,5 @@ body *{text-transform:none!important}
 .next-free__off,.lg--off{background:#164B73!important;color:#fff!important}
 .pull,.pull blockquote,.pull p{font-style:normal!important}
 .rev blockquote{font-style:normal!important}
+.art__txt p,.art__txt li{font-size:17px!important;line-height:1.72!important}
+@media (max-width:600px){.revs__sum{flex-wrap:wrap!important;gap:4px 10px!important;text-align:center}.revs__sum b{font-size:20px!important}}

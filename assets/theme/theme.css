@@ -259,3 +259,11 @@ html:root .pull,html:root .pull blockquote,html:root .pull p{
 font-style:normal!important}
 html:root .rev blockquote{
 font-style:normal!important}
+html:root .art__txt p,html:root .art__txt li{
+font-size:17px!important;line-height:1.72!important}
+@media (max-width:600px){
+html:root .revs__sum{
+flex-wrap:wrap!important;gap:4px 10px!important;text-align:center}
+html:root .revs__sum b{
+font-size:20px!important}
+}
