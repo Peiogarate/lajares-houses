@@ -544,10 +544,11 @@ def content_date(key, payload, first="2026-12-03"):
 def build_article(a, lang):
     page = a["slug"]; t = a[lang]; es = lang == "es"
     secs = []
-    for i, (h2, paras, img, tip) in enumerate(t["sections"]):
+    for i, sec in enumerate(t["sections"]):
+        h2, paras, img, tip = sec[:4]; alt = sec[4] if len(sec) > 4 else h2
         body = "".join(f"<p>{p}</p>" for p in paras) + (f'<p class="art__tip"><b>{"Consejo" if es else "Tip"}:</b> {tip}</p>' if tip else "")
         fig = (f'<figure class="art__fig rv"><img src="{{{{root}}}}{img}" srcset="{{{{root}}}}{img.replace(".jpg", "-sm.jpg")} 900w, {{{{root}}}}{img} 1800w" '
-               f'sizes="(max-width: 900px) 100vw, 50vw" alt="{h2}" loading="lazy"></figure>') if img else ""
+               f'sizes="(max-width: 900px) 100vw, 50vw" alt="{alt}" loading="lazy"></figure>') if img else ""
         secs.append(f'    <section class="art__sec{" art__sec--rev" if i % 2 else ""}{"" if img else " art__sec--text"}"><div class="wrap">'
                     f'<div class="art__txt rv"><span class="art__n">{i + 1:02d}</span><h2 class="art__h">{h2}</h2>{body}</div>{fig}</div></section>')
     faq = "\n".join(f'        <details class="art-faq__q rv"><summary>{q}</summary><p>{ans}</p></details>' for q, ans in t["faq"])

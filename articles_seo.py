@@ -192,7 +192,7 @@ SEO += [
       "Take water, sun cream and something for the wind."], "img/articles/beaches-sandprints.jpg", ""),
     ("A boat to Lobos and an easy volcano", [
       "Small ferries leave Corralejo for the islet of Lobos, a short crossing to a protected island with a calm bay and an easy walking path. Places are limited, so check the rules and book ahead.",
-      "Calderón Hondo, next to Lajares, is a walk most children used to walking can do: about two hours there and back, with a crater at the top."], "img/articles/calderon-view.jpg", ""),
+      "Calderón Hondo, next to Lajares, is a walk most children used to walking can do: about two hours there and back, with a crater at the top."], "img/articles/calderon-view.jpg", "", "Volcanoes in north Fuerteventura seen from the road"),
     ("Staying in Lajares with children", [
       "A house with a pool makes days easier: a swim before breakfast, a nap after lunch, and somewhere to be when the wind is up. In winter a heated pool is what makes the swimming possible every day.",
       "Dudi House sleeps 6 and has three bedrooms and a covered terrace; Mali House sleeps 4. If you travel with small children, write to us before booking and we will tell you exactly what the pool and garden are like."], "img/articles/january-pool.jpg", ""),
@@ -219,7 +219,7 @@ SEO += [
       "Lleva agua, crema y algo para el viento."], "img/articles/beaches-sandprints.jpg", ""),
     ("Un barco a Lobos y un volcán fácil", [
       "De Corralejo salen barcos pequeños al islote de Lobos, una travesía corta a una isla protegida con una bahía tranquila y un sendero fácil. Las plazas son limitadas: mira las normas y reserva con tiempo.",
-      "El Calderón Hondo, junto a Lajares, es un paseo que pueden hacer casi todos los niños acostumbrados a andar: unas dos horas ida y vuelta, con un cráter arriba."], "img/articles/calderon-view.jpg", ""),
+      "El Calderón Hondo, junto a Lajares, es un paseo que pueden hacer casi todos los niños acostumbrados a andar: unas dos horas ida y vuelta, con un cráter arriba."], "img/articles/calderon-view.jpg", "", "Volcanes del norte de Fuerteventura vistos desde la carretera"),
     ("Alojarse en Lajares con niños", [
       "Una casa con piscina facilita mucho los días: un baño antes del desayuno, la siesta después de comer y un sitio donde estar cuando sopla el viento. En invierno, que la piscina esté climatizada es lo que permite bañarse todos los días.",
       "Dudi House es para 6, con tres dormitorios y terraza cubierta; Mali House es para 4. Si viajas con niños pequeños, escríbenos antes de reservar y te contamos exactamente cómo son la piscina y el jardín."], "img/articles/january-pool.jpg", ""),

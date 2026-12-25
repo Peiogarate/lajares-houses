@@ -10,13 +10,13 @@ MORE = [
    "sections": [
     ("A volcano on the doorstep", [
       "Calderón Hondo is one of the cones of the volcanic chain that runs between Lajares and Corralejo. Its crater is deep and almost perfectly round, and from the rim you look straight down into it.",
-      "The landscape on the way up is pure Fuerteventura: dark lava fields, red and ochre slopes, and the Atlantic on the horizon."], "img/articles/calderon-cone.jpg", ""),
+      "The landscape on the way up is pure Fuerteventura: dark lava fields, red and ochre slopes, and the Atlantic on the horizon."], "img/articles/calderon-cone.jpg", "", "Volcanic cone beside the road in north Fuerteventura"),
     ("The walk", [
       "The path starts on the edge of Lajares and climbs gently across the lava field to the rim, where there is a small viewing platform over the crater. It is well trodden and easy to follow.",
       "At an easy pace, allow about two hours there and back, with time to stop at the top. It is a walk, not a climb: good shoes and a bit of patience on the loose stones are enough."], None, "Stay on the path: the lava field is fragile and the stones are sharp."),
     ("What you see from the top", [
       "On a clear day the view takes in the whole north: the chain of volcanoes, the dunes of Corralejo, the islet of Lobos and Lanzarote across the water. Down in the crater, the colours change with the light all day.",
-      "Keep an eye out for the Barbary ground squirrels that live among the rocks. They are used to walkers, but please don't feed them."], "img/articles/calderon-view.jpg", ""),
+      "Keep an eye out for the Barbary ground squirrels that live among the rocks. They are used to walkers, but please don't feed them."], "img/articles/calderon-view.jpg", "", "Volcanoes in north Fuerteventura seen from the road"),
     ("When to go and what to take", [
       "Early morning and the last hours before sunset are the best times: softer light, cooler air and fewer people. In the middle of the day there is no shade at all.",
       "Take water, sun cream, a hat and a windbreaker: the rim is exposed and the wind can be strong. Then come back for a swim in the heated pool."], None, "Go early or at sunset, and take water and a windbreaker."),
@@ -37,13 +37,13 @@ MORE = [
    "sections": [
     ("Un volcán en la puerta de casa", [
       "El Calderón Hondo es uno de los conos de la cadena volcánica que va de Lajares a Corralejo. Su cráter es profundo y casi perfectamente redondo, y desde el borde se ve hasta el fondo.",
-      "El paisaje de la subida es Fuerteventura en estado puro: campos de lava oscura, laderas rojas y ocres, y el Atlántico al fondo."], "img/articles/calderon-cone.jpg", ""),
+      "El paisaje de la subida es Fuerteventura en estado puro: campos de lava oscura, laderas rojas y ocres, y el Atlántico al fondo."], "img/articles/calderon-cone.jpg", "", "Cono volcánico junto a la carretera en el norte de Fuerteventura"),
     ("La ruta", [
       "El sendero sale de las afueras de Lajares y sube suavemente por el campo de lava hasta el borde, donde hay un pequeño mirador sobre el cráter. Está muy pisado y se sigue sin problema.",
       "A ritmo tranquilo, calcula unas dos horas ida y vuelta, con parada arriba. Es un paseo, no una escalada: basta con buen calzado y algo de paciencia con las piedras sueltas."], None, "No te salgas del camino: el campo de lava es frágil y las piedras cortan."),
     ("Qué se ve desde arriba", [
       "Con el día claro se ve todo el norte: la cadena de volcanes, las dunas de Corralejo, el islote de Lobos y Lanzarote al otro lado del mar. Dentro del cráter, los colores cambian con la luz durante todo el día.",
-      "Fíjate en las ardillas morunas que viven entre las rocas. Están acostumbradas a la gente, pero no les des de comer."], "img/articles/calderon-view.jpg", ""),
+      "Fíjate en las ardillas morunas que viven entre las rocas. Están acostumbradas a la gente, pero no les des de comer."], "img/articles/calderon-view.jpg", "", "Volcanes del norte de Fuerteventura vistos desde la carretera"),
     ("Cuándo ir y qué llevar", [
       "Primera hora de la mañana y las últimas horas antes del atardecer son los mejores momentos: luz más suave, menos calor y menos gente. A mediodía no hay ni una sombra.",
       "Lleva agua, crema solar, gorra y un cortavientos: el borde está expuesto y el viento puede ser fuerte. Y luego, a la piscina climatizada."], None, "Ve temprano o al atardecer, y lleva agua y un cortavientos."),
