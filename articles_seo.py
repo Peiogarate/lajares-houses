@@ -236,3 +236,63 @@ SEO += [
   },
  },
 ]
+
+SEO += [
+ {
+  "slug": "lajares-saturday-market.html", "hero": "img/articles/market-hero.jpg",
+  "en": {
+   "title": "Lajares Saturday market: when, where and how to walk there",
+   "desc": "The Saturday craft market in Lajares, Fuerteventura: when it opens, where it is, what you will find on the stalls, and the six-minute walk from our villas.",
+   "crumb": "Saturday market", "big": "Saturday market", "h1": "Lajares Saturday market: when, where and how to walk there",
+   "intro": "The Lajares craft market, the Mercado Artesanal, is held every Saturday morning in the village. Most guides give the hours as 10:00 to 14:00. From our villas it is about a six-minute walk, so you can leave the car at home.",
+   "sections": [
+    ("When and where", [
+      "The market is on Saturdays, in the morning, in the centre of Lajares. White tents go up in rows under the palms, with a banner that reads Mercado Artesanal Los Lajares.",
+      "Published times vary a little between guides (some say until 14:00, others until 15:00), so if you are coming late, check locally that day. Late morning is a good time: the stalls are all open and the sun is already warm."], "img/articles/market-stalls.jpg", "Go before noon: everything is open and the square is still relaxed.", "White market tents and stalls in the sun in Lajares"),
+    ("The walk from the villas", [
+      "On Saturday 26 December 2026 we filmed the whole walk from the villa to the market. We left at 11:18 and were at the stalls about six minutes later, at an easy pace, along the village streets and stone walls.",
+      "No car, no looking for parking. That is the whole point of staying in the village rather than on the outskirts."], "img/articles/market-walk.jpg", "", "Village street in Lajares on the walk to the market"),
+    ("What you find on the stalls", [
+      "It is a craft market, so most of what you see is handmade. When we went there was surf art with turquoise wave pieces, handmade bags and pouches, clothes on rails, and plenty of small things to take home.",
+      "The stalls change from week to week, which is part of the fun of going more than once during a stay."], "img/articles/market-surfart.jpg", "", "Surf art stall with turquoise wave pieces at the Lajares market"),
+    ("A Saturday plan", [
+      "Our favourite way to do it: an early surf check or a walk, breakfast in the sun, then the market late in the morning. Afterwards, the beaches of El Cotillo are about 10 minutes away by car.",
+      "Bring a bag for what you buy and some cash, just in case a stall does not take cards."], "img/articles/market-bags.jpg", "Bring a tote bag and some cash.", "Handmade bags and pouches at a stall in Lajares"),
+   ],
+   "faq": [
+    ("When is the Lajares market?", "Every Saturday morning. Most guides give 10:00 to 14:00; check locally if you plan to go late."),
+    ("Where is the market in Lajares?", "In the centre of the village, in rows of white tents under the palms."),
+    ("How far is the market from Lajares Houses?", "About six minutes on foot. We filmed the walk on 26 December 2026: out at 11:18, at the stalls around 11:24."),
+    ("What can you buy at the Lajares market?", "Handmade crafts: when we went there was surf art, handmade bags, clothes and small gifts. The stalls change from week to week."),
+   ],
+   "cta": ("Walk to the market on Saturday", "Mali House (sleeps 4) and Dudi House (sleeps 6): two villas with a heated pool in Lajares village, booked direct with the owners."),
+  },
+  "es": {
+   "title": "Mercadillo de Lajares: horario, dónde está y cómo ir andando",
+   "desc": "El mercadillo de artesanía de Lajares, Fuerteventura, los sábados: horario, dónde está, qué hay en los puestos y el paseo de seis minutos desde nuestras villas.",
+   "crumb": "Mercadillo", "big": "Mercadillo", "h1": "Mercadillo de Lajares: horario, dónde está y cómo ir andando",
+   "intro": "El mercadillo de artesanía de Lajares, el Mercado Artesanal, se monta cada sábado por la mañana en el pueblo. La mayoría de guías dan un horario de 10:00 a 14:00. Desde nuestras villas son unos seis minutos andando, así que puedes dejar el coche en casa.",
+   "sections": [
+    ("Cuándo y dónde", [
+      "El mercadillo es los sábados por la mañana, en el centro de Lajares. Las carpas blancas se colocan en filas bajo las palmeras, con una pancarta que dice Mercado Artesanal Los Lajares.",
+      "Los horarios publicados varían un poco según la guía (unas dicen hasta las 14:00, otras hasta las 15:00), así que si vas tarde, confírmalo allí ese día. A media mañana está todo abierto y el sol ya calienta."], "img/articles/market-stalls.jpg", "Ve antes del mediodía: está todo abierto y la plaza sigue tranquila.", "Carpas blancas y puestos al sol en el mercadillo de Lajares"),
+    ("El paseo desde las villas", [
+      "El sábado 26 de diciembre de 2026 grabamos el paseo entero desde la villa hasta el mercadillo. Salimos a las 11:18 y unos seis minutos después estábamos en los puestos, a paso tranquilo, por las calles y los muros de piedra del pueblo.",
+      "Sin coche y sin buscar aparcamiento. Esa es la gracia de alojarse dentro del pueblo y no en las afueras."], "img/articles/market-walk.jpg", "", "Calle de Lajares en el paseo hacia el mercadillo"),
+    ("Qué hay en los puestos", [
+      "Es un mercadillo de artesanía, así que casi todo está hecho a mano. Cuando fuimos había surf art con piezas de olas turquesa, bolsos y neceseres hechos a mano, ropa en burras y muchas cosas pequeñas para llevarte a casa.",
+      "Los puestos cambian de una semana a otra, y por eso merece la pena ir más de una vez durante la estancia."], "img/articles/market-surfart.jpg", "", "Puesto de surf art con piezas de olas turquesa en el mercadillo de Lajares"),
+    ("Un plan de sábado", [
+      "Nuestra forma favorita: mirar las olas o dar un paseo temprano, desayunar al sol y bajar al mercadillo a media mañana. Después, las playas de El Cotillo están a unos 10 minutos en coche.",
+      "Lleva una bolsa para lo que compres y algo de efectivo, por si algún puesto no acepta tarjeta."], "img/articles/market-bags.jpg", "Lleva una bolsa de tela y algo de efectivo.", "Bolsos y neceseres hechos a mano en un puesto de Lajares"),
+   ],
+   "faq": [
+    ("¿Cuándo es el mercadillo de Lajares?", "Todos los sábados por la mañana. La mayoría de guías dan de 10:00 a 14:00; confírmalo allí si vas tarde."),
+    ("¿Dónde está el mercadillo de Lajares?", "En el centro del pueblo, en filas de carpas blancas bajo las palmeras."),
+    ("¿A cuánto está el mercadillo de Lajares Houses?", "A unos seis minutos andando. Grabamos el paseo el 26 de diciembre de 2026: salida a las 11:18 y en los puestos hacia las 11:24."),
+    ("¿Qué se puede comprar en el mercadillo de Lajares?", "Artesanía: cuando fuimos había surf art, bolsos hechos a mano, ropa y regalos pequeños. Los puestos cambian cada semana."),
+   ],
+   "cta": ("Al mercadillo andando el sábado", "Mali House (4 personas) y Dudi House (6 personas): dos villas con piscina climatizada en el pueblo de Lajares, reserva directa con los dueños."),
+  },
+ },
+]

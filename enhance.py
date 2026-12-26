@@ -402,6 +402,7 @@ LLMS = """# Lajares Houses
 - [Where to stay in Lajares](https://lajareshouses.com/where-to-stay-in-lajares.html): an honest local guide to staying in Lajares
 - [Lajares vs Corralejo vs El Cotillo](https://lajareshouses.com/lajares-vs-corralejo-vs-el-cotillo.html): which base to choose in the north
 - [How to get to Lajares](https://lajareshouses.com/how-to-get-to-lajares.html): airport, ferry from Lanzarote, bus, car
+- [Lajares Saturday market](https://lajareshouses.com/lajares-saturday-market.html): when and where the craft market is, what's on the stalls, the six-minute walk from the villas
 - [North Fuerteventura with kids](https://lajareshouses.com/north-fuerteventura-with-kids.html): calm lagoons, dunes, Lobos, family tips
 - [Versión en español](https://lajareshouses.com/es/)
 - [Deutsche Version](https://lajareshouses.com/de/)
