@@ -23,9 +23,9 @@ P2["T"]["es"].update({"check": "Ver fechas libres", "cta_sub": "Sin comisiones �
 
 # ---------------------------------------------------------------- SEO: shorter titles / descriptions (50-60 / <=158 chars)
 META = {
- ("en", "index.html"): ("Heated pool villas in Lajares, Fuerteventura · Lajares Houses",
+ ("en", "index.html"): ("Villas in Lajares, Fuerteventura, with heated pool · Lajares Houses",
                         "Two villas with a private heated pool in Lajares, 10 min from El Cotillo's beaches. Mali House sleeps 4, Dudi House 6. ★4.94 · Book direct, no fees."),
- ("es", "index.html"): ("Villas con piscina climatizada en Lajares, Fuerteventura",
+ ("es", "index.html"): ("Villas en Lajares, Fuerteventura, con piscina climatizada",
                         "Dos villas con piscina privada climatizada en Lajares, a 10 min de las playas de El Cotillo. Mali House (4) y Dudi House (6). ★4,94 · Reserva directa."),
  ("en", "mali-house.html"): ("Mali House · Villa with heated pool for 4 in Lajares",
                              "2-bedroom villa for 4 with a private heated saltwater pool in Lajares, Fuerteventura. ★4.93 from 86 guests. Live calendar, book direct."),

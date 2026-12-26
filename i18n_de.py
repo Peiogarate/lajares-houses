@@ -38,7 +38,7 @@ DE = {
  "Close": "Schließen",
  "Previous": "Zurück",
  "Next": "Weiter",
- "Heated pool villas in Lajares, Fuerteventura · Lajares Houses": "Villen mit beheiztem Pool in Lajares, Fuerteventura · Lajares Houses",
+ "Villas in Lajares, Fuerteventura, with heated pool · Lajares Houses": "Villen in Lajares, Fuerteventura, mit beheiztem Pool · Lajares Houses",
  "Skip to content": "Zum Inhalt springen",
  "The houses": "Die Häuser",
  "Availability": "Verfügbarkeit",

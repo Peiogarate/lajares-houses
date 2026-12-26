@@ -3,10 +3,10 @@ MORE = [
  {
   "slug": "calderon-hondo-hike.html", "hero": "img/island/island-01.jpg",
   "en": {
-   "title": "Calderón Hondo: the volcano hike from Lajares",
+   "title": "Calderón Hondo hike from Lajares: trail, time and tips",
    "desc": "How to walk up Calderón Hondo, the volcano next to Lajares: where the path starts, how long it takes, what you see from the crater rim and tips for the best time to go.",
    "crumb": "Calderón Hondo", "big": "Calderón Hondo", "h1": "Calderón Hondo: the volcano hike from Lajares",
-   "intro": "From the terrace of our villas you can see the volcanoes that line up behind Lajares. The most famous of them, Calderón Hondo, is an easy walk from the village and one of the best short hikes on the island.",
+   "intro": "The Calderón Hondo trail starts on the edge of Lajares, is easy to moderate and takes about two hours there and back at an easy pace, with a stop at the top. It is one of the best short hikes on the island.",
    "sections": [
     ("A volcano on the doorstep", [
       "Calderón Hondo is one of the cones of the volcanic chain that runs between Lajares and Corralejo. Its crater is deep and almost perfectly round, and from the rim you look straight down into it.",
@@ -30,10 +30,10 @@ MORE = [
    "cta": ("Stay at the foot of the volcanoes", "Mali House and Dudi House: two villas with a heated pool in Lajares, from €250 a night."),
   },
   "es": {
-   "title": "Calderón Hondo: la ruta al volcán desde Lajares",
+   "title": "Ruta al volcán Calderón Hondo desde Lajares: sendero, tiempo y consejos",
    "desc": "Cómo subir al Calderón Hondo, el volcán junto a Lajares: dónde empieza el sendero, cuánto se tarda, qué se ve desde el borde del cráter y consejos para elegir la hora.",
    "crumb": "Calderón Hondo", "big": "Calderón Hondo", "h1": "Calderón Hondo: la ruta al volcán desde Lajares",
-   "intro": "Desde la terraza de nuestras villas se ven los volcanes que se alinean detrás de Lajares. El más famoso, el Calderón Hondo, está a un paseo del pueblo y es una de las mejores rutas cortas de la isla.",
+   "intro": "La ruta al Calderón Hondo sale del borde de Lajares, es fácil o moderada y lleva unas dos horas ida y vuelta a paso tranquilo, con parada arriba. Es una de las mejores rutas cortas de la isla.",
    "sections": [
     ("Un volcán en la puerta de casa", [
       "El Calderón Hondo es uno de los conos de la cadena volcánica que va de Lajares a Corralejo. Su cráter es profundo y casi perfectamente redondo, y desde el borde se ve hasta el fondo.",

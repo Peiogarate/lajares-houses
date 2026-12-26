@@ -141,6 +141,7 @@ SEO += [
       "When you book, we send you the exact location and directions."], "img/articles/cotillo-southbeach.jpg", ""),
    ],
    "faq": [
+    ("Are there flights to Lajares?", "Lajares has no airport. You fly into Fuerteventura airport (FUE), about 25 minutes away by car, or into Lanzarote (ACE) and take the ferry from Playa Blanca to Corralejo."),
     ("How far is Lajares from Fuerteventura airport?", "About 25 minutes by car."),
     ("Can I get to Lajares from Lanzarote?", "Yes: ferry from Playa Blanca to Corralejo (about 30 minutes), then about 15 minutes by car."),
     ("Do I need a car in Lajares?", "We recommend one. Buses exist but are not frequent, and the beaches are spread around the north."),
@@ -149,10 +150,10 @@ SEO += [
    "cta": ("Your base once you land", "Mali House and Dudi House: two villas with a heated pool in Lajares, booked direct with the owners."),
   },
   "es": {
-   "title": "Cómo llegar a Lajares, Fuerteventura: aeropuerto, coche, ferry y guagua",
-   "desc": "Cómo llegar a Lajares, en el norte de Fuerteventura: desde el aeropuerto (FUE), en ferry desde Lanzarote, en guagua, y por qué vas a querer coche una vez allí.",
+   "title": "Vuelos a Lajares y cómo llegar: aeropuerto de Fuerteventura (FUE), ferry y guagua",
+   "desc": "Lajares no tiene aeropuerto: se vuela a Fuerteventura (FUE), a unos 25 minutos en coche. Cómo llegar desde el aeropuerto (FUE), en ferry desde Lanzarote, en guagua, y por qué vas a querer coche una vez allí.",
    "crumb": "Cómo llegar", "big": "Cómo llegar", "h1": "Cómo llegar a Lajares, Fuerteventura",
-   "intro": "Lajares es un pueblo del norte de Fuerteventura, entre Corralejo y El Cotillo. Estas son las formas habituales de llegar y lo que contamos a nuestros huéspedes antes de que compren los vuelos.",
+   "intro": "Lajares no tiene aeropuerto: se vuela a Fuerteventura (FUE), a unos 25 minutos en coche, o a Lanzarote (ACE) y se cruza en ferry a Corralejo. Estas son las formas habituales de llegar y lo que contamos a nuestros huéspedes antes de que compren los vuelos.",
    "sections": [
     ("Desde el aeropuerto de Fuerteventura (FUE)", [
       "El aeropuerto está junto a Puerto del Rosario, en la costa este. De allí a Lajares hay unos 25 minutos en coche, casi todo por buena carretera hacia Corralejo y luego hacia el interior.",
@@ -168,6 +169,7 @@ SEO += [
       "Al reservar te mandamos la ubicación exacta y cómo llegar."], "img/articles/cotillo-southbeach.jpg", ""),
    ],
    "faq": [
+    ("¿Hay vuelos a Lajares?", "Lajares no tiene aeropuerto. Se vuela al aeropuerto de Fuerteventura (FUE), a unos 25 minutos en coche, o a Lanzarote (ACE) y se cruza en ferry de Playa Blanca a Corralejo."),
     ("¿A cuánto está Lajares del aeropuerto de Fuerteventura?", "A unos 25 minutos en coche."),
     ("¿Se puede llegar a Lajares desde Lanzarote?", "Sí: ferry de Playa Blanca a Corralejo (una media hora) y luego unos 15 minutos en coche."),
     ("¿Necesito coche en Lajares?", "Lo recomendamos. Hay guaguas, pero no son frecuentes y las playas están repartidas por el norte."),
