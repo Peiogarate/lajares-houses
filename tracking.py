@@ -6,6 +6,7 @@ Eventos que se envían a GTM (dataLayer), sin datos personales:
   booking_request     solicitud de reserva enviada por email (casa, noches, personas)   <- conversión principal
   notify_request      email dejado en «avísame si se liberan» (página de fechas completas)
   instagram_request   solicitud enviada por Instagram (casa, noches)
+  whatsapp_request    solicitud enviada por WhatsApp (casa, noches)
   cta_click           clic en un botón de reservar / ver fechas (texto del botón)
   contact_click       clic en email, teléfono o Instagram (tipo)
   ai_referral         la visita llega desde un asistente de IA (ChatGPT, Perplexity, Gemini, Claude, Copilot...) -> ai_source
@@ -91,7 +92,7 @@ JS = r"""(() => {
     b.querySelector('[data-no]').onclick = () => { set('no'); b.remove(); };
     document.body.appendChild(b);
   };
-  const FB = { booking_request: 'Lead', instagram_request: 'Contact', contact_click: 'Contact', select_dates: 'ViewContent', notify_request: 'Subscribe' };
+  const FB = { booking_request: 'Lead', instagram_request: 'Contact', whatsapp_request: 'Contact', contact_click: 'Contact', select_dates: 'ViewContent', notify_request: 'Subscribe' };
   const push = (event, data) => {
     if (get() !== 'yes') return;
     window.gtag('event', event, data || {});
@@ -170,6 +171,7 @@ JS = r"""(() => {
   document.addEventListener('lh:notify', () => push('notify_request', {}));
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a,button'); if (!a) return;
+    if (a.id === 'reqWa') return setTimeout(() => push('whatsapp_request', { house: house(), nights: n() }), 0);
     if (a.id === 'reqIg') return setTimeout(() => push('instagram_request', { house: house(), nights: n() }), 0);
     const href = a.getAttribute('href') || '';
     if (href.startsWith('mailto:')) return push('contact_click', { type: 'email' });

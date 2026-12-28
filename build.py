@@ -53,7 +53,7 @@ ES = {
     'legend.free': 'Disponible', 'legend.busy': 'Reservado', 'legend.sel': 'Tu estancia',
     'req.in': 'Entrada', 'req.out': 'Salida', 'req.nights': 'Noches', 'req.hint': 'Toca tu día de llegada y después el de salida.',
     'req.name': 'Nombre', 'req.email': 'Email', 'req.guests': 'Huéspedes', 'req.msg': 'Mensaje (opcional)',
-    'req.send': 'Enviar solicitud de reserva', 'req.ig': 'O escríbenos por Instagram',
+    'req.send': 'Enviar solicitud de reserva', 'req.ig': 'O escríbenos por Instagram', 'req.wa': 'O envíala por WhatsApp',
     'req.small': 'Sin pago ahora. Te respondemos en 24 horas con el precio y cómo confirmar.',
     'req.trust': '★ 4,94 de 161 huéspedes en Airbnb · Superanfitrión desde hace 8 años',
     'place.kicker': 'El pueblo', 'place.title': 'Lajares, el <em>alma del norte</em>',

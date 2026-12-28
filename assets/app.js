@@ -8,6 +8,7 @@
 
   const CONTACT_EMAIL = 'lajaresvillarental@gmail.com';
   const INSTAGRAM = 'lajareshouses';
+  const WHATSAPP = '34644871336';
   const FORMSPREE = 'mqpbewyz';   // id del formulario de Formspree (formspree.io/f/<id>). Vacío = se abre el email del visitante
   const HOUSES = {
     mali: { name: 'Mali House', max: 4 },
@@ -716,6 +717,13 @@
       } catch (err) {
         $('#reqError').innerHTML = `${t('sendFail')} <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
       } finally { btn.disabled = false; btn.innerHTML = label; }
+    });
+    const wa = $('#reqWa');
+    if (wa) wa.addEventListener('click', () => {
+      const d = requestData(false);
+      if (!d) return;
+      const txt = t('body', d).split('\n').filter((l) => !/: -$/.test(l)).join('\n').trim();
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
     });
     $('#reqIg').addEventListener('click', async () => {
       const d = requestData(false);

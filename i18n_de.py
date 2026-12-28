@@ -176,6 +176,7 @@ DE = {
  "Message (optional)": "Nachricht (optional)",
  "Send booking request": "Buchungsanfrage senden",
  "Or message us on Instagram": "Oder schreib uns auf Instagram",
+ "Or send it on WhatsApp": "Oder schick sie per WhatsApp",
  "No payment now. We reply within 24 hours with the price and how to confirm.": "Jetzt keine Zahlung. Wir antworten innerhalb von 24 Stunden mit dem Preis und wie du bestätigst.",
  "The village": "Das Dorf",
  "Lajares, the": "Lajares, die",

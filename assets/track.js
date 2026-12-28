@@ -27,7 +27,7 @@
     b.querySelector('[data-no]').onclick = () => { set('no'); b.remove(); };
     document.body.appendChild(b);
   };
-  const FB = { booking_request: 'Lead', instagram_request: 'Contact', contact_click: 'Contact', select_dates: 'ViewContent', notify_request: 'Subscribe' };
+  const FB = { booking_request: 'Lead', instagram_request: 'Contact', whatsapp_request: 'Contact', contact_click: 'Contact', select_dates: 'ViewContent', notify_request: 'Subscribe' };
   const push = (event, data) => {
     if (get() !== 'yes') return;
     window.gtag('event', event, data || {});
@@ -106,6 +106,7 @@
   document.addEventListener('lh:notify', () => push('notify_request', {}));
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a,button'); if (!a) return;
+    if (a.id === 'reqWa') return setTimeout(() => push('whatsapp_request', { house: house(), nights: n() }), 0);
     if (a.id === 'reqIg') return setTimeout(() => push('instagram_request', { house: house(), nights: n() }), 0);
     const href = a.getAttribute('href') || '';
     if (href.startsWith('mailto:')) return push('contact_click', { type: 'email' });
